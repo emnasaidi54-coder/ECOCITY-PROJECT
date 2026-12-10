@@ -1,4 +1,4 @@
-package models;
+package models.TacheDeRanim;
 
 public class AnalyseLaboratoire {
 }
