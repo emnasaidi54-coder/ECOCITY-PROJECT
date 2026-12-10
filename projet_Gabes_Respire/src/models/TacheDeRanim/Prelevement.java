@@ -10,9 +10,9 @@ public class Prelevement
     private Localisation lieuPrelevement;
     private String description;
 
-    static String exigerTexte(String valeur, String nomChamp) {
+    static String exigerTexte(String valeur, String champ) {
         if (valeur == null || valeur.trim().isEmpty())
-            throw new IllegalArgumentException(nomChamp + " obligatoire");
+            throw new IllegalArgumentException(champ + " obligatoire");
         return valeur.trim();
     }
 
