@@ -1,11 +1,13 @@
 package models;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 
 public abstract class Signalement {
     protected String  idSignalement ,description,localisation ;
     protected LocalDateTime dateSignalement ,dateObservation ;
     protected StatutSignalement statut;
+    public ArrayList<PieceJointe> piecesJointes = new ArrayList<>();
 
     public Signalement(String idSignalement, String description, String localisation, LocalDateTime dateSignalement, LocalDateTime dateObservation) {
         this.idSignalement = idSignalement;
@@ -57,5 +59,10 @@ public abstract class Signalement {
         this.description = description;
         this.dateObservation = dateObservation;
         this.localisation = localisation;
+    }
+
+    public void ajouterPieceJointe(PieceJointe piece) {
+        if(piece!=null)
+        piecesJointes.add(piece);
     }
 }
