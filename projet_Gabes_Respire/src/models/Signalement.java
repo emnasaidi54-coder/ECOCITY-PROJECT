@@ -1,13 +1,34 @@
 package models;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Scanner;
 
-public abstract class Signalement {
+
+
+public abstract class Signalement implements Suivable {
     protected String  idSignalement ,description,localisation ;
     protected LocalDateTime dateSignalement ,dateObservation ;
     protected StatutSignalement statut;
-    public ArrayList<PieceJointe> piecesJointes = new ArrayList<>();
+    //liste pour les pieces jointes concernant ce signalement
+    private ArrayList<PieceJointe> piecesJointes = new ArrayList<>();
+    @Override
+    public String consulterEtat() {
+        return "Signalement " + idSignalement + " : " + statut;
+    }
+
+    @Override
+    public void ajouterHistorique(String entree) {
+        if (entree != null && !entree.isBlank())
+            historique.add(LocalDateTime.now().format(FORMAT) + " - " + entree);
+    }
+
+    public ArrayList<String> getHistorique() {
+        return historique;
+    }
+    private ArrayList<String> historique = new ArrayList<>();
+    protected static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     public Signalement(String idSignalement, String description, String localisation, LocalDateTime dateSignalement, LocalDateTime dateObservation) {
         this.idSignalement = idSignalement;
@@ -16,6 +37,19 @@ public abstract class Signalement {
         this.dateSignalement = dateSignalement;
         this.dateObservation = dateObservation;
         this.statut=StatutSignalement.NOUVEAU;
+    }
+    Scanner sc = new Scanner(System.in);
+    public Signalement() {
+        System.out.println("Identifiant du signalement :");
+        this.idSignalement = sc.nextLine();
+        System.out.println("Description :");
+        this.description = sc.nextLine();
+        System.out.println("Localisation :");
+        this.localisation = sc.nextLine();
+        System.out.println("Date d'observation (jj/mm/aaaa hh:mm) :");
+        this.dateObservation = LocalDateTime.parse(sc.nextLine(), FORMAT);
+        this.dateSignalement = LocalDateTime.now();
+        this.statut = StatutSignalement.NOUVEAU;  // statut initial toujours NOUVEAU
     }
 
     public String getIdSignalement() {
@@ -42,6 +76,10 @@ public abstract class Signalement {
         return statut;
     }
 
+    public ArrayList<PieceJointe> getPiecesJointes() {
+        return piecesJointes;
+    }
+
     public void setDescription(String description) {
         this.description = description;
     }
@@ -64,5 +102,18 @@ public abstract class Signalement {
     public void ajouterPieceJointe(PieceJointe piece) {
         if(piece!=null)
         piecesJointes.add(piece);
+    }
+
+    @Override
+    public String toString() {
+        return "Signalement{" +
+                "idSignalement='" + idSignalement + '\'' +
+                ", description='" + description + '\'' +
+                ", localisation='" + localisation + '\'' +
+                ", dateSignalement=" + dateSignalement +
+                ", dateObservation=" + dateObservation +
+                ", statut=" + statut +
+                ", piecesJointes=" + piecesJointes +
+                '}';
     }
 }
