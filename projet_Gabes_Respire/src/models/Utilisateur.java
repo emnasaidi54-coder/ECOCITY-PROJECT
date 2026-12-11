@@ -90,14 +90,16 @@ public abstract class Utilisateur
 	{
 		if(email==null || motDePasseHash==null)
 		{
+			connecte = false
 			return false;
 		}
 		
-		if(this.email.equalsIgnoreCase(email) && this.motDePasseHash.equalsIgnoreCase(motDePasseHash))
+		if(this.email.equalsIgnoreCase(email) && this.motDePasseHash.equals(motDePasseHash))
 		{
 			connecte=true;
 			return true;
 		}
+		connecte = false
 		return false;
 	}
 	
