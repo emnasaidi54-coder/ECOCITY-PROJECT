@@ -25,6 +25,35 @@ public class AnalyseLaboratoire
         this.laboratoire = exigerTexte(laboratoire, "laboratoire");
         this.statutValidation = StatutValidation.En_Attente;
     }
+    //les getters
+    public String getIdAnalyse()
+    {
+        return idAnalyse;
+    }
+    public String getTypeAnalyse()
+    {
+        return typeAnalyse;
+    }
+    public LocalDateTime getDateAnalyse()
+    {
+        return dateAnalyse;
+    }
+    public String getResultat()
+    {
+        return resultat;
+    }
+    public String getUniteMesure()
+    {
+        return uniteMesure;
+    }
+    public String getLaboratoire()
+    {
+        return laboratoire;
+    }
+    public StatutValidation getStatutValidation()
+    {
+        return statutValidation;
+    }
 
 //saisie du resultat de l analyse par l expert
     public void enregistrerResultat(String resultat, String uniteMesure)
@@ -34,6 +63,37 @@ public class AnalyseLaboratoire
         this.resultat = exigerTexte(resultat, "resultat");
         this.uniteMesure = exigerTexte(uniteMesure, "uniteMesure");
         this.statutValidation = StatutValidation.En_Attente;
+    }
+
+    public String consulterResultat()
+    {
+        if (resultat == null) return "Aucun résultat pour le moment";
+        return resultat + " " + uniteMesure;
+    }
+//methode pour valider les analyses par un expert: impossible sans avoir le resultat
+    public void validerAnalyse()
+    {
+        if (resultat == null)
+            throw new IllegalStateException("Impossible de valider une analyse sans résultat");
+        this.statutValidation = StatutValidation.Validee;
+    }
+
+    public void rejeterAnalyse() {
+        if (resultat == null)
+            throw new IllegalStateException("Impossible de rejeter une analyse sans résultat");
+        this.statutValidation = StatutValidation.Rejetee;
+    }
+
+    public boolean estValidee()
+    {
+        return statutValidation == StatutValidation.Validee;
+    }
+
+    @Override
+    public String toString()
+    {
+        return "Analyse[" + idAnalyse + ", " + typeAnalyse + ", " + consulterResultat()
+                + ", " + statutValidation + "]";
     }
 
 
