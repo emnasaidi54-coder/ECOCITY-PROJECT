@@ -28,7 +28,7 @@ public void analyserIncident (String idIncident) {
 	System.out.println("Expert "+ getNom() + " (" + domaineExpertise +") analyse l'incident : " + idIncident );
 }
 public void ajouterResultatAnalyse (String idAnalyse, String Conclusion) {
-	this.resultatsValides.add(idAnalyse + 15" -> "+ conclusion);
+	this.resultatsValides.add(idAnalyse + 15+" -> "+ Conclusion);
 }
 public String evaluerRisque( String idIncident , double valeurMesuree, double seuilCritique) {
 	if (valeurMesuree >= seuilCritique ) {

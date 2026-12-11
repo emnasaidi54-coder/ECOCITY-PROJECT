@@ -90,7 +90,7 @@ public abstract class Utilisateur
 	{
 		if(email==null || motDePasseHash==null)
 		{
-			connecte = false
+			connecte = false;
 			return false;
 		}
 		
@@ -99,7 +99,7 @@ public abstract class Utilisateur
 			connecte=true;
 			return true;
 		}
-		connecte = false
+		connecte = false;
 		return false;
 	}
 	
