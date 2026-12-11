@@ -33,7 +33,7 @@ public class AnalyseLaboratoire
             throw new IllegalStateException("Analyse déjà validée : résultat non modifiable");
         this.resultat = exigerTexte(resultat, "resultat");
         this.uniteMesure = exigerTexte(uniteMesure, "uniteMesure");
-        this.statutValidation = StatutValidation.En_Attente; // une nouvelle saisie annule un rejet
+        this.statutValidation = StatutValidation.En_Attente;
     }
 
 
