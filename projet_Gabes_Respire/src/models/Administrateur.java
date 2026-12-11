@@ -6,7 +6,14 @@ import java.time.LocalDateTime;
 public class Administrateur extends Utilisateur {
  private String niveauAcces;
  private List<Utilisateur> utilisateursGeres;
- 
+
+ //Constructeur paramétré
+ public Administrateur(String id, String nom, String prenom, String email,
+                       String motDePasseHash, String telephone, String niveauAcces) {
+     super(id, nom, prenom, email, motDePasseHash, telephone);
+     this.niveauAcces = niveauAcces;
+     this.utilisateursGeres = new ArrayList<>();
+ }
  public String getNiveauAcces() {
 	return niveauAcces;
  }
@@ -14,17 +21,17 @@ public class Administrateur extends Utilisateur {
 	this.niveauAcces = niveauAcces;
  }
  public List<Utilisateur> getUtilisateurGeres() {
-	return utilisateurGeres;
+	return utilisateursGeres;
  }
  public void ajouterUtilisateur(Utilisateur u) {
 	 if (u!= null && ! utilisateursGeres.contains(u)) {
 	 utilisateursGeres.add(u);}
 	 }
- }
-public void modifierUtilisateur(String idUtilisateur, String nouvelEmail) {
+ 
+public void modifierUtilisateur(String idUtilisateur, String nouveauNom, String nouveauPrenom, String nouveauTelephone) {
     for (Utilisateur u : utilisateursGeres) {
         if (u.getId().equals(idUtilisateur)) {
-            u.setEmail(nouvelEmail);
+            u.modifierProfil(nouveauNom, nouveauPrenom, nouveauTelephone);
             break;
         }
     }
@@ -45,6 +52,12 @@ public String gererRoles(Utilisateur u) {
 }
 public String consulterStatistiques() {
     return "Nombre de comptes gérés : " + utilisateursGeres.size();
+}
+
+@Override
+public String toString() {
+    return "Administrateur {id='" + id + "', nom='" + nom + " " + prenom
+            + "', niveauAcces='" + niveauAcces + "', comptesGeres=" + utilisateursGeres.size() + "}";
 }
  
 }

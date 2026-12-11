@@ -6,6 +6,15 @@ import java.time.LocalDateTime;
 public class Expert extends Utilisateur {
 private String domaineExpertise ;
 private List<String> resultatsValides;
+
+//Constructeur paramétré
+public Expert(String id, String nom, String prenom, String email,
+              String motDePasseHash, String telephone, String domaineExpertise) {
+    super(id, nom, prenom, email, motDePasseHash, telephone);
+    this.domaineExpertise = domaineExpertise;
+    this.resultatsValides = new ArrayList<>();
+}
+
 public String getDomaineExpertise() {
 	return domaineExpertise;
 }
@@ -30,5 +39,11 @@ public String evaluerRisque( String idIncident , double valeurMesuree, double se
 public boolean validerResultat(String idAnalyse) {
 	System.out.println("Résultat " + idAnalyse + " officiellement validé par l'expert " + getNom());
     return true;
+}
+//Redéfinition polymorphique de toString()
+@Override
+public String toString() {
+    return "Expert {id='" + id + "', nom='" + nom + " " + prenom
+            + "', domaine='" + domaineExpertise + "', validations=" + resultatsValides.size() + "}";
 }
 }
