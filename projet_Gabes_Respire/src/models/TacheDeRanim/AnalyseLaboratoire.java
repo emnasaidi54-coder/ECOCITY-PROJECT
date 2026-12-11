@@ -8,7 +8,7 @@ public class AnalyseLaboratoire
         return null;
     }
 
-    private final String idAnalyse;        // final : l'identifiant ne change jamais
+    private final String idAnalyse;
     private String typeAnalyse;
     private final LocalDateTime dateAnalyse;
     private String resultat;               // null tant que le labo n'a pas répondu
