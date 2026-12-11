@@ -6,7 +6,8 @@ import models.TacheDeRanim.Prelevement;
 
 import java.util.List;
 import java.util.Optional;
-
+//Optional est une boîte qui contient soit une valeur,soit rien.
+// Elle sert à éviter de renvoyer null, qui provoque l'erreur NullPointerException quand on l'utilise sans vérifier.
 public interface LaboratoireService
 {
     //pour les prelevements
