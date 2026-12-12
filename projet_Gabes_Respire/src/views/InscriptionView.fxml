@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="760.0" prefWidth="940.0"
+            style="-fx-background-color: #F4F0E8;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1">
+
+    <children>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background-color: transparent; -fx-background: #F4F0E8;"
+                    AnchorPane.bottomAnchor="0.0"
+                    AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0"
+                    AnchorPane.topAnchor="0.0">
+            <content>
+                <VBox alignment="CENTER" spacing="14.0">
+                    <padding>
+                        <Insets bottom="28.0" left="32.0" right="32.0" top="24.0" />
+                    </padding>
+                    <children>
+                        <!-- Fil d'ariane & En-tête style capture d'écran -->
+                        <VBox maxWidth="540.0" spacing="4.0">
+                            <children>
+                                <Label text="Gabès Respire / Inscription" textFill="#7A7064">
+                                    <font>
+                                        <Font size="12.0" />
+                                    </font>
+                                </Label>
+                                <Label text="GABÈS RESPIRE / ESPACE CITOYEN" textFill="#8C7A5B">
+                                    <font>
+                                        <Font name="System Bold" size="11.0" />
+                                    </font>
+                                </Label>
+                                <Label text="Gabès Respire - Inscription" textFill="#24201C">
+                                    <font>
+                                        <Font name="System Bold" size="24.0" />
+                                    </font>
+                                </Label>
+                                <Label text="Créez votre compte citoyen pour déclarer et suivre vos signalements environnementaux."
+                                       textFill="#6B6258"
+                                       wrapText="true">
+                                    <font>
+                                        <Font size="13.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Carte principale sable -->
+                        <VBox fx:id="root"
+                              maxWidth="540.0"
+                              prefWidth="540.0"
+                              spacing="10.0"
+                              style="-fx-background-color: #EAE2CF; -fx-background-radius: 12; -fx-border-color: #D8CEB8; -fx-border-radius: 12; -fx-border-width: 1;">
+                            <padding>
+                                <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
+                            </padding>
+                            <children>
+                                <Label text="Informations du compte citoyen" textFill="#2B2622">
+                                    <font>
+                                        <Font name="System Bold" size="15.0" />
+                                    </font>
+                                </Label>
+
+                                <!-- Nom & Prénom côte à côte -->
+                                <GridPane hgap="12.0" vgap="4.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="230.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="230.0" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints minHeight="18.0" vgrow="NEVER" />
+                                        <RowConstraints minHeight="38.0" vgrow="NEVER" />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="Nom" textFill="#4A433B" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Label>
+                                        <TextField fx:id="champNom"
+                                                   prefHeight="36.0"
+                                                   promptText="Nom"
+                                                   style="-fx-background-color: #FBF9F5; -fx-text-fill: #24201C; -fx-prompt-text-fill: #9A9084; -fx-background-radius: 8; -fx-border-color: #CFC4AC; -fx-border-radius: 8; -fx-padding: 0 12 0 12;"
+                                                   GridPane.columnIndex="0"
+                                                   GridPane.rowIndex="1" />
+
+                                        <Label text="Prénom" textFill="#4A433B" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Label>
+                                        <TextField fx:id="champPrenom"
+                                                   prefHeight="36.0"
+                                                   promptText="Prénom"
+                                                   style="-fx-background-color: #FBF9F5; -fx-text-fill: #24201C; -fx-prompt-text-fill: #9A9084; -fx-background-radius: 8; -fx-border-color: #CFC4AC; -fx-border-radius: 8; -fx-padding: 0 12 0 12;"
+                                                   GridPane.columnIndex="1"
+                                                   GridPane.rowIndex="1" />
+                                    </children>
+                                </GridPane>
+
+                                <!-- Email -->
+                                <VBox spacing="4.0">
+                                    <children>
+                                        <Label text="Email" textFill="#4A433B">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Label>
+                                        <TextField fx:id="champEmail"
+                                                   prefHeight="36.0"
+                                                   promptText="Email"
+                                                   style="-fx-background-color: #FBF9F5; -fx-text-fill: #24201C; -fx-prompt-text-fill: #9A9084; -fx-background-radius: 8; -fx-border-color: #CFC4AC; -fx-border-radius: 8; -fx-padding: 0 12 0 12;" />
+                                    </children>
+                                </VBox>
+
+                                <!-- Téléphone & Adresse -->
+                                <GridPane hgap="12.0" vgap="4.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="210.0" />
+                                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="250.0" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints minHeight="18.0" vgrow="NEVER" />
+                                        <RowConstraints minHeight="38.0" vgrow="NEVER" />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="Téléphone" textFill="#4A433B" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Label>
+                                        <TextField fx:id="champTelephone"
+                                                   prefHeight="36.0"
+                                                   promptText="Téléphone (8 chiffres)"
+                                                   style="-fx-background-color: #FBF9F5; -fx-text-fill: #24201C; -fx-prompt-text-fill: #9A9084; -fx-background-radius: 8; -fx-border-color: #CFC4AC; -fx-border-radius: 8; -fx-padding: 0 12 0 12;"
+                                                   GridPane.columnIndex="0"
+                                                   GridPane.rowIndex="1" />
+
+                                        <Label text="Adresse" textFill="#4A433B" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Label>
+                                        <TextField fx:id="champAdresse"
+                                                   prefHeight="36.0"
+                                                   promptText="Adresse"
+                                                   style="-fx-background-color: #FBF9F5; -fx-text-fill: #24201C; -fx-prompt-text-fill: #9A9084; -fx-background-radius: 8; -fx-border-color: #CFC4AC; -fx-border-radius: 8; -fx-padding: 0 12 0 12;"
+                                                   GridPane.columnIndex="1"
+                                                   GridPane.rowIndex="1" />
+                                    </children>
+                                </GridPane>
+
+                                <!-- Mot de passe & Confirmation -->
+                                <VBox spacing="4.0">
+                                    <children>
+                                        <Label text="Mot de passe" textFill="#4A433B">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Label>
+                                        <PasswordField fx:id="champMotDePasse"
+                                                       prefHeight="36.0"
+                                                       promptText="Mot de passe (8 caractères minimum)"
+                                                       style="-fx-background-color: #FBF9F5; -fx-text-fill: #24201C; -fx-prompt-text-fill: #9A9084; -fx-background-radius: 8; -fx-border-color: #CFC4AC; -fx-border-radius: 8; -fx-padding: 0 12 0 12;" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="4.0">
+                                    <children>
+                                        <Label text="Confirmation du mot de passe" textFill="#4A433B">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Label>
+                                        <PasswordField fx:id="champConfirmation"
+                                                       prefHeight="36.0"
+                                                       promptText="Confirmer le mot de passe"
+                                                       style="-fx-background-color: #FBF9F5; -fx-text-fill: #24201C; -fx-prompt-text-fill: #9A9084; -fx-background-radius: 8; -fx-border-color: #CFC4AC; -fx-border-radius: 8; -fx-padding: 0 12 0 12;" />
+                                    </children>
+                                </VBox>
+
+                                <!-- Zone message erreur / succès -->
+                                <Label fx:id="labelMessage"
+                                       maxWidth="1.7976931348623157E308"
+                                       style="-fx-text-fill: #B83227;"
+                                       wrapText="true">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+
+                                <!-- Bouton principal ocre/doré -->
+                                <Button fx:id="boutonInscription"
+                                        maxWidth="1.7976931348623157E308"
+                                        mnemonicParsing="false"
+                                        prefHeight="40.0"
+                                        style="-fx-background-color: #C98A2E; -fx-text-fill: #FFFDF9; -fx-background-radius: 8; -fx-cursor: hand;"
+                                        text="S'inscrire">
+                                    <font>
+                                        <Font name="System Bold" size="13.0" />
+                                    </font>
+                                    <VBox.margin>
+                                        <Insets top="4.0" />
+                                    </VBox.margin>
+                                </Button>
+
+                                <!-- Lien retour connexion -->
+                                <Hyperlink fx:id="lienConnexion"
+                                           alignment="CENTER"
+                                           maxWidth="1.7976931348623157E308"
+                                           style="-fx-text-fill: #5C5246;"
+                                           text="Déjà un compte ? Se connecter">
+                                    <font>
+                                        <Font size="12.5" />
+                                    </font>
+                                </Hyperlink>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>

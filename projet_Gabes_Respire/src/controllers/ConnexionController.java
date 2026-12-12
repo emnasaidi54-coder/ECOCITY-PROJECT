@@ -1,104 +1,122 @@
 package controllers;
+
+import java.io.IOException;
 import java.util.ArrayList;
-import javafx.scene.Scene;     
-import javafx.stage.Stage; 
 import java.util.List;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Hyperlink;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 import models.Citoyen;
-import views.ConnexionView;
 
-//ConnexionController vérifie et crée le compte du citoyen
 public class ConnexionController {
-	
-	private List<Citoyen> citoyens;
-	private int compteur = 1;
 
-//interface graphique
-	  private Stage stage;            
-	  private ConnexionView view;
-	
-	
-	public ConnexionController(Stage stage) {
-		this.stage=stage;
-		this.view=new ConnexionView();
-        
-		citoyens = new ArrayList<>();
+    // éléments de ConnexionView.fxml (mêmes noms que les fx:id)
+    @FXML private TextField champEmail;
+    @FXML private PasswordField champMotDePasse;
+    @FXML private Label labelMessage;
+    @FXML private Button boutonConnexion;
+    @FXML private Hyperlink lienInscription;
+
+    // données
+    private List<Citoyen> citoyens;
+    private int compteur = 1;
+    private Stage stage;
+
+    public ConnexionController() {
+        citoyens = new ArrayList<>();
         // Compte de test
         citoyens.add(new Citoyen("C001", "Ben Ali", "Sami", "test@gabes.tn",
                 "Test1234", "22334455", "Gabès Ville"));
-        
-        //clic sur "Se connecter"
-        view.getBoutonConnexion().setOnAction(e -> onConnexion());
-      //clic sur "Créer un compte"
-        view.getLienInscription().setOnAction(e ->
-        new InscriptionController(stage, this).afficher());
-	}
-	
-//methode1:affiche l'écran de connexion
-	public void afficher() {
-        stage.setScene(new Scene(view.getRoot(), 400, 350));
-        stage.setTitle("Gabès Respire - Connexion");
-        stage.show();
     }
-	
-//methode 3:réaction au clic sur "Se connecter"
-	
-	private void onConnexion() {
-        Citoyen c = connecter(view.getEmail(), view.getMotDePasse());
-        if (c != null) {
-            view.afficherErreur("Connecté : " + c.getPrenom());
-            // TODO : ouvrir ProfilController quand il existera
-        } else {
-            view.afficherErreur("Email ou mot de passe incorrect.");
+
+    // charge ConnexionView.fxml et l'affiche dans la fenêtre
+    public void afficher(Stage stage) {
+        this.stage = stage;
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ConnexionView.fxml"));
+            loader.setController(this);   // on réutilise CET objet (même liste de citoyens)
+            Parent racine = loader.load();
+            stage.setScene(new Scene(racine));
+            stage.setTitle("Gabès Respire - Connexion");
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException("Impossible de charger ConnexionView.fxml", e);
         }
     }
-	
-//methode 3=inscription
-	public Citoyen inscrire(String nom, String prenom, String email,String motDePasse, String telephone, String adresse)
-	{
-		if (nom == null || nom.isBlank() || prenom == null || prenom.isBlank()) {
+
+    // appelée automatiquement par JavaFX après le chargement du FXML
+    @FXML
+    private void initialize() {
+        boutonConnexion.setOnAction(e -> onConnexion());
+        lienInscription.setOnAction(e -> new InscriptionController(stage, this).afficher());
+    }
+
+    private void onConnexion() {
+        String email = champEmail.getText();
+        String mdp = champMotDePasse.getText();
+
+        if (email.isBlank() || mdp.isBlank()) {
+            afficherMessage("Veuillez remplir l'email et le mot de passe.", false);
+            return;
+        }
+
+        Citoyen c = connecter(email, mdp);
+        if (c != null) {
+            new ProfilController(stage, this, c).afficher();
+        } else {
+            afficherMessage("Email ou mot de passe incorrect.", false);
+        }
+    }
+
+    // rouge  pour une erreur, vert pour un succès
+    private void afficherMessage(String message, boolean succes) {
+        labelMessage.setStyle(succes ? "-fx-text-fill: #2E7D32;" : "-fx-text-fill: #B83227;");
+        labelMessage.setText(message);
+    }
+
+    public Citoyen inscrire(String nom, String prenom, String email,
+                            String motDePasse, String telephone, String adresse) {
+        if (nom == null || nom.isBlank() || prenom == null || prenom.isBlank()) {
             throw new IllegalArgumentException("Nom et prénom obligatoires.");
         }
-        
-		if (email == null || !email.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$"))
-        /*explication du regex:\\w:lettre, un chiffre ou _,  [ ... ] un caractère parmi ceux listés,( ... )un groupe*/
-        {
+        if (email == null || !email.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$")) {
             throw new IllegalArgumentException("Email invalide.");
         }
-        
         if (motDePasse == null || motDePasse.length() < 8) {
             throw new IllegalArgumentException("Mot de passe : 8 caractères minimum.");
         }
-        
-        if (telephone == null || !telephone.matches("^\\d{8}$"))
-        //explication du regex: ^:debut , \\d:0à9 , {8}exactement 8 fois ,$fin 
-        {
+        if (telephone == null || !telephone.matches("^\\d{8}$")) {
             throw new IllegalArgumentException("Téléphone invalide (8 chiffres).");
         }
-        
-        for (Citoyen c : citoyens) 
-        {
-            if (c.getEmail().equalsIgnoreCase(email)){throw new IllegalArgumentException("Cette adresse email existe déjà.");}
+        for (Citoyen c : citoyens) {
+            if (c.getEmail().equalsIgnoreCase(email)) {
+                throw new IllegalArgumentException("Cette adresse email existe déjà.");
+            }
         }
         compteur++;
-        
         String id = String.format("C%03d", compteur);
-        //explication du format : c: lettre %:debut 0:completer a gauche avec des 0 3:total des nb chiffre et d un entier 
-       
         Citoyen nouveau = new Citoyen(id, nom, prenom, email, motDePasse, telephone, adresse);
         citoyens.add(nouveau);
-        return nouveau;   
-	}
-	
+        return nouveau;
+    }
 
-//methode 4: connexion 
-	// Cherche le citoyen par email, puis délègue à Utilisateur.seConnecter
     public Citoyen connecter(String email, String motDePasse) {
-        for (Citoyen c : citoyens) 
-        {
-            if (c.seConnecter(email,motDePasse)) {return c ;}
+        for (Citoyen c : citoyens) {
+            if (c.seConnecter(email, motDePasse)) {
+                return c;
+            }
         }
         return null;
     }
-    
 
+    public List<Citoyen> getCitoyens() {
+        return new ArrayList<>(citoyens);
+    }
 }

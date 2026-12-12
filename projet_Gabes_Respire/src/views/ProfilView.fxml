@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1000.0" prefHeight="680.0"
+            style="-fx-background-color: #FDF6E7;"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+    <!--la barre de menu a gauche -->
+    <left>
+        <VBox prefWidth="190.0" spacing="6.0"
+              style="-fx-background-color: white; -fx-border-color: #EDE3CC; -fx-border-width: 0 1 0 0;">
+            <padding><Insets top="18" right="14" bottom="18" left="14"/></padding>
+            <Label text="GABÈS RESPIRE"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+            <Label text="CITOYEN"
+                   style="-fx-background-color: #E1EEE8; -fx-text-fill: #0E6B5C; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 6 10; -fx-background-radius: 6;"/>
+            <Button text="Accueil" maxWidth="Infinity" disable="true"
+                    style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F;"/>
+            <Button text="Mes signalements" maxWidth="Infinity" disable="true"
+                    style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F;"/>
+            <Button text="Notifications" maxWidth="Infinity" disable="true"
+                    style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F;"/>
+            <Button text="Mon profil" maxWidth="Infinity"
+                    style="-fx-background-color: #F5E9D3; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button fx:id="boutonDeconnexion" text="Se déconnecter" maxWidth="Infinity"
+                    style="-fx-background-color: white; -fx-text-fill: #14283F; -fx-border-color: #D8CEB8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <!--barre en haut -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10.0"
+              style="-fx-background-color: white; -fx-border-color: #F7B93E; -fx-border-width: 0 0 2 0;">
+            <padding><Insets top="14" right="24" bottom="14" left="24"/></padding>
+            <Label text="Citoyen / Mon profil"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="+ Nouveau signalement" disable="true"
+                    style="-fx-background-color: #F7B93E; -fx-text-fill: #14283F; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 16;"/>
+        </HBox>
+    </top>
+
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #FDF6E7;">
+            <VBox spacing="14.0">
+                <padding><Insets top="22" right="26" bottom="22" left="26"/></padding>
+
+                <Label text="GABÈS RESPIRE / ESPACE CITOYEN"
+                       style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                <Label text="Mon profil"
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+                <Label text="Gérez vos coordonnées."
+                       style="-fx-font-size: 12.5px; -fx-text-fill: #6B6258;"/>
+
+                <!-- Carte : informations personnelles -->
+                <VBox spacing="10.0" maxWidth="560.0"
+                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #EDE3CC; -fx-border-radius: 12; -fx-padding: 20;">
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox>
+                            <Label text="Informations personnelles"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+                            <Label fx:id="labelCompte" style="-fx-font-size: 12.5px; -fx-text-fill: #6B6258;"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="boutonModifier" text="Modifier le profil"
+                                style="-fx-background-color: #F7B93E; -fx-text-fill: #14283F; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;"/>
+                    </HBox>
+
+                    <!-- mode lecture -->
+                    <VBox fx:id="zoneLecture" spacing="10.0"
+                          style="-fx-border-color: #EDE3CC; -fx-border-width: 1 0 0 0; -fx-padding: 10 0 0 0;">
+                        <VBox spacing="2">
+                            <Label text="NOM COMPLET" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                            <Label fx:id="labelNomComplet" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label text="COURRIEL" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                            <Label fx:id="labelEmail" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label text="TÉLÉPHONE" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                            <Label fx:id="labelTelephone" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label text="ADRESSE" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                            <Label fx:id="labelAdresse" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- mode édition (caché au départ) -->
+                    <VBox fx:id="zoneEdition" spacing="8.0" visible="false" managed="false"
+                          style="-fx-border-color: #EDE3CC; -fx-border-width: 1 0 0 0; -fx-padding: 10 0 0 0;">
+                        <Label text="NOM" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                        <TextField fx:id="champNom"
+                                   style="-fx-background-color: #FBF9F5; -fx-border-color: #CFC4AC; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 12;"/>
+                        <Label text="PRÉNOM" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                        <TextField fx:id="champPrenom"
+                                   style="-fx-background-color: #FBF9F5; -fx-border-color: #CFC4AC; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 12;"/>
+                        <Label text="TÉLÉPHONE" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                        <TextField fx:id="champTelephone"
+                                   style="-fx-background-color: #FBF9F5; -fx-border-color: #CFC4AC; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 12;"/>
+                        <Label text="ADRESSE" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                        <TextField fx:id="champAdresse"
+                                   style="-fx-background-color: #FBF9F5; -fx-border-color: #CFC4AC; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 12;"/>
+                        <HBox spacing="10.0">
+                            <Button fx:id="boutonEnregistrer" text="Enregistrer"
+                                    style="-fx-background-color: #F7B93E; -fx-text-fill: #14283F; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;"/>
+                            <Button fx:id="boutonAnnuler" text="Annuler"
+                                    style="-fx-background-color: white; -fx-text-fill: #14283F; -fx-border-color: #D8CEB8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16;"/>
+                        </HBox>
+                    </VBox>
+
+                    <Label fx:id="labelMessage" wrapText="true"/>
+                </VBox>
+
+                <!-- Carte : signalements -->
+                <VBox spacing="10.0" maxWidth="560.0"
+                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #EDE3CC; -fx-border-radius: 12; -fx-padding: 20;">
+                    <Label text="Mes signalements"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+                    <ListView fx:id="listeSignalements" prefHeight="150.0"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
