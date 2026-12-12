@@ -1,4 +1,5 @@
 package controllers;
+import services.TacheDeDouis.AlerteService;
 
 import models.Expert;
 import models.Incident;
@@ -15,10 +16,17 @@ import java.util.Optional;
 public class EvaluationRisqueController
 {
     private final LaboratoireService service;
+    private final AlerteService alerteService;   // peut rester null (lalerte nest pas conservee)
 
     public EvaluationRisqueController(LaboratoireService service)
     {
+        this(service, null);
+    }
+
+    public EvaluationRisqueController(LaboratoireService service, AlerteService alerteService)
+    {
         this.service = service;
+        this.alerteService = alerteService;
     }
 
     // analyses que lexpert peut choisir(validees et pas encore utilisees dans une evaluation)
@@ -96,7 +104,12 @@ public class EvaluationRisqueController
             return null;
         }
         String zone = incident.getSignalement().getLocalisation();
-        return new Alerte("AL-" + idEvaluation, "Alerte pollution - " + zone, e.getRecommandation(), zone);
+        String titre = "Alerte pollution - " + zone;
+        if (alerteService != null)
+        {
+            return alerteService.creer(titre, e.getRecommandation(), zone);
+        }
+        return new Alerte("AL-" + idEvaluation, titre, e.getRecommandation(), zone);
     }
 
     public String motifArchivage(Incident incident) {

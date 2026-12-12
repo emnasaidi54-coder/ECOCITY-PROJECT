@@ -14,13 +14,13 @@ public class Prelevement implements java.io.Serializable
     private final List<AnalyseLaboratoire> analyses = new ArrayList<>();
 
 
-    public Prelevement(String idPrelevement, String typeEchantillon, LocalDateTime datePrelevement, String lieuPrelevement,
-                       String description)
+    public Prelevement(String idPrelevement, String typeEchantillon, LocalDateTime datePrelevement, String lieuPrelevement, String description)
     {
-        this.idPrelevement = idPrelevement.trim();
-        this.typeEchantillon = typeEchantillon.trim();
+        this.idPrelevement = AnalyseLaboratoire.exigerTexte(idPrelevement, "idPrelevement");
+        this.typeEchantillon = AnalyseLaboratoire.exigerTexte(typeEchantillon, "typeEchantillon");
+        if (datePrelevement == null) throw new IllegalArgumentException("datePrelevement obligatoire");
         this.datePrelevement = datePrelevement;
-        this.lieuPrelevement = lieuPrelevement;
+        this.lieuPrelevement = AnalyseLaboratoire.exigerTexte(lieuPrelevement, "lieuPrelevement");
         this.description = description == null ? "" : description.trim();
     }
 
@@ -65,9 +65,14 @@ public class Prelevement implements java.io.Serializable
     }
 
     @Override
-    public String toString() {
-        return "Prelevement[" + idPrelevement + ", " + typeEchantillon + ", " + lieuPrelevement
-                + ", " + analyses.size() + " analyse(s)]";
+    public String toString()
+    {
+        String desc = description.isBlank() ? "(aucune)" : description;
+        return idPrelevement + " - " + typeEchantillon + "\n"
+                + "Lieu : " + lieuPrelevement + "\n"
+                + "Description : " + desc + "\n"
+                + "Date : " + datePrelevement.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
+                + "  |  " + analyses.size() + " analyse(s)";
     }
 }
 
