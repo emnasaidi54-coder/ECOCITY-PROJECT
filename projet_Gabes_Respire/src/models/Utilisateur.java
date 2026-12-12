@@ -2,7 +2,7 @@ package models;
 import java.time.LocalDateTime;
 public abstract class Utilisateur 
 {
-	//declaration des varibale
+	//declaration des attribus
 	
 	//protected parce que la classe est abstraite : seules les sous-classes l'appellent via super(...)
 	protected String id;

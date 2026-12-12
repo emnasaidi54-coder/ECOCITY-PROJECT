@@ -9,9 +9,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Hyperlink;
 
+//InscriptionView affiche le formulaire.
 public class InscriptionView {
 	
-	//decalaration des element de linterface
+//decalaration des composant de linterface
 	private VBox root; //root représente le conteneur principal de la page.
     private TextField champNom;
     private TextField champPrenom;
@@ -24,7 +25,7 @@ public class InscriptionView {
     private Button boutonInscription;
     private Hyperlink lienConnexion;
 
-    //construire l'interface graphique
+//construire l'interface graphique
     public InscriptionView() 
     {
         Label titre = new Label("Gabès Respire - Inscription");
@@ -68,5 +69,31 @@ public class InscriptionView {
         root.getChildren().addAll(titre, champNom, champPrenom, champEmail,
                 champTelephone, champAdresse, champMotDePasse, champConfirmation,
                 labelMessage, boutonInscription, lienConnexion);
+    }
+    
+//recuperation du conteneur
+    public VBox getRoot() { return root; }
+    
+//récupèration du texte saisie
+    public String getNom() { return champNom.getText(); }
+    public String getPrenom() { return champPrenom.getText(); }
+    public String getEmail() { return champEmail.getText(); }
+    public String getTelephone() { return champTelephone.getText(); }
+    public String getAdresse() { return champAdresse.getText(); }
+    public String getMotDePasse() { return champMotDePasse.getText(); }
+    public String getConfirmation() { return champConfirmation.getText(); }
+
+//récupérer le bouton et le lien pour leur associer des actions
+    public Button getBoutonInscription() { return boutonInscription; }
+    public Hyperlink getLienConnexion() { return lienConnexion; }
+
+//afficher les msg derreur et de succee :Met le texte en rouge/vert et affiche le message reçu en paramètre.
+    public void afficherErreur(String message) {
+        labelMessage.setStyle("-fx-text-fill: red;");
+        labelMessage.setText(message);
+    }
+    public void afficherSucces(String message) {
+        labelMessage.setStyle("-fx-text-fill: green;");
+        labelMessage.setText(message);
     }
 }
