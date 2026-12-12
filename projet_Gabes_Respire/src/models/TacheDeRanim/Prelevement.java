@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Prelevement
+public class Prelevement implements java.io.Serializable
 {
     private final String idPrelevement;
     private String typeEchantillon;

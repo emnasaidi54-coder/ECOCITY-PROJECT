@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class EvaluerRisque
+public class EvaluerRisque implements java.io.Serializable
 {
     private final String idEvaluation;
     private final LocalDateTime dateEvaluation;

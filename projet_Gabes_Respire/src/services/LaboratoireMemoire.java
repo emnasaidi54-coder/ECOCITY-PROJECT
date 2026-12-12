@@ -3,14 +3,14 @@ package services;
 import models.TacheDeRanim.AnalyseLaboratoire;
 import models.TacheDeRanim.EvaluerRisque;
 import models.TacheDeRanim.Prelevement;
-
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 //cette classe garde en memoire tous les prelevements,
 // analyses et evaluations et permet de les ajouter et de les retrouver
-public class LaboratoireMemoire implements LaboratoireService
+public class LaboratoireMemoire implements LaboratoireService, Serializable
 {
     //listes parallèles pour le prelevement et son incident
         private final List<Prelevement> prelevements = new ArrayList<>();
@@ -25,6 +25,7 @@ public class LaboratoireMemoire implements LaboratoireService
         {
             prelevements.add(prelevement);
             incidentsDesPrelevements.add(idIncident);
+            sauvegarder();
         }
 
         @Override
@@ -57,9 +58,9 @@ public class LaboratoireMemoire implements LaboratoireService
         public void ajouterAnalyse(String idPrelevement, AnalyseLaboratoire analyse)
         {
             Optional<Prelevement> p = trouverPrelevement(idPrelevement);
-            if (p.isPresent())
+            if (p.isPresent() && p.get().associerAnalyse(analyse))
             {
-                p.get().associerAnalyse(analyse);
+                sauvegarder();
             }
         }
 
@@ -95,6 +96,7 @@ public class LaboratoireMemoire implements LaboratoireService
         {
             evaluations.add(evaluation);
             incidentsDesEvaluations.add(idIncident);
+            sauvegarder();
         }
 
         @Override
@@ -123,6 +125,10 @@ public class LaboratoireMemoire implements LaboratoireService
             }
             return Optional.empty();
         }
+
+    @Override
+    public void sauvegarder() {
+    }
 }
 
 

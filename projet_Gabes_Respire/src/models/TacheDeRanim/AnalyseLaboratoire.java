@@ -2,8 +2,7 @@ package models.TacheDeRanim;
 
 import java.time.LocalDateTime;
 
-public class AnalyseLaboratoire
-{
+public class AnalyseLaboratoire implements java.io.Serializable {
     static String exigerTexte(String valeur, String champ)
     {
         if (valeur == null || valeur.trim().isEmpty())
@@ -58,7 +57,7 @@ public class AnalyseLaboratoire
         return statutValidation;
     }
 
-//saisie du resultat de l analyse par l expert
+    //saisie du resultat de l analyse par l expert
     public void enregistrerResultat(String resultat, String uniteMesure)
     {
         if (statutValidation == StatutValidation.Validee)
@@ -73,7 +72,7 @@ public class AnalyseLaboratoire
         if (resultat == null) return "Aucun résultat pour le moment";
         return resultat + " " + uniteMesure;
     }
-//methode pour valider les analyses par un expert: impossible sans avoir le resultat
+    //methode pour valider les analyses par un expert: impossible sans avoir le resultat
     public void validerAnalyse()
     {
         if (resultat == null)
