@@ -13,7 +13,6 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
-/** Thème du module 5, inspiré de l'espace Agent : fond crème, accent doré, cartes arrondies. */
 class Theme {
 
     static final String FOND = "#F6F1E4";       // fond de la page

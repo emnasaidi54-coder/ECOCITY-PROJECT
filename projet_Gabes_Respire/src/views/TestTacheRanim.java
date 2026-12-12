@@ -18,7 +18,6 @@ import services.LaboratoireService;
 import java.lang.reflect.Field;
 import java.time.LocalDateTime;
 
-/** Lancement temporaire du module 5 : on ne touche pas au Main partagé. */
 public class TestTacheRanim extends Application {
 
     @Override
@@ -55,11 +54,6 @@ public class TestTacheRanim extends Application {
         stage.show();
     }
 
-    /*
-     * Incident génère un identifiant aléatoire à chaque création. Pour retrouver l'historique après
-     * une fermeture, ce test impose un identifiant fixe. Dans l'application finale, le membre 4
-     * devra conserver ses incidents (ou offrir un constructeur avec identifiant).
-     */
     private static void fixerIdIncident(Incident incident, String id) {
         try {
             Field champ = Incident.class.getDeclaredField("idIncident");

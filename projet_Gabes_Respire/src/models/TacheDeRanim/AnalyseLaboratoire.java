@@ -2,14 +2,8 @@ package models.TacheDeRanim;
 
 import java.time.LocalDateTime;
 
-public class AnalyseLaboratoire implements java.io.Serializable {
-    static String exigerTexte(String valeur, String champ)
-    {
-        if (valeur == null || valeur.trim().isEmpty())
-            throw new IllegalArgumentException(champ + " obligatoire");
-        return valeur.trim();
-    }
-
+public class AnalyseLaboratoire implements java.io.Serializable
+{
     private final String idAnalyse;
     private String typeAnalyse;
     private final LocalDateTime dateAnalyse;
@@ -17,6 +11,14 @@ public class AnalyseLaboratoire implements java.io.Serializable {
     private String uniteMesure;
     private String laboratoire;
     private StatutValidation statutValidation;
+
+
+    static String exigerTexte(String valeur, String champ)
+    {
+        if (valeur == null || valeur.trim().isEmpty())//ou tout simplement isBlank()
+            throw new IllegalArgumentException(champ + " obligatoire");
+        return valeur.trim();
+    }
 
     public AnalyseLaboratoire(String idAnalyse, String typeAnalyse, LocalDateTime dateAnalyse, String laboratoire)
     {

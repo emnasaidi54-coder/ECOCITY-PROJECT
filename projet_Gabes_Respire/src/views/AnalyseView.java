@@ -15,7 +15,8 @@ import services.LaboratoireService;
 
 import java.time.LocalDateTime;
 
-public class AnalyseView {
+public class AnalyseView
+{
 
     private VBox root;
     private ComboBox<Prelevement> choixPrelevement;
@@ -30,10 +31,10 @@ public class AnalyseView {
     private AnalyseController controller;
     private LaboratoireService service;
     private Incident incident;
-    private Expert expert;                   // l'expert connecté (membre 2)
+    private Expert expert;                   // l'expert connecté
 
-    public AnalyseView(AnalyseController controller, LaboratoireService service,
-                       Incident incident, Expert expert) {
+    public AnalyseView(AnalyseController controller, LaboratoireService service, Incident incident, Expert expert)
+    {
         this.controller = controller;
         this.service = service;
         this.incident = incident;
@@ -83,16 +84,20 @@ public class AnalyseView {
         actualiser();
     }
 
-    private TextField champ(String aide) {
+
+    private TextField champ(String aide)
+    {
         TextField t = new TextField();
         Theme.champ(t);
         t.setPromptText(aide);
         return t;
     }
 
-    private void creer() {
+    private void creer()
+    {
         Prelevement p = choixPrelevement.getValue();
-        if (p == null) {
+        if (p == null)
+        {
             Messages.erreur("Choisissez d'abord un prélèvement");
             return;
         }
@@ -105,15 +110,18 @@ public class AnalyseView {
         actualiser();
     }
 
-    private AnalyseLaboratoire choisie() {
+    private AnalyseLaboratoire choisie()
+    {
         AnalyseLaboratoire a = liste.getSelectionModel().getSelectedItem();
-        if (a == null) {
+        if (a == null)
+        {
             Messages.erreur("Sélectionnez une analyse dans la liste");
         }
         return a;
     }
 
-    private void enregistrerResultat() {
+    private void enregistrerResultat()
+    {
         AnalyseLaboratoire a = choisie();
         if (a == null) return;
         controller.enregistrerResultat(incident, a.getIdAnalyse(), champResultat.getText(), champUnite.getText());
@@ -122,7 +130,8 @@ public class AnalyseView {
         liste.refresh();
     }
 
-    private void valider() {
+    private void valider()
+    {
         AnalyseLaboratoire a = choisie();
         if (a == null) return;
         controller.validerAnalyse(incident, a.getIdAnalyse(), expert, champConclusion.getText());
@@ -130,7 +139,8 @@ public class AnalyseView {
         liste.refresh();
     }
 
-    private void rejeter() {
+    private void rejeter()
+    {
         AnalyseLaboratoire a = choisie();
         if (a == null) return;
         controller.rejeterAnalyse(incident, a.getIdAnalyse());
@@ -138,12 +148,14 @@ public class AnalyseView {
     }
 
     // Recharge tout depuis le service : l'historique est donc toujours retrouvé
-    public void actualiser() {
+    public void actualiser()
+    {
         choixPrelevement.getItems().setAll(service.prelevementsDeIncident(incident.getIdIncident()));
         liste.getItems().setAll(service.analysesDeIncident(incident.getIdIncident()));
     }
 
-    public VBox getRoot() {
+    public VBox getRoot()
+    {
         return root;
     }
 }
