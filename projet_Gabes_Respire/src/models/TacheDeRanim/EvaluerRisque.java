@@ -5,8 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class EvaluerRisque implements java.io.Serializable
-{
+public class EvaluerRisque implements java.io.Serializable, models.TacheDeDouis.Validable{
     private final String idEvaluation;
     private final LocalDateTime dateEvaluation;
     private NiveauRisque niveauRisque;
@@ -54,13 +53,26 @@ public class EvaluerRisque implements java.io.Serializable
         this.recommandation = recommandation == null ? "" : recommandation.trim();
     }
 
-//getters
+    // Contrat Validable
+    @Override
+    public void valider()
+    {
+        validerEvaluation();
+    }
+
+    @Override
+    public void refuser(String motif)
+    {
+        if (statutValidation == StatutValidation.Validee)
+            throw new IllegalStateException("Évaluation déjà validée : refus impossible");
+        this.statutValidation = StatutValidation.Rejetee;
+    }
     public void validerEvaluation()
     {
         evaluer();
         this.statutValidation = StatutValidation.Validee;
     }
-
+//getters
     public String getIdEvaluation()
     {
         return idEvaluation;
@@ -91,9 +103,21 @@ public class EvaluerRisque implements java.io.Serializable
     }
 
     @Override
-    public String toString() {
-        return "Evaluation[" + idEvaluation + ", " + niveauRisque + ", " + statutValidation + "]";
+    public String toString()
+    {
+        String ids = "";
+        for (AnalyseLaboratoire a : analysesSupport)
+        {
+            ids = ids + (ids.isEmpty() ? "" : ", ") + a.getIdAnalyse();
+        }
+        String reco = recommandation.isBlank() ? "(aucune)" : recommandation;
+        return idEvaluation + " - " + niveauRisque + " (" + statutValidation + ")\n"
+                + "Justification : " + justification + "\n"
+                + "Recommandation : " + reco + "\n"
+                + "Analyses : " + ids + "\n"
+                + "Date : " + dateEvaluation.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
     }
+
 
 
 

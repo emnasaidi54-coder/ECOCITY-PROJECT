@@ -2,14 +2,8 @@ package models.TacheDeRanim;
 
 import java.time.LocalDateTime;
 
-public class AnalyseLaboratoire implements java.io.Serializable {
-    static String exigerTexte(String valeur, String champ)
-    {
-        if (valeur == null || valeur.trim().isEmpty())
-            throw new IllegalArgumentException(champ + " obligatoire");
-        return valeur.trim();
-    }
-
+public class AnalyseLaboratoire implements java.io.Serializable, models.TacheDeDouis.Validable
+{
     private final String idAnalyse;
     private String typeAnalyse;
     private final LocalDateTime dateAnalyse;
@@ -17,6 +11,14 @@ public class AnalyseLaboratoire implements java.io.Serializable {
     private String uniteMesure;
     private String laboratoire;
     private StatutValidation statutValidation;
+
+
+    static String exigerTexte(String valeur, String champ)
+    {
+        if (valeur == null || valeur.trim().isEmpty())//ou tout simplement isBlank()
+            throw new IllegalArgumentException(champ + " obligatoire");
+        return valeur.trim();
+    }
 
     public AnalyseLaboratoire(String idAnalyse, String typeAnalyse, LocalDateTime dateAnalyse, String laboratoire)
     {
@@ -26,6 +28,18 @@ public class AnalyseLaboratoire implements java.io.Serializable {
         this.dateAnalyse = dateAnalyse;
         this.laboratoire = exigerTexte(laboratoire, "laboratoire");
         this.statutValidation = StatutValidation.En_Attente;
+    }
+    //permet à AlerteService de valider ou refuser une analyse
+    @Override
+    public void valider()
+    {
+        validerAnalyse();
+    }
+
+    @Override
+    public void refuser(String motif)
+    {
+        rejeterAnalyse();
     }
     //les getters
     public String getIdAnalyse()
@@ -94,8 +108,10 @@ public class AnalyseLaboratoire implements java.io.Serializable {
     @Override
     public String toString()
     {
-        return "Analyse[" + idAnalyse + ", " + typeAnalyse + ", " + consulterResultat()
-                + ", " + statutValidation + "]";
+        return idAnalyse + " - " + typeAnalyse + " (" + statutValidation + ")\n"
+                + "Laboratoire : " + laboratoire + "\n"
+                + "Résultat : " + consulterResultat() + "\n"
+                + "Date : " + dateAnalyse.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
     }
 
 

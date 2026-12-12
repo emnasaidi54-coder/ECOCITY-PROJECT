@@ -1,4 +1,6 @@
 package views;
+import services.TacheDeDouis.AlerteService;
+import services.TacheDeDouis.NotificationService;
 
 import controllers.AnalyseController;
 import controllers.EvaluationRisqueController;
@@ -18,26 +20,24 @@ import services.LaboratoireService;
 import java.lang.reflect.Field;
 import java.time.LocalDateTime;
 
-/** Lancement temporaire du module 5 : on ne touche pas au Main partagé. */
 public class TestTacheRanim extends Application {
 
     @Override
-    public void start(Stage stage) {
+    public void start(Stage stage)
+    {
         // Données fictives qui remplacent, pour l'instant, les modules des collègues
-        Signalement signalement = new SignalementMarin("S1", "Eau trouble près de la plage",
-                "Plage de Gabès", LocalDateTime.now(), LocalDateTime.now(), "Zone A");
-        Incident incident = new Incident(signalement, "Pollution confirmée");
+        Signalement signalement = new SignalementMarin("S1", "Fumée noire près de l'usine",
+                "Zone industrielle de Gabès", LocalDateTime.now(), LocalDateTime.now(), "Zone A");        Incident incident = new Incident(signalement, "Pollution confirmée");
         fixerIdIncident(incident, "INC-TEST-1");   // même incident à chaque lancement (voir la méthode)
         Expert expert = new Expert("E1", "Ben Salah", "Sami", "expert@gabes.tn", "hash", "22334455", "Eau");
 
         // Les données sont enregistrées dans ce fichier : on les retrouve au prochain lancement
         LaboratoireService service = LaboratoireFichier.ouvrir("donnees_labo.dat");
+        new EvaluationRisqueController(service, new AlerteService(new NotificationService()));
 
         PrelevementView vuePrelevement = new PrelevementView(new PrelevementController(service), service, incident);
-        AnalyseView vueAnalyse = new AnalyseView(new AnalyseController(service), service,
-                incident, expert);
-        EvaluationView vueEvaluation = new EvaluationView(new EvaluationRisqueController(service),
-                service, incident, expert);
+        AnalyseView vueAnalyse = new AnalyseView(new AnalyseController(service), service, incident, expert);
+        EvaluationView vueEvaluation = new EvaluationView(new EvaluationRisqueController(service), service, incident, expert);
 
         Tab ongletPrelevement = new Tab("Prélèvements", vuePrelevement.getRoot());
         Tab ongletAnalyse = new Tab("Analyses", vueAnalyse.getRoot());
@@ -50,16 +50,11 @@ public class TestTacheRanim extends Application {
         TabPane onglets = new TabPane(ongletPrelevement, ongletAnalyse, ongletEvaluation);
         onglets.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
 
-        stage.setTitle("Gabès Respire - Espace expert (test module 5)");
+        stage.setTitle("Gabès Respire - Espace expert");
         stage.setScene(new Scene(onglets, 1050, 780));
         stage.show();
     }
 
-    /*
-     * Incident génère un identifiant aléatoire à chaque création. Pour retrouver l'historique après
-     * une fermeture, ce test impose un identifiant fixe. Dans l'application finale, le membre 4
-     * devra conserver ses incidents (ou offrir un constructeur avec identifiant).
-     */
     private static void fixerIdIncident(Incident incident, String id) {
         try {
             Field champ = Incident.class.getDeclaredField("idIncident");

@@ -22,6 +22,10 @@ public class PrelevementController
         {
             return null;
         }
+        if (service.trouverPrelevement(id == null ? "" : id.trim()).isPresent())
+        {
+            throw new IllegalStateException("Cet identifiant de prélèvement existe déjà");
+        }
         Prelevement p = new Prelevement(id, type, LocalDateTime.now(), incident.getSignalement().getLocalisation(), description);
         service.ajouterPrelevement(incident.getIdIncident(), p);
         incident.ajouterHistorique("Prélèvement " + id + " ajouté");

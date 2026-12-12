@@ -19,7 +19,8 @@ import services.LaboratoireService;
 
 import java.util.ArrayList;
 
-public class EvaluationView {
+public class EvaluationView
+{
 
     private VBox root;
     private ListView<AnalyseLaboratoire> listeAnalyses;   // analyses validées pas encore évaluées
@@ -34,8 +35,8 @@ public class EvaluationView {
     private Incident incident;
     private Expert expert;
 
-    public EvaluationView(EvaluationRisqueController controller,
-                          LaboratoireService service, Incident incident, Expert expert) {
+    public EvaluationView(EvaluationRisqueController controller, LaboratoireService service, Incident incident, Expert expert)
+    {
         this.controller = controller;
         this.service = service;
         this.incident = incident;
@@ -93,7 +94,8 @@ public class EvaluationView {
         actualiser();
     }
 
-    private void creer() {
+    private void creer()
+    {
         controller.creer(incident, expert, champId.getText(), choixNiveau.getValue(),
                 champJustification.getText(), champRecommandation.getText(),
                 new ArrayList<>(listeAnalyses.getSelectionModel().getSelectedItems()));
@@ -101,14 +103,16 @@ public class EvaluationView {
         actualiser();
     }
 
-    private void viderChamps() {
+    private void viderChamps()
+    {
         champId.clear();
         champJustification.clear();
         champRecommandation.clear();
         choixNiveau.setValue(null);
     }
 
-    private EvaluerRisque choisie() {
+    private EvaluerRisque choisie()
+    {
         EvaluerRisque e = liste.getSelectionModel().getSelectedItem();
         if (e == null) {
             Messages.erreur("Sélectionnez une évaluation dans la liste");
@@ -116,7 +120,8 @@ public class EvaluationView {
         return e;
     }
 
-    private void modifier() {
+    private void modifier()
+    {
         EvaluerRisque e = choisie();
         if (e == null) return;
         controller.modifier(incident, e.getIdEvaluation(), choixNiveau.getValue(),
@@ -125,7 +130,8 @@ public class EvaluationView {
         liste.refresh();
     }
 
-    private void valider() {
+    private void valider()
+    {
         EvaluerRisque e = choisie();
         if (e == null) return;
         Alerte alerte = controller.valider(incident, e.getIdEvaluation());
@@ -135,12 +141,14 @@ public class EvaluationView {
         }
     }
 
-    public void actualiser() {
+    public void actualiser()
+    {
         listeAnalyses.getItems().setAll(controller.analysesDisponibles(incident));
         liste.getItems().setAll(service.evaluationsDeIncident(incident.getIdIncident()));
     }
 
-    public VBox getRoot() {
+    public VBox getRoot()
+    {
         return root;
     }
 }

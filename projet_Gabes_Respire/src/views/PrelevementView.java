@@ -18,13 +18,14 @@ public class PrelevementView
     private TextField champId;
     private TextField champType;
     private TextField champDescription;
-    private ListView<Prelevement> liste;     // historique : rechargé depuis le service à chaque ouverture
+    private ListView<Prelevement> liste;     // historique rechargé depuis le service a chaque ouverture
 
     private PrelevementController controller;
     private LaboratoireService service;
     private Incident incident;
 
-    public PrelevementView(PrelevementController controller, LaboratoireService service, Incident incident) {
+    public PrelevementView(PrelevementController controller, LaboratoireService service, Incident incident)
+    {
         this.controller = controller;
         this.service = service;
         this.incident = incident;
@@ -60,9 +61,11 @@ public class PrelevementView
         actualiser();
     }
 
-    private void ajouter() {
+    private void ajouter()
+    {
         Prelevement p = controller.creer(incident, champId.getText(), champType.getText(), champDescription.getText());
-        if (p == null) {
+        if (p == null)
+        {
             Messages.erreur("Incident résolu : prélèvement refusé");
             return;
         }
@@ -72,11 +75,13 @@ public class PrelevementView
         actualiser();
     }
 
-    public void actualiser() {
+    public void actualiser()
+    {
         liste.getItems().setAll(service.prelevementsDeIncident(incident.getIdIncident()));
     }
 
-    public VBox getRoot() {
+    public VBox getRoot()
+    {
         return root;
     }
 }
