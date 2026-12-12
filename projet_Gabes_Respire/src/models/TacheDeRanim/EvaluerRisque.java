@@ -35,7 +35,8 @@ public class EvaluerRisque
     {
         if (analysesSupport.isEmpty())
             throw new IllegalStateException("Évaluation impossible sans analyse");
-        for (AnalyseLaboratoire a : analysesSupport) {
+        for (AnalyseLaboratoire a : analysesSupport)
+        {
             if (!a.estValidee())
                 throw new IllegalStateException("Analyse non validée : " + a.getIdAnalyse());
         }
