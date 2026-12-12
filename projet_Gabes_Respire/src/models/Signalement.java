@@ -13,20 +13,6 @@ public abstract class Signalement implements Suivable {
     protected StatutSignalement statut;
     //liste pour les pieces jointes concernant ce signalement
     private ArrayList<PieceJointe> piecesJointes = new ArrayList<>();
-    @Override
-    public String consulterEtat() {
-        return "Signalement " + idSignalement + " : " + statut;
-    }
-
-    @Override
-    public void ajouterHistorique(String entree) {
-        if (entree != null && !entree.isBlank())
-            historique.add(LocalDateTime.now().format(FORMAT) + " - " + entree);
-    }
-
-    public ArrayList<String> getHistorique() {
-        return historique;
-    }
     private ArrayList<String> historique = new ArrayList<>();
     protected static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
@@ -37,8 +23,9 @@ public abstract class Signalement implements Suivable {
         this.dateSignalement = dateSignalement;
         this.dateObservation = dateObservation;
         this.statut=StatutSignalement.NOUVEAU;
+        ajouterHistorique("Signalement créé");//enregistrement des traces
     }
-    Scanner sc = new Scanner(System.in);
+    static final Scanner sc = new Scanner(System.in);
     public Signalement() {
         System.out.println("Identifiant du signalement :");
         this.idSignalement = sc.nextLine();
@@ -50,6 +37,7 @@ public abstract class Signalement implements Suivable {
         this.dateObservation = LocalDateTime.parse(sc.nextLine(), FORMAT);
         this.dateSignalement = LocalDateTime.now();
         this.statut = StatutSignalement.NOUVEAU;  // statut initial toujours NOUVEAU
+        ajouterHistorique("Signalement créé");//enregistrement des traces
     }
 
     public String getIdSignalement() {
@@ -80,6 +68,10 @@ public abstract class Signalement implements Suivable {
         return piecesJointes;
     }
 
+    public ArrayList<String> getHistorique() {
+        return historique;
+    }
+
     public void setDescription(String description) {
         this.description = description;
     }
@@ -90,6 +82,10 @@ public abstract class Signalement implements Suivable {
 
     //methode changer Statut
     public void setStatut(StatutSignalement statut) {
+        if (statut == null) {
+            return; // un statut vide est ignoré
+        }
+        ajouterHistorique("Statut : " + this.statut + " -> " + statut);
         this.statut = statut;
     }
     // methode pour  modifie les informations du signalement.
@@ -97,11 +93,26 @@ public abstract class Signalement implements Suivable {
         this.description = description;
         this.dateObservation = dateObservation;
         this.localisation = localisation;
+        ajouterHistorique("Informations modifiées");
     }
 
     public void ajouterPieceJointe(PieceJointe piece) {
-        if(piece!=null)
-        piecesJointes.add(piece);
+        if(piece!=null) {
+            piecesJointes.add(piece);
+            ajouterHistorique("Pièce jointe ajoutée : " + piece.getNomFichier());}
+
+    }
+
+    @Override
+    public String consulterEtat() {
+        return "Signalement numero  " + idSignalement + " : " + statut;
+    }
+
+    //conservation le traitement effectue au signalement
+    @Override
+    public void ajouterHistorique(String entree) {
+        if (entree != null && !entree.isBlank())
+            historique.add(LocalDateTime.now().format(FORMAT) + " - " + entree);
     }
 
     @Override
@@ -116,4 +127,5 @@ public abstract class Signalement implements Suivable {
                 ", piecesJointes=" + piecesJointes +
                 '}';
     }
+
 }
