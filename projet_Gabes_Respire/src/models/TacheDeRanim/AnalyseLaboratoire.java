@@ -4,8 +4,11 @@ import java.time.LocalDateTime;
 
 public class AnalyseLaboratoire
 {
-    public static String exigerTexte(String idPrelevement, String idPrelevement1) {
-        return null;
+    static String exigerTexte(String valeur, String champ)
+    {
+        if (valeur == null || valeur.trim().isEmpty())
+            throw new IllegalArgumentException(champ + " obligatoire");
+        return valeur.trim();
     }
 
     private final String idAnalyse;

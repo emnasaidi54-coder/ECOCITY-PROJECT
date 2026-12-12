@@ -14,17 +14,9 @@ public class Prelevement
     private final List<AnalyseLaboratoire> analyses = new ArrayList<>();
 
 
-    static String exigerTexte(String valeur, String champ) {
-        if (valeur == null || valeur.trim().isEmpty()) {
-            System.out.println(champ + " obligatoire");
-            return null;   // null = valeur refusée
-        }
-        return valeur.trim();
-    }
-
-    private Prelevement(String idPrelevement, String typeEchantillon,
-                        LocalDateTime datePrelevement, String lieuPrelevement,
-                        String description) {
+    public Prelevement(String idPrelevement, String typeEchantillon, LocalDateTime datePrelevement, String lieuPrelevement,
+                       String description)
+    {
         this.idPrelevement = idPrelevement.trim();
         this.typeEchantillon = typeEchantillon.trim();
         this.datePrelevement = datePrelevement;
@@ -33,7 +25,8 @@ public class Prelevement
     }
 
     public void enregistrerPrelevement() {}
-    public boolean associerAnalyse(AnalyseLaboratoire analyse) {
+    public boolean associerAnalyse(AnalyseLaboratoire analyse)
+    {
         if (analyse == null) {
             System.out.println("analyse obligatoire");
             return false;
@@ -45,7 +38,10 @@ public class Prelevement
         analyses.add(analyse);
         return true;
     }
-    public List<AnalyseLaboratoire> getAnalyses() { return Collections.unmodifiableList(analyses); }
+    public List<AnalyseLaboratoire> getAnalyses()
+    {
+        return Collections.unmodifiableList(analyses);
+    }
 
     public String getIdPrelevement()
     {
