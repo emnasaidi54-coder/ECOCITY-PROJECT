@@ -21,8 +21,8 @@
                     style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F;"/>
             <Button text="Mes signalements" maxWidth="Infinity" disable="true"
                     style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F;"/>
-            <Button text="Notifications" maxWidth="Infinity" disable="true"
-                    style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F;"/>
+            <Button fx:id="menuNotifications" text="Notifications" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F; -fx-cursor: hand;"/>
             <Button text="Mon profil" maxWidth="Infinity"
                     style="-fx-background-color: #F5E9D3; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
             <Region VBox.vgrow="ALWAYS"/>

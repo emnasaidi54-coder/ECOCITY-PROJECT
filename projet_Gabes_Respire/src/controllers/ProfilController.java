@@ -17,6 +17,7 @@ import models.Signalement;
 public class ProfilController {
 
     //éléments de profileview.fxml
+    @FXML private Button menuNotifications;
     @FXML private Label labelCompte;
     @FXML private Label labelNomComplet;
     @FXML private Label labelEmail;
@@ -66,6 +67,7 @@ public class ProfilController {
         boutonAnnuler.setOnAction(e -> { remplirVue(); basculerEdition(false); });
         boutonEnregistrer.setOnAction(e -> onEnregistrer());
         boutonDeconnexion.setOnAction(e -> onDeconnexion());
+        menuNotifications.setOnAction(e -> onNotifications());
         remplirVue();
     }
 
@@ -130,5 +132,23 @@ public class ProfilController {
                 ? "-fx-text-fill: #2E7D32; -fx-font-weight: bold;"
                 : "-fx-text-fill: #B83227; -fx-font-weight: bold;");
         labelMessage.setText(message);
+    }
+
+
+    private void onNotifications() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/notifications.fxml"));
+            Parent racine = loader.load();   // fx:controller est dans son FXML : pas de setController ici
+            NotificationController nc = loader.getController();
+            nc.setIdUtilisateur(citoyen.getId());
+            Stage fenetre = new Stage();
+            fenetre.initOwner(stage);
+            fenetre.setTitle("Gabès Respire - Notifications");
+            fenetre.setScene(new Scene(racine, 900, 650));
+            fenetre.show();
+        } catch (IOException e) {
+            labelMessage.setStyle("-fx-text-fill: #B83227; -fx-font-weight: bold;");
+            labelMessage.setText("Impossible d'ouvrir les notifications.");
+        }
     }
 }

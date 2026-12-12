@@ -1,6 +1,10 @@
 package models;
 import java.time.LocalDateTime;
-public abstract class Utilisateur 
+import java.util.ArrayList;
+import java.util.List;
+import models.TacheDeDouis.Notification;
+
+public abstract class Utilisateur implements Notifiable
 {
 	//declaration des attribus
 	
@@ -112,6 +116,24 @@ public abstract class Utilisateur
 	    setNom(nom);
 	    setPrenom(prenom);
 	    setTelephone(telephone);
+	}
+
+	//  1 utilisateur reçoit 0..* notifications
+	private List<Notification> notifications = new ArrayList<>();
+
+	@Override
+	public void recevoirNotification(Notification notification) {
+		if (notification == null) {
+			throw new IllegalArgumentException("Notification vide.");
+		}
+		if (!id.equals(notification.getIdDestinataire())) {
+			throw new IllegalArgumentException("Notification destinée à un autre utilisateur.");
+		}
+		notifications.add(notification);
+	}
+
+	public List<Notification> getNotifications() {
+		return new ArrayList<>(notifications);   // copie défensive
 	}
 	
 }

@@ -41,7 +41,7 @@ public class NotificationController {
     private final NotificationService service = new NotificationService();
 
     // Utilisateur connecté : fictif pour l'instant, il viendra du module de connexion à l'intégration
-    private final String idUtilisateur = "U1";
+    private  String idUtilisateur = "U1";
 
     // Format de date affiché : "5 déc. · 09:00"
     private final DateTimeFormatter format = DateTimeFormatter.ofPattern("d MMM · HH:mm", Locale.FRENCH);
@@ -103,6 +103,10 @@ public class NotificationController {
 
     // ---------- Méthodes internes ----------
 
+    public void setIdUtilisateur(String id) {
+        this.idUtilisateur = id;
+        rafraichir();
+    }
     // Données fictives pour tester l'écran
     private void chargerDonneesDeTest() {
         service.envoyer(new Notification("N1", idUtilisateur,
