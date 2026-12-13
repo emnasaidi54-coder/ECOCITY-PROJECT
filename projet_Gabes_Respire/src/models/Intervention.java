@@ -169,6 +169,17 @@ public class Intervention {
         incident.retirerIntervention(this);
         incident.ajouterHistorique("Intervention " + idIntervention + " annulée");
     }
+    public String getDateAffichee() {
+        return dateIntervention == null ? "—" : dateIntervention.format(FORMAT);
+    }
+
+    public String getAgentAffiche() {
+        return agent == null ? "Non affecté" : agent.getPrenom() + " " + agent.getNom();
+    }
+
+    public String getStatutAffiche() {
+        return statut.getLibelle();
+    }
 
 
 
