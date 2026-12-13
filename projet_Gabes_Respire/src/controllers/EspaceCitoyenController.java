@@ -31,6 +31,7 @@ public class EspaceCitoyenController {
     @FXML private Button menuProfil;
     @FXML private Button boutonNouveauSignalement;
     @FXML private Button boutonDeconnexion;
+    @FXML private Button menuMesSignalement;
 
     private Stage stage;
     private ConnexionController connexionController;
@@ -60,6 +61,7 @@ public class EspaceCitoyenController {
     private void initialize() {
         menuProfil.setOnAction(e -> new ProfilController(stage, connexionController, citoyen).afficher());
         menuNotifications.setOnAction(e -> onNotifications());
+        menuMesSignalement.setOnAction(e -> new HistoriqueController(stage, connexionController, citoyen).afficher());
         boutonDeconnexion.setOnAction(e -> onDeconnexion());
         remplirVue();
     }
