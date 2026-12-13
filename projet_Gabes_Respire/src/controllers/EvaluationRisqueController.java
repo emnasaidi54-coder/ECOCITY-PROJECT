@@ -12,17 +12,18 @@ import services.TacheDeDouis.ArchiveService;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
+// gérer les évaluations de risque : proposer à l'expert les analyses utilisables, créer
+// l'évaluation, la modifier, la valider (et préparer une alerte si le niveau est Alerte).
 public class EvaluationRisqueController
 {
     private final LaboratoireService service;
     private final AlerteService alerteService;   // peut rester null (lalerte nest pas conservee)
-
+//constructeur1
     public EvaluationRisqueController(LaboratoireService service)
     {
         this(service, null);
     }
-
+//constructeur2;avec le service d'alertes  pour conserver les alertes créées.
     public EvaluationRisqueController(LaboratoireService service, AlerteService alerteService)
     {
         this.service = service;
@@ -42,7 +43,7 @@ public class EvaluationRisqueController
         }
         return libres;
     }
-
+    //dire si une analyse est déjà utilisée dans une évaluation de l'incident
     private boolean dejaEvaluee(Incident incident, AnalyseLaboratoire a)
     {
         for (EvaluerRisque e : service.evaluationsDeIncident(incident.getIdIncident()))
@@ -54,7 +55,7 @@ public class EvaluationRisqueController
         }
         return false;
     }
-
+//créer une évaluation à partir des analyses choisies dans la liste
     public EvaluerRisque creer(Incident incident, Expert expert, String id, NiveauRisque niveau, String justification, String recommandation, List<AnalyseLaboratoire> choisies)
     {
         if (expert == null)
@@ -83,7 +84,7 @@ public class EvaluationRisqueController
         incident.ajouterHistorique("Évaluation " + e.getIdEvaluation() + " (" + niveau + ") par " + expert.getNom());
         return e;
     }
-
+   // modifier le niveau, la justification ou la recommandation (interdit si déjà validée : règle dans le modèle)
     public void modifier(Incident incident, String idEvaluation, NiveauRisque niveau,
                          String justification, String recommandation)
     {
@@ -111,7 +112,7 @@ public class EvaluationRisqueController
         }
         return new Alerte("AL-" + idEvaluation, titre, e.getRecommandation(), zone);
     }
-
+// donner le motif à passer à ArchiveService.archiver(...) à la clôture d'un incident
     public String motifArchivage(Incident incident) {
         for (EvaluerRisque e : service.evaluationsDeIncident(incident.getIdIncident()))
         {
@@ -122,7 +123,7 @@ public class EvaluationRisqueController
         }
         return ArchiveService.MOTIF_HISTORIQUE;
     }
-
+//retrouver une évaluation par son identifiant, ou lancer une erreur si elle n'existe pas
     private EvaluerRisque trouver(String idEvaluation)
     {
         Optional<EvaluerRisque> e = service.trouverEvaluation(idEvaluation);

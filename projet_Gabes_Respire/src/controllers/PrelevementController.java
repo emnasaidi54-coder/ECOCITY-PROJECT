@@ -1,4 +1,6 @@
 package controllers;
+// reçoit la demande de l'écran "créer un prélèvement", applique les règles,
+// crée l'objet Prelevement et le range.
 
 import models.Incident;
 import models.StatutIncident;
@@ -10,12 +12,13 @@ import java.time.LocalDateTime;
 public class PrelevementController
 {
     private final LaboratoireService service;
-
+//constructeur
     public PrelevementController(LaboratoireService service)
     {
         this.service = service;
     }
-
+// créer un prélèvement pour un incident.
+//RENVOIE : le prélèvement créé, ou null si l'incident est déjà résolu (action refusée sans erreur)
     public Prelevement creer(Incident incident, String id, String type, String description)
     {
         if (incident.getEtatIncident() == StatutIncident.RESOLU)

@@ -6,7 +6,8 @@ import models.StatutIncident;
 import models.TacheDeRanim.AnalyseLaboratoire;
 import services.LaboratoireService;
 import java.util.Optional;
-
+//gérer tout ce qui concerne les analyses de laboratoire : créer, saisir le résultat,
+//valider, rejeter. Il applique les règles et garde une trace dans l'historique de l'incident.
 public class AnalyseController
 {
     private final LaboratoireService service;
@@ -15,7 +16,8 @@ public class AnalyseController
     {
         this.service = service;
     }
-
+//ajouter une analyse à un prélèvement existant.
+//cette méthode ne renvoie rien (void) : en cas de problème, elle lance une erreur avec un message
     public void ajouterAnalyse(Incident incident, String idPrelevement, AnalyseLaboratoire a)
     {
         if (incident.getEtatIncident() == StatutIncident.RESOLU)
@@ -37,7 +39,7 @@ public class AnalyseController
         service.ajouterAnalyse(idPrelevement, a);
         incident.ajouterHistorique("Analyse " + a.getIdAnalyse() + " créée sur le prélèvement " + idPrelevement);
     }
-
+//saisir le résultat (valeur + unité) d'une analyse
     public void enregistrerResultat(Incident incident, String idAnalyse, String resultat, String unite)
     {
         AnalyseLaboratoire a = trouver(idAnalyse);
@@ -46,7 +48,7 @@ public class AnalyseController
         incident.ajouterHistorique("Résultat saisi pour l'analyse " + idAnalyse);
     }
 
-
+//valider une analyse. Seul un Expert peut le faire, avec une conclusion écrite
     public void validerAnalyse(Incident incident, String idAnalyse, Expert expert, String conclusion)
     {
         if (expert == null)
@@ -63,7 +65,7 @@ public class AnalyseController
         service.sauvegarder();
         incident.ajouterHistorique("Analyse " + idAnalyse + " validée par " + expert.getNom());
     }
-
+//rejeter une analyse (résultat douteux). Le modèle refuse s'il n'y a pas de résultat
     public void rejeterAnalyse(Incident incident, String idAnalyse)
     {
         AnalyseLaboratoire a = trouver(idAnalyse);
@@ -71,7 +73,7 @@ public class AnalyseController
         service.sauvegarder();
         incident.ajouterHistorique("Analyse " + idAnalyse + " rejetée");
     }
-
+//retrouver une analyse par son identifiant, ou lancer une erreur si elle n'existe pas.
     private AnalyseLaboratoire trouver(String idAnalyse)
     {
         Optional<AnalyseLaboratoire> a = service.trouverAnalyse(idAnalyse);
