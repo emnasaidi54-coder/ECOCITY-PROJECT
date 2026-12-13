@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="760.0" prefWidth="1220.0" style="-fx-background-color: #F7F3EA; -fx-font-family: 'Segoe UI', Arial, sans-serif;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="controllers.EspaceExpertController">
+
+    <!-- MENU LATÉRAL GAUCHE -->
+    <left>
+        <VBox prefWidth="235.0" spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E5DEC9; -fx-border-width: 0 1 0 0;">
+            <padding>
+                <Insets bottom="20.0" left="18.0" right="18.0" top="22.0" />
+            </padding>
+
+            <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E2421;" text="GABÈS RESPIRE" />
+            <Label style="-fx-background-color: #E6F2EE; -fx-text-fill: #0E6B50; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10 4 10; -fx-background-radius: 6;" text="EXPERT SCIENTIFIQUE" />
+
+            <VBox spacing="6.0">
+                <padding>
+                    <Insets top="14.0" />
+                </padding>
+                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" style="-fx-background-color: #0E6B50; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12;" text="•  Analyses laboratoire" />
+                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" text="Évaluation du risque" />
+                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" text="Avis &amp; Validations" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <VBox spacing="6.0" style="-fx-background-color: #FAF7F0; -fx-border-color: #E5DEC9; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 12;">
+                <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;" text="GABÈS · LABORATOIRE" />
+                <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1E2421;" text="Notre oasis, notre avenir." wrapText="true" />
+                <Label style="-fx-font-size: 11px; -fx-text-fill: #6B7570;" text="Validation scientifique indépendante des prélèvements." wrapText="true" />
+            </VBox>
+
+            <Button maxWidth="Infinity" onAction="#handleChangerEspace" style="-fx-background-color: #FFFFFF; -fx-border-color: #D5CEB8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1E2421; -fx-font-weight: bold; -fx-padding: 8 12 8 12; -fx-cursor: hand;" text="Changer d'espace" />
+        </VBox>
+    </left>
+
+    <!-- CONTENU PRINCIPAL -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background: #F7F3EA; -fx-background-color: #F7F3EA;">
+            <content>
+                <VBox spacing="18.0" style="-fx-background-color: #F7F3EA;">
+                    <padding>
+                        <Insets bottom="26.0" left="28.0" right="28.0" top="20.0" />
+                    </padding>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label style="-fx-font-size: 12px; -fx-text-fill: #6B7570;" text="Espace expert / Laboratoire &amp; Évaluation du risque" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblExpertNom" style="-fx-background-color: #E6F2EE; -fx-text-fill: #0E6B50; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 6 12 6 12; -fx-background-radius: 14;" text="Expert habilité" />
+                    </HBox>
+
+                    <VBox spacing="4.0">
+                        <Label style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1E2421;" text="Espace expert &amp; laboratoire" />
+                        <Label fx:id="lblDomaine" style="-fx-font-size: 13px; -fx-text-fill: #5E6863;" text="Domaine d'expertise : Chimie environnementale &amp; Qualité de l'eau" />
+                    </VBox>
+
+                    <!-- 3 KPIs Figma Expert -->
+                    <HBox spacing="14.0">
+                        <VBox spacing="4.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E5DEC9; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;" HBox.hgrow="ALWAYS">
+                            <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;" text="04" />
+                            <Label style="-fx-font-size: 12px; -fx-text-fill: #5E6863;" text="Échantillons reçus" />
+                        </VBox>
+                        <VBox spacing="4.0" style="-fx-background-color: #FFF9EB; -fx-border-color: #F3DFB1; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;" HBox.hgrow="ALWAYS">
+                            <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #B7791F;" text="02" />
+                            <Label style="-fx-font-size: 12px; -fx-text-fill: #744210;" text="Résultats à interpréter" />
+                        </VBox>
+                        <VBox spacing="4.0" style="-fx-background-color: #EAF6F2; -fx-border-color: #BFE3D7; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;" HBox.hgrow="ALWAYS">
+                            <Label fx:id="lblNbValidations" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;" text="0" />
+                            <Label style="-fx-font-size: 12px; -fx-text-fill: #0E6B50;" text="Analyses certifiées" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Deux colonnes principales -->
+                    <HBox spacing="16.0">
+                        <!-- Colonne gauche : Échantillons & Disponibilité par jour/heure -->
+                        <VBox prefWidth="430.0" spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E5DEC9; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
+                            <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1E2421;" text="Échantillons en attente" />
+                            <ListView fx:id="lvEchantillons" prefHeight="155.0" style="-fx-background-color: #FAF7F0; -fx-border-color: #E5DEC9; -fx-border-radius: 8;" />
+
+                            <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E2421;" text="Disponibilité de l'expert (Jour &amp; Heure)" />
+                            <HBox spacing="8.0">
+                                <DatePicker fx:id="dpDateAnalyse" promptText="Jour" HBox.hgrow="ALWAYS" />
+                                <ComboBox fx:id="cbHeureAnalyse" prefWidth="105.0" promptText="Heure" />
+                            </HBox>
+                            <HBox spacing="8.0">
+                                <Button onAction="#handleVerifierCreneau" style="-fx-background-color: #E8A838; -fx-text-fill: #1E2421; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 12 8 12; -fx-cursor: hand;" text="Vérifier créneau" />
+                                <Button onAction="#handleReserverCreneau" style="-fx-background-color: #FFFFFF; -fx-border-color: #0E6B50; -fx-text-fill: #0E6B50; -fx-font-weight: bold; -fx-border-radius: 8; -fx-padding: 7 12 7 12; -fx-cursor: hand;" text="Bloquer créneau" />
+                            </HBox>
+                            <Label fx:id="lblDispoExpert" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;" text="" wrapText="true" />
+                        </VBox>
+
+                        <!-- Colonne droite : Évaluation du risque & Validation -->
+                        <VBox spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E5DEC9; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;" HBox.hgrow="ALWAYS">
+                            <HBox alignment="CENTER_LEFT">
+                                <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E2421;" text="Évaluation du risque &amp; Validation" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label fx:id="lblNiveauRisque" style="-fx-background-color: #E6F2EE; -fx-text-fill: #0E6B50; -fx-font-weight: bold; -fx-padding: 5 12 5 12; -fx-background-radius: 8;" text="NIVEAU : EN ATTENTE" />
+                            </HBox>
+
+                            <HBox spacing="10.0">
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <Label style="-fx-font-size: 11px; -fx-text-fill: #6B7570;" text="Réf. Analyse / Incident" />
+                                    <TextField fx:id="txtIdIncident" text="LAB-0248" />
+                                </VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <Label style="-fx-font-size: 11px; -fx-text-fill: #6B7570;" text="Valeur mesurée (mg/L)" />
+                                    <TextField fx:id="txtValeurMesuree" text="82.5" />
+                                </VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <Label style="-fx-font-size: 11px; -fx-text-fill: #6B7570;" text="Seuil critique (mg/L)" />
+                                    <TextField fx:id="txtSeuilCritique" text="100.0" />
+                                </VBox>
+                            </HBox>
+
+                            <Button onAction="#handleEvaluerRisque" style="-fx-background-color: #E8A838; -fx-text-fill: #1E2421; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 14 8 14; -fx-cursor: hand;" text="1. Calculer le niveau de risque" />
+
+                            <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1E2421;" text="2. Conclusion scientifique &amp; recommandations" />
+                            <TextArea fx:id="txtConclusion" prefHeight="75.0" promptText="Saisissez votre interprétation des résultats du laboratoire..." text="Concentration élevée détectée à proximité de l'oued ; surveillance renforcée recommandée." wrapText="true" />
+
+                            <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                                <Label fx:id="lblStatutValidation" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;" text="" HBox.hgrow="ALWAYS" />
+                                <Button onAction="#handleValiderAnalyse" style="-fx-background-color: #0E6B50; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 10 18 10 18; -fx-cursor: hand;" text="Soumettre et valider le résultat" />
+                            </HBox>
+
+                            <ListView fx:id="lvValidations" prefHeight="95.0" style="-fx-background-color: #FAF7F0; -fx-border-color: #E5DEC9; -fx-border-radius: 8;" />
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

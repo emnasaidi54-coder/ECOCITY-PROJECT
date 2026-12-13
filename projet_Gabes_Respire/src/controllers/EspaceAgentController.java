@@ -1,0 +1,129 @@
+package controllers;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+import models.AgentIntervenant;
+import models.GestionnaireAcces;
+import models.Intervention;
+import models.Utilisateur;
+
+public class EspaceAgentController {
+
+    @FXML private Label lblAgentNom;
+    @FXML private Label lblSpecialite;
+    @FXML private Label lblNbInterventions;
+    @FXML private TextField txtIdSignalement;
+    @FXML private CheckBox chkInfosCompletes;
+    @FXML private Label lblResultatVerification;
+    @FXML private DatePicker dpCreneau;
+    @FXML private ComboBox<String> cbHeure;
+    @FXML private ComboBox<String> cbNouveauStatut;
+    @FXML private Label lblResultatDispo;
+    @FXML private ListView<String> lvInterventions;
+
+    private AgentIntervenant agentCourant;
+
+    @FXML
+    public void initialize() {
+        cbHeure.setItems(FXCollections.observableArrayList("08:00", "10:00", "14:00", "16:00"));
+        cbHeure.getSelectionModel().select("09:00");
+        cbNouveauStatut.setItems(FXCollections.observableArrayList("PLANIFIEE", "EN_COURS", "TERMINEE"));
+        cbNouveauStatut.getSelectionModel().select("EN_COURS");
+        dpCreneau.setValue(LocalDate.now().plusDays(1));
+
+        Utilisateur u = GestionnaireAcces.getUtilisateurConnecte();
+        if (u instanceof AgentIntervenant) {
+            setAgent((AgentIntervenant) u);
+        } else {
+            // Mode démonstration autonome si lancé directement
+            AgentIntervenant demo = new AgentIntervenant(
+                    "AG-01", "Trabelsi", "Salma", "salma.trabelsi@gabes-respire.tn",
+                    "agent123", "+216 55 111 222", "Qualité de l'air & Contrôle industriel");
+            setAgent(demo);
+        }
+    }
+
+    public void setAgent(AgentIntervenant agent) {
+        this.agentCourant = agent;
+        lblAgentNom.setText("Agent : " + agent.getPrenom() + " " + agent.getNom());
+        lblSpecialite.setText("Une vue d'ensemble pour agir ensemble · Spécialité : " + agent.getSpecialite());
+        rafraichirListeInterventions();
+    }
+
+    private void rafraichirListeInterventions() {
+        lvInterventions.getItems().clear();
+        if (agentCourant != null && !agentCourant.getInterventions().isEmpty()) {
+            for (Intervention i : agentCourant.getInterventions()) {
+                lvInterventions.getItems().add(i.toString());
+            }
+            lblNbInterventions.setText(String.valueOf(agentCourant.getInterventions().size()));
+        } else {
+            lvInterventions.getItems().addAll(
+                    "[SG-0248] Odeur inhabituelle — Chott Essalem (À vérifier)",
+                    "[SG-0246] Rejet liquide — Oued Gabès (En cours d'inspection)",
+                    "[SG-0245] Fumée industrielle — Zone Ghannouch (Planifiée)");
+            lblNbInterventions.setText(agentCourant != null ? String.valueOf(agentCourant.getInterventions().size()) : "0");
+        }
+    }
+
+    @FXML
+    private void handleVerifierSignalement() {
+        String id = txtIdSignalement.getText();
+        boolean complet = chkInfosCompletes.isSelected();
+        boolean valide = agentCourant.verifierSignalement(id, complet);
+
+        if (valide) {
+            lblResultatVerification.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;");
+            lblResultatVerification.setText("Signalement " + id.trim() + " recevable : prêt pour intervention terrain.");
+        } else {
+            lblResultatVerification.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #C53030;");
+            lblResultatVerification.setText("Signalement non recevable : identifiant manquant ou dossier incomplet.");
+        }
+    }
+
+    @FXML
+    private void handleVerifierDispo() {
+        LocalDate date = dpCreneau.getValue() != null ? dpCreneau.getValue() : LocalDate.now();
+        String heureStr = cbHeure.getValue() != null ? cbHeure.getValue() : "10:00";
+        LocalTime heure = LocalTime.parse(heureStr);
+        LocalDateTime creneau = LocalDateTime.of(date, heure);
+
+        boolean dispo = agentCourant.estDisponible(creneau, null);
+        if (dispo) {
+            lblResultatDispo.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;");
+            lblResultatDispo.setText("Disponible le " + date + " à " + heureStr + " : mission assignable.");
+        } else {
+            lblResultatDispo.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #C53030;");
+            lblResultatDispo.setText("Indisponible le " + date + " : l'agent a déjà une intervention active ce jour-là.");
+        }
+    }
+
+    @FXML
+    private void handleMajStatut() {
+        String id = (txtIdSignalement.getText() == null || txtIdSignalement.getText().isBlank())
+                ? "SG-0248" : txtIdSignalement.getText().trim();
+        String statut = cbNouveauStatut.getValue();
+        agentCourant.mettreAJourStatut(id, statut);
+        lvInterventions.getItems().add(0, "[" + id + "] Statut mis à jour par " + agentCourant.getNom() + " -> " + statut);
+        lblResultatDispo.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;");
+        lblResultatDispo.setText("Statut du dossier " + id + " passé à " + statut + ".");
+    }
+
+    @FXML
+    private void handleChangerEspace() {
+        GestionnaireAcces.fermerSession();
+        Stage stage = (Stage) lblAgentNom.getScene().getWindow();
+        stage.close();
+    }
+}
