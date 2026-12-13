@@ -34,6 +34,8 @@ public class Intervention {
         incident.ajouterIntervention(this);//l'intervention en cours de création. Elle s'ajoute elle-même à la liste interventions de l'incident.
     }
 
+
+
     public String getIdIntervention() {
         return idIntervention;
     }

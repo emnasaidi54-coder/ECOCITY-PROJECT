@@ -3,6 +3,7 @@ package models;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;//pour générer des idIncidents aléatoirement
 
 public class Incident implements Suivable {
@@ -23,6 +24,10 @@ public class Incident implements Suivable {
         }
         if (signalement.getStatut() == StatutSignalement.REJETE) {
             throw new IllegalStateException("Un signalement rejeté ne peut pas devenir un incident.");
+        }
+        if (signalement.getStatut() != StatutSignalement.NOUVEAU) {
+            throw new IllegalStateException("Le signalement " + signalement.getIdSignalement()
+                    + " est déjà pris en charge (statut : " + signalement.getStatut() + ").");
         }
         if (descriptionConfirmee == null || descriptionConfirmee.isBlank()) {
             throw new IllegalArgumentException("La description confirmée est obligatoire.");
@@ -72,7 +77,9 @@ public class Incident implements Suivable {
         ajouterHistorique("Dossier transmis à l'archive");
     }
 
-
+    public List<Intervention> getInterventions() {
+        return List.copyOf(interventions);
+    }
 
     public String getIdIncident() {
         return idIncident;
@@ -114,5 +121,8 @@ public class Incident implements Suivable {
 
         this.historique.add("[" + dateHeureActuelle + "] " + entree);
 
+    }
+    public List<String> getHistorique() {
+        return List.copyOf(historique);
     }
 }
