@@ -4,9 +4,10 @@ module projet_Gabes_Respire {
 
     opens controllers to javafx.fxml;
     opens views to javafx.fxml;
+    opens models to javafx.base;
 
+    exports projet_Gabes_Respire;
     exports controllers;
     exports views;
     exports models;
 }
-
