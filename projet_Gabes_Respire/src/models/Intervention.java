@@ -14,7 +14,7 @@ public class Intervention {
     private String observations;
     private final Incident incident;     // une intervention appartient à un seul incident
     private AgentIntervenant agent;
-    public Intervention(String idIntervention, Incident incident, String mesures, LocalDateTime localDateTime, String description) {
+    public Intervention(String idIntervention, Incident incident, String description) {
         if (idIntervention == null || idIntervention.isBlank()) {
             throw new IllegalArgumentException("L'identifiant de l'intervention est obligatoire.");
         }
