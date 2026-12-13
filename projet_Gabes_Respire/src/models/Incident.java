@@ -37,7 +37,7 @@ public class Incident implements Suivable {
         this.signalement = signalement;
         this.descriptionConfirmee = descriptionConfirmee;
         signalement.setStatut(StatutSignalement.EN_COURS);
-        ajouterHistorique("Création de l'incident à partir du signalement " + signalement.getIdSignalement()+"date:");
+        ajouterHistorique("Création de l'incident à partir du signalement " + signalement.getIdSignalement());
 
     }
     public void confirmerIncident() {
@@ -124,5 +124,19 @@ public class Incident implements Suivable {
     }
     public List<String> getHistorique() {
         return List.copyOf(historique);
+    }
+    public String getIdCourt() {
+        return idIncident.length() > 12 ? idIncident.substring(0, 12).toUpperCase() : idIncident;
+    }
+
+    public String getEtat() {
+        return consulterEtat();
+    }
+
+    public String getDateAffichee() {
+        if (signalement.getDateSignalement() != null) {
+            return signalement.getDateSignalement().format(FORMAT);
+        }
+        return "—";
     }
 }
