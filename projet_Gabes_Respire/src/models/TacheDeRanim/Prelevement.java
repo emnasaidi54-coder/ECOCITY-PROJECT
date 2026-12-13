@@ -1,9 +1,12 @@
+// "throw new ..." = lancer une erreur avec un message : l'action est bloquée.
+// IllegalArgumentException veut dire "la valeur reçue n'est pas acceptable".
 package models.TacheDeRanim;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
+//un Prelevement est un échantillon pris sur le terrain (eau, air, aliment...)
+//pour un incident. Il garde la liste des analyses faites sur cet échantillon.
 public class Prelevement implements java.io.Serializable
 {
     private final String idPrelevement;
@@ -11,11 +14,13 @@ public class Prelevement implements java.io.Serializable
     private final LocalDateTime datePrelevement;
     private String lieuPrelevement;
     private String description;
+    // Liste des analyses faites sur ce prélèvement. Au départ elle est vide : "new ArrayList<>()".
     private final List<AnalyseLaboratoire> analyses = new ArrayList<>();
 
 
     public Prelevement(String idPrelevement, String typeEchantillon, LocalDateTime datePrelevement, String lieuPrelevement, String description)
     {
+        // exigerTexte (classe AnalyseLaboratoire) refuse un texte vide et enlève les espaces inutiles
         this.idPrelevement = AnalyseLaboratoire.exigerTexte(idPrelevement, "idPrelevement");
         this.typeEchantillon = AnalyseLaboratoire.exigerTexte(typeEchantillon, "typeEchantillon");
         if (datePrelevement == null) throw new IllegalArgumentException("datePrelevement obligatoire");
@@ -25,6 +30,8 @@ public class Prelevement implements java.io.Serializable
     }
 
     public void enregistrerPrelevement() {}
+  //ajouter une analyse à ce prélèvement.
+  //Renvoie true si l'ajout est fait, false si l'analyse est refusée (vide ou déjà présente).
     public boolean associerAnalyse(AnalyseLaboratoire analyse)
     {
         if (analyse == null) {
@@ -38,11 +45,13 @@ public class Prelevement implements java.io.Serializable
         analyses.add(analyse);
         return true;
     }
+
+    //donner la liste des analyses SANS permettre de la modifier de l'extérieur.
     public List<AnalyseLaboratoire> getAnalyses()
     {
         return Collections.unmodifiableList(analyses);
     }
-
+//les getters
     public String getIdPrelevement()
     {
         return idPrelevement;

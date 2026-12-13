@@ -4,7 +4,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
+//EvaluerRisque est l'avis de l'expert sur la gravité d'une pollution
+//(niveau Normal, Vigilance ou Alerte), avec sa justification et sa recommandation.
+//Règle principale : elle s'appuie UNIQUEMENT sur des analyses validées, jamais sur une simple photo ou un témoignage.
+//Serializable = peut être enregistrée dans le fichier
 public class EvaluerRisque implements java.io.Serializable, models.TacheDeDouis.Validable{
     private final String idEvaluation;
     private final LocalDateTime dateEvaluation;
@@ -13,7 +16,7 @@ public class EvaluerRisque implements java.io.Serializable, models.TacheDeDouis.
     private String recommandation;
     private StatutValidation statutValidation = StatutValidation.En_Attente;
     private final List<AnalyseLaboratoire> analysesSupport;
-
+//refuser un niveau de risque vide (null)
     private static NiveauRisque exigerNiveau(NiveauRisque n)
     {
         if (n == null) throw new IllegalArgumentException("niveauRisque obligatoire");
@@ -43,7 +46,7 @@ public class EvaluerRisque implements java.io.Serializable, models.TacheDeDouis.
             throw new IllegalStateException("Une évaluation ALERTE exige une recommandation");
         return niveauRisque;
     }
-
+//changer le niveau, la justification et la recommandation. Interdit une fois l'évaluation validée
     public void modifierEvaluation(NiveauRisque niveau, String justification, String recommandation)
     {
         if (statutValidation == StatutValidation.Validee)
@@ -53,13 +56,13 @@ public class EvaluerRisque implements java.io.Serializable, models.TacheDeDouis.
         this.recommandation = recommandation == null ? "" : recommandation.trim();
     }
 
-    // Contrat Validable
+    // version "Validable" de la validation ; elle appelle validerEvaluation()
     @Override
     public void valider()
     {
         validerEvaluation();
     }
-
+//refuser l'évaluation (état Rejetee). Impossible si elle est déjà validée. "motif" n'est pas conservé
     @Override
     public void refuser(String motif)
     {

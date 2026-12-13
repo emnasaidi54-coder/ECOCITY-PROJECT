@@ -1,7 +1,9 @@
 package models.TacheDeRanim;
 
 import java.time.LocalDateTime;
-
+// une AnalyseLaboratoire est une analyse faite par un laboratoire sur un prélèvement
+// Elle contient le résultat et son état de validation.
+//Serializable : l'objet peut être enregistré dans le fichier donnees_labo.dat.
 public class AnalyseLaboratoire implements java.io.Serializable, models.TacheDeDouis.Validable
 {
     private final String idAnalyse;
@@ -12,13 +14,15 @@ public class AnalyseLaboratoire implements java.io.Serializable, models.TacheDeD
     private String laboratoire;
     private StatutValidation statutValidation;
 
-
+//vérifier qu'un texte n'est pas vide ; sinon l'action est bloquée avec un message.
     static String exigerTexte(String valeur, String champ)
     {
         if (valeur == null || valeur.trim().isEmpty())//ou tout simplement isBlank()
             throw new IllegalArgumentException(champ + " obligatoire");
         return valeur.trim();
     }
+//AnalyseLaboratoire:fabriquer une analyse. Elle démarre sans résultat et à l'état En_Attente.
+//les champs obligatoires sont vérifiés : un identifiant, un type ou un laboratoire vide est refusé.
 
     public AnalyseLaboratoire(String idAnalyse, String typeAnalyse, LocalDateTime dateAnalyse, String laboratoire)
     {
@@ -72,6 +76,7 @@ public class AnalyseLaboratoire implements java.io.Serializable, models.TacheDeD
     }
 
     //saisie du resultat de l analyse par l expert
+    //Interdit si l'analyse est déjà validée
     public void enregistrerResultat(String resultat, String uniteMesure)
     {
         if (statutValidation == StatutValidation.Validee)
@@ -80,7 +85,7 @@ public class AnalyseLaboratoire implements java.io.Serializable, models.TacheDeD
         this.uniteMesure = exigerTexte(uniteMesure, "uniteMesure");
         this.statutValidation = StatutValidation.En_Attente;
     }
-
+   //donner le résultat sous forme de texte lisible : "6.1 pH" ou "Aucun résultat pour le moment"
     public String consulterResultat()
     {
         if (resultat == null) return "Aucun résultat pour le moment";
