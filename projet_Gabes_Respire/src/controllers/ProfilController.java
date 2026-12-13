@@ -35,7 +35,7 @@ public class ProfilController {
     @FXML private Button boutonAnnuler;
     @FXML private Button boutonDeconnexion;
     @FXML private ListView<String> listeSignalements;
-
+    @FXML private Button menuAccueil;
 
     private Stage stage;
     private ConnexionController connexionController;
@@ -68,6 +68,7 @@ public class ProfilController {
         boutonEnregistrer.setOnAction(e -> onEnregistrer());
         boutonDeconnexion.setOnAction(e -> onDeconnexion());
         menuNotifications.setOnAction(e -> onNotifications());
+        menuAccueil.setOnAction(e -> new EspaceCitoyenController(stage, connexionController, citoyen).afficher());
         remplirVue();
     }
 

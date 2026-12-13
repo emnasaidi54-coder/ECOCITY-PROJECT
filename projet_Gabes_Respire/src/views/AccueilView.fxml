@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1000.0" prefHeight="680.0"
+            style="-fx-background-color: #FDF6E7;"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+    <left>
+        <VBox prefWidth="190.0" spacing="6.0"
+              style="-fx-background-color: white; -fx-border-color: #EDE3CC; -fx-border-width: 0 1 0 0;">
+            <padding><Insets top="18" right="14" bottom="18" left="14"/></padding>
+            <Label text="GABÈS RESPIRE"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+            <Label text="CITOYEN"
+                   style="-fx-background-color: #E1EEE8; -fx-text-fill: #0E6B5C; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 6 10; -fx-background-radius: 6;"/>
+            <Button text="Accueil" maxWidth="Infinity"
+                    style="-fx-background-color: #F5E9D3; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+            <Button text="Mes signalements" maxWidth="Infinity" disable="true"
+                    style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F;"/>
+            <Button fx:id="menuNotifications" text="Notifications" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F; -fx-cursor: hand;"/>
+            <Button fx:id="menuProfil" text="Mon profil" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F; -fx-cursor: hand;"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button fx:id="boutonDeconnexion" text="Se déconnecter" maxWidth="Infinity"
+                    style="-fx-background-color: white; -fx-text-fill: #14283F; -fx-border-color: #D8CEB8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10.0"
+              style="-fx-background-color: white; -fx-border-color: #F7B93E; -fx-border-width: 0 0 2 0;">
+            <padding><Insets top="14" right="24" bottom="14" left="24"/></padding>
+            <Label text="Citoyen / Accueil"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #FDF6E7;">
+            <VBox spacing="14.0">
+                <padding><Insets top="22" right="26" bottom="22" left="26"/></padding>
+
+                <Label text="GABÈS RESPIRE / ESPACE CITOYEN"
+                       style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                <Label fx:id="labelBienvenue" text="Bienvenue"
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+                <Label fx:id="labelTotal"
+                       style="-fx-font-size: 12.5px; -fx-text-fill: #6B6258;"/>
+
+                <!--Compteur par statut-->
+                <HBox spacing="12.0">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                          style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #EDE3CC; -fx-border-radius: 12; -fx-padding: 16;">
+                        <Label text="NOUVEAUX" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                        <Label fx:id="labelNouveaux" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+                    </VBox>
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                          style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #EDE3CC; -fx-border-radius: 12; -fx-padding: 16;">
+                        <Label text="EN COURS" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                        <Label fx:id="labelEnCours" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #C98A2E;"/>
+                    </VBox>
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                          style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #EDE3CC; -fx-border-radius: 12; -fx-padding: 16;">
+                        <Label text="TRAITÉS" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                        <Label fx:id="labelTraites" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2E7D32;"/>
+                    </VBox>
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                          style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #EDE3CC; -fx-border-radius: 12; -fx-padding: 16;">
+                        <Label text="REJETÉS" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0E6B5C;"/>
+                        <Label fx:id="labelRejetes" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #B83227;"/>
+                    </VBox>
+                </HBox>
+
+                <!--la partie au dessous des signalement-->
+                <VBox spacing="10.0" maxWidth="760.0"
+                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #EDE3CC; -fx-border-radius: 12; -fx-padding: 20;">
+                    <Label text="Derniers signalements"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
+                    <ListView fx:id="listeRecents" prefHeight="190.0"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
