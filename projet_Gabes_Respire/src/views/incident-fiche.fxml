@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="680.0" prefWidth="1100.0" style="-fx-background-color: #FFFBF0; -fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.IncidentController">
+
+    <!-- EN-TÊTE -->
+    <top>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets bottom="15.0" left="30.0" right="15.0" top="20.0" />
+            </padding>
+
+            <BorderPane>
+                <left>
+                    <Label style="-fx-text-fill: #17293B; -fx-font-weight: bold;" text="Agent / Liste des incidents / Fiche incident" BorderPane.alignment="CENTER_LEFT" />
+                </left>
+                <right>
+                    <Button fx:id="btnRetourListe" onAction="#onRetourListeClick" style="-fx-background-color: #F1B42F; -fx-text-fill: #17293B; -fx-border-color: #EAE4D3; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-padding: 6 14 6 14; -fx-cursor: hand;" text="← Retour à la liste" BorderPane.alignment="CENTER_RIGHT" />
+                </right>
+            </BorderPane>
+
+            <Separator style="-fx-background-color: #F1B42F; -fx-pref-height: 2;" />
+
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                        <Label prefHeight="18.0" prefWidth="110.0" style="-fx-text-fill: #0E7373; -fx-font-size: 13px; -fx-font-weight: bold;" text="ID INCIDENT :" />
+                        <TextField fx:id="txtIdIncident" editable="false" prefHeight="26.0" prefWidth="120.0" style="-fx-background-color: #F6EBD5; -fx-border-color: #EAE4D3; -fx-border-radius: 6; -fx-background-radius: 6; -fx-text-fill: #0E7373; -fx-font-weight: bold; -fx-padding: 3 8 3 8;" />
+                    </HBox>
+                    <Label style="-fx-text-fill: #17293B; -fx-font-size: 24px; -fx-font-weight: bold;" text="Fiche détaillée de l'incident" />
+                </VBox>
+                <Label fx:id="lblBadgeStatut" prefWidth="218.0" style="-fx-background-color: #F6EBD5; -fx-text-fill: #17293B; -fx-background-radius: 12; -fx-padding: 6 16 6 16; -fx-font-weight: bold; -fx-font-size: 13px;" text="" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CONTENU CENTRAL : FORMULAIRE À GAUCHE + ACTIONS ET HISTORIQUE À DROITE -->
+    <center>
+        <HBox spacing="20.0">
+            <padding>
+                <Insets bottom="25.0" left="30.0" right="30.0" top="5.0" />
+            </padding>
+
+                        <!-- COLONNE GAUCHE : INFORMATIONS ET MISE À JOUR -->
+            <VBox spacing="14.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE4D3; -fx-border-radius: 12; -fx-background-radius: 12;" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
+                </padding>
+
+                            <Label style="-fx-text-fill: #0E7373; -fx-font-size: 19px; -fx-font-weight: bold;" text="Informations et Mise à jour" />
+
+                            <Label style="-fx-text-fill: #17293B; -fx-font-weight: bold;" text="Date de création :" />
+                <Label fx:id="lblDateCreation" prefHeight="18.0" prefWidth="111.0" style="-fx-text-fill: #17293B; -fx-background-color: #F6EBD5; -fx-border-radius: 8px;" text="—" />
+
+                            <Label prefHeight="36.0" prefWidth="187.0" style="-fx-text-fill: #17293B; -fx-font-size: 15px; -fx-font-weight: bold;" text="Description de l'incident :" />
+                <TextArea fx:id="txtDescription" prefHeight="257.0" prefWidth="606.0" style="-fx-background-color: #FFFBF0; -fx-border-color: #EAE4D3; -fx-border-radius: 8; -fx-background-radius: 8;" wrapText="true" />
+
+                            <Region VBox.vgrow="ALWAYS" />
+
+                            <Button fx:id="btnMettreAJour" maxWidth="Infinity" onAction="#onMettreAJourClick" prefHeight="50.0" prefWidth="606.0" style="-fx-background-color: #0E7373; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Enregistrer les modifications (Mettre à jour)" />
+            </VBox>
+
+                        <!-- COLONNE DROITE : WORKFLOW & HISTORIQUE -->
+            <VBox prefWidth="360.0" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE4D3; -fx-border-radius: 12; -fx-background-radius: 12;">
+                <padding>
+                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                </padding>
+
+                            <Label style="-fx-text-fill: #17293B; -fx-font-size: 16px; -fx-font-weight: bold;" text="Actions sur le dossier" />
+
+                            <Button fx:id="btnConfirmer" maxWidth="Infinity" onAction="#onConfirmerClick" prefHeight="38.0" style="-fx-background-color: #F1B42F; -fx-text-fill: #17293B; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Confirmer l'incident" />
+
+                            <Button fx:id="btnPlanifier" maxWidth="Infinity" onAction="#onOuvrirPlanificationClick" prefHeight="38.0" style="-fx-background-color: #FFFFFF; -fx-text-fill: #0E7373; -fx-border-color: #0E7373; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="Planifier une intervention →" />
+
+                            <Button fx:id="btnCloturer" maxWidth="Infinity" onAction="#onCloturerClick" prefHeight="38.0" style="-fx-background-color: #FFFFFF; -fx-text-fill: #17293B; -fx-border-color: #EAE4D3; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="Clôturer l'incident" />
+
+                            <Separator style="-fx-background-color: #EAE4D3;" />
+
+                            <Label style="-fx-text-fill: #17293B; -fx-font-weight: bold;" text="Historique des actions :" />
+                <ListView fx:id="listHistorique" style="-fx-background-color: #FFFBF0; -fx-border-color: #EAE4D3; -fx-border-radius: 8; -fx-background-radius: 8;" VBox.vgrow="ALWAYS" />
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

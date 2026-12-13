@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="680.0" prefWidth="1100.0" style="-fx-background-color: #FFFBF0; -fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.InterventionController">
+
+    <!-- EN-TÊTE SUPÉRIEUR (IDENTIQUE AUX AUTRES VUES) -->
+    <top>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets bottom="15.0" left="30.0" right="15.0" top="20.0" />
+            </padding>
+
+            <BorderPane>
+                <left>
+                    <Label style="-fx-text-fill: #17293B; -fx-font-weight: bold;" text="Agent / Liste des incidents / Fiche incident / Planification" BorderPane.alignment="CENTER_LEFT" />
+                </left>
+                <right>
+                    <Button fx:id="btnRetour" onAction="#onRetourClick" style="-fx-background-color: #0E7373; -fx-text-fill: #FFFFFF; -fx-border-color: #EAE4D3; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-padding: 6 14 6 14; -fx-cursor: hand;" text="← Retour à la fiche" BorderPane.alignment="CENTER_RIGHT" />
+                </right>
+            </BorderPane>
+
+            <Separator style="-fx-background-color: #F1B42F; -fx-pref-height: 2;" />
+
+            <VBox spacing="4.0">
+                <Label style="-fx-text-fill: #0E7373; -fx-font-size: 12px; -fx-font-weight: bold;" text="GABÈS RESPIRE  /  ESPACE AGENT" />
+                <Label style="-fx-text-fill: #17293B; -fx-font-size: 24px; -fx-font-weight: bold;" text="Planification d'intervention" />
+            </VBox>
+        </VBox>
+    </top>
+
+    <!-- CONTENU CENTRAL : CARTE DE FORMULAIRE -->
+    <center>
+        <VBox>
+            <padding>
+                <Insets bottom="25.0" left="30.0" right="30.0" top="5.0" />
+            </padding>
+
+            <VBox spacing="18.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE4D3; -fx-border-radius: 12; -fx-background-radius: 12;" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
+                </padding>
+
+                <!-- Titre et sous-titre de la carte -->
+                <VBox spacing="4.0">
+                    <Label style="-fx-text-fill: #17293B; -fx-font-size: 18px; -fx-font-weight: bold;" text="Création et planification d'intervention" />
+                    <Label style="-fx-text-fill: #5A6572; -fx-font-size: 13px;" text="Associe une opération terrain (statut initial PLANIFIEE) à un incident et un agent intervenant." />
+                </VBox>
+
+                <Separator style="-fx-background-color: #EAE4D3;" />
+
+                <!-- LIGNE 1 : ID DE L'INCIDENT (AUTO-ALIMENTÉ) + AGENT INTERVENANT AFFECTÉ -->
+                <HBox spacing="20.0">
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-text-fill: #17293B; -fx-font-weight: bold;" text="ID de l'incident à traiter" />
+                        <TextField fx:id="txtIdIncident" editable="false" prefHeight="38.0" style="-fx-background-color: #FFFBF0; -fx-border-color: #EAE4D3; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #0E7373; -fx-font-weight: bold; -fx-padding: 0 12 0 12;" />
+                    </VBox>
+
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-text-fill: #17293B; -fx-font-weight: bold;" text="Agent intervenant affecté" />
+                        <ComboBox fx:id="comboAgent" maxWidth="Infinity" prefHeight="38.0" promptText="Sélectionner un agent..." style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE4D3; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #17293B;" />
+                    </VBox>
+                </HBox>
+
+                <!-- LIGNE 2 : DATE PRÉVUE + ZONE + LIEU DE L'INTERVENTION -->
+                <HBox spacing="20.0">
+                    <VBox prefHeight="62.0" prefWidth="309.0" spacing="6.0">
+                        <Label style="-fx-text-fill: #17293B; -fx-font-weight: bold;" text="Date prévue" />
+                        <DatePicker fx:id="dateIntervention" maxWidth="Infinity" prefHeight="38.0" prefWidth="289.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE4D3; -fx-border-radius: 8; -fx-background-radius: 8;" />
+                    </VBox>
+
+                    <VBox prefHeight="62.0" prefWidth="0.0" spacing="6.0" HBox.hgrow="ALWAYS" />
+
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label style="-fx-text-fill: #17293B; -fx-font-weight: bold;" text="Lieu de l'intervention" />
+                        <TextField fx:id="txtLieu" prefHeight="38.0" prefWidth="606.0" promptText="Adresse ou repère exact sur le terrain..." style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE4D3; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 0 12 0 12;" />
+                    </VBox>
+                </HBox>
+
+                <!-- LIGNE 3 : DESCRIPTION DE L'OPÉRATION -->
+                <VBox spacing="6.0" VBox.vgrow="ALWAYS">
+                    <Label style="-fx-text-fill: #17293B; -fx-font-weight: bold;" text="Description de l'opération et mesures à réaliser" />
+                    <TextArea fx:id="txtDescription" prefHeight="110.0" promptText="Ex. : Relevé atmosphérique avec capteur portable SO2/NOx, documentation photographique et prélèvement si nécessaire." style="-fx-background-color: #FFFFFF; -fx-border-color: #EAE4D3; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 6;" wrapText="true" VBox.vgrow="ALWAYS" />
+                </VBox>
+
+                <!-- LIGNE 4 : BOUTON D'ACTION ALIGNÉ À DROITE (STYLE CAPTURE) -->
+                <HBox alignment="CENTER_RIGHT">
+                    <Button fx:id="btnPlanifierIntervention" onAction="#onPlanifierClick" prefHeight="42.0" style="-fx-background-color: #0E7373; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 0 22 0 22; -fx-cursor: hand;" text="📅  Planifier  l'intervention" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
