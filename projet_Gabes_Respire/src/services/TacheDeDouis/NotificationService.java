@@ -17,6 +17,12 @@ public class NotificationService {
     // Liste de toutes les notifications (de tous les utilisateurs).
     // "final" : on ne remplace jamais la liste elle-même, on ajoute seulement dedans.
     private final List<Notification> notifications = new ArrayList<>();
+    // la on a créé une instance notification qui sera partagée entre : admin , expert et agent pour que chacun ait sa boîte de notif propre à lui
+    private static final NotificationService INSTANCE = new NotificationService();
+
+    public static NotificationService getInstance() {
+        return INSTANCE;
+    }
 
     // Envoie une notification : enregistre sa date d'envoi puis l'ajoute à la liste
     public void envoyer(Notification notification) {
