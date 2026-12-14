@@ -11,11 +11,18 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import models.*;
+import services.GestionnaireSignalement;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public class ListeSignalementsController {
+
+    @FXML private Label lblSousTitre;
+    @FXML private Label lblTitrePage;
 
     // Composants de recherche et filtres reliés au FXML
     @FXML private TextField txtRecherche;
@@ -28,34 +35,58 @@ public class ListeSignalementsController {
     @FXML private Label lblCompteur;
 
     // Tableau et colonnes reliés au FXML
-    @FXML private TableView<SignalementRow> tableSignalements;
-    @FXML private TableColumn<SignalementRow, String> colId;
-    @FXML private TableColumn<SignalementRow, String> colType;
-    @FXML private TableColumn<SignalementRow, String> colLieu;
-    @FXML private TableColumn<SignalementRow, String> colDescription;
-    @FXML private TableColumn<SignalementRow, String> colDate;
-    @FXML private TableColumn<SignalementRow, String> colStatut;
+    @FXML private TableView<Signalement> tableSignalements;
+    @FXML private TableColumn<Signalement, String> colId;
+    @FXML private TableColumn<Signalement, String> colType;
+    @FXML private TableColumn<Signalement, String> colLieu;
+    @FXML private TableColumn<Signalement, String> colDescription;
+    @FXML private TableColumn<Signalement, String> colDate;
+    @FXML private TableColumn<Signalement, String> colStatut;
 
     // Boutons d'action en bas du tableau
     @FXML private Button btnVoirSuivi;
-    @FXML private Button btnVoirDetail;
 
     // Liste principale contenant tous les signalements
-    private final ObservableList<SignalementRow> donneesSignalements = FXCollections.observableArrayList();
+    private final ObservableList<Signalement> donneesSignalements = FXCollections.observableArrayList();
     // Liste filtrée dynamiquement selon la recherche et les ComboBox
-    private FilteredList<SignalementRow> listeFiltree;
+    private FilteredList<Signalement> listeFiltree;
+    private final GestionnaireSignalement gestionnaire = GestionnaireSignalement.getInstance();
+    // Définit si l'utilisateur connecté a les droits Admin/Agent (false = Citoyen par défaut)
+    private boolean modeAdmin = false;
+
+    public void setModeAdmin(boolean modeAdmin) {// Permet aux espaces Citoyen/Admin de configurer le rôle actif
+        this.modeAdmin = modeAdmin;
+        appliquerDroitsAcces();
+    }
+
+    private void appliquerDroitsAcces() {// Adapte les composants visibles et les titres selon le profil connecté
+        //on supprime le btn nouveau signalement si c'est un admin
+        if (btnNouveauSignalement != null) {
+            btnNouveauSignalement.setVisible(!modeAdmin);
+            btnNouveauSignalement.setManaged(!modeAdmin);
+        }
+        //titre d page adapté au mode
+        if (lblSousTitre != null) {
+            lblSousTitre.setText(modeAdmin ? "GABÈS RESPIRE / ESPACE ADMINISTRATION" : "GABÈS RESPIRE / ESPACE CITOYEN");
+        }
+        if (lblTitrePage != null) {
+            lblTitrePage.setText(modeAdmin ? "Gestion des signalements" : "Mes signalements");
+        }
+    }
+
 
     @FXML
     public void initialize() {
         // Associe chaque colonne du TableView à la propriété correspondante
-        colId.setCellValueFactory(data -> data.getValue().idProperty());
-        colType.setCellValueFactory(data -> data.getValue().typeProperty());
-        colLieu.setCellValueFactory(data -> data.getValue().lieuProperty());
-        colDescription.setCellValueFactory(data -> data.getValue().descriptionProperty());
-        colDate.setCellValueFactory(data -> data.getValue().dateProperty());
-        colStatut.setCellValueFactory(data -> data.getValue().statutProperty());
+        colId.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getIdSignalement()));
+        colType.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCategorie()));
+        colLieu.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getLocalisation()));
+        colDescription.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDescription()));
+        colDate.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDateSignalement().format(formatDate)));
+        colStatut.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatut().name()));
         dpFiltreDate.valueProperty().addListener((obs, ancien, nouveau) -> appliquerFiltres());
-
+        btnNouveauSignalement.setVisible(!modeAdmin);
+        btnNouveauSignalement.setManaged(!modeAdmin);
         // Remplit les listes déroulantes de filtres
         comboFiltreType.getItems().addAll(
                 "Toutes les catégories",
@@ -90,19 +121,26 @@ public class ListeSignalementsController {
         // Actions des boutons
         btnReinitialiserFiltres.setOnAction(e -> reinitialiserFiltres());
         btnNouveauSignalement.setOnAction(e -> ouvrirFenetreDepot());
-        btnVoirDetail.setOnAction(e -> afficherSelection("Détail du signalement"));
         btnVoirSuivi.setOnAction(e -> afficherSelection("Suivi de traitement"));
     }
 
     // Ajoute 3 signalements réalistes de Gabès pour tester l'interface
     private void chargerDonneesDemo() {
-        donneesSignalements.addAll(
-                new SignalementRow("SIG-001", "Pollution de l'air", "Chott Essalem", "Fumée dense et odeur soufrée près de la zone industrielle.", "10/12/2026", "EN_COURS"),
-                new SignalementRow("SIG-002", "Pollution marine", "Plage de Gabès", "Rejets liquides inhabituels observés sur le littoral.", "11/12/2026", "NOUVEAU"),
-                new SignalementRow("SIG-003", "Sécurité alimentaire", "Marché Central", "Produits de la mer exposés sans chaîne du froid.", "12/12/2026", "TRAITE"),
-                new SignalementRow("SIG-004", "Pollution de l'air", "Chenini", "Signalement en doublon déjà traité par les services.", "12/12/2026", "REJETE")
-        );
+        if (gestionnaire.getSignalements().isEmpty()) {
+            Signalement s1 = new SignalementAir("SIG-001", "Fumée dense et odeur soufrée près de la zone industrielle.", "Chott Essalem", LocalDateTime.of(2026, 12, 10, 9, 30), LocalDateTime.of(2026, 12, 10, 9, 0), "Fumée dense");
+            s1.setStatut(StatutSignalement.EN_COURS);
+            Signalement s2 = new SignalementMarin("SIG-002", "Rejets liquides inhabituels observés sur le littoral.", "Plage de Gabès", LocalDateTime.of(2026, 12, 11, 14, 15), LocalDateTime.of(2026, 12, 11, 14, 0), "Plage Nord");
+            Signalement s3 = new SignalementSecuriteAlimentaire("SIG-003", "Produits de la mer exposés sans chaîne du froid.", "Marché Central", LocalDateTime.of(2026, 12, 12, 11, 0), LocalDateTime.of(2026, 12, 12, 10, 45), "Poissons frais");
+            s3.setStatut(StatutSignalement.TRAITE);
+
+            gestionnaire.ajouterSignalement(s1);
+            gestionnaire.ajouterSignalement(s2);
+            gestionnaire.ajouterSignalement(s3);
+        }
+        donneesSignalements.setAll(gestionnaire.getSignalements());
     }
+
+
 
     // Applique simultanément la recherche texte, le filtre catégorie et le filtre statut
     private void appliquerFiltres() {
@@ -114,18 +152,18 @@ public class ListeSignalementsController {
 
         listeFiltree.setPredicate(sig -> {
             boolean matchTexte = recherche.isEmpty()
-                    || sig.getLieu().toLowerCase().contains(recherche)
+                    || sig.getLocalisation().toLowerCase().contains(recherche)
                     || sig.getDescription().toLowerCase().contains(recherche)
-                    || sig.getId().toLowerCase().contains(recherche);
+                    || sig.getIdSignalement().toLowerCase().contains(recherche);
 
             boolean matchType = typeChoisi == null || typeChoisi.equals("Toutes les catégories")
-                    || sig.getType().equals(typeChoisi);
+                    || sig.getCategorie().equals(typeChoisi);
 
             boolean matchStatut = statutChoisi == null || statutChoisi.equals("Tous les statuts")
-                    || sig.getStatut().equals(statutChoisi);
+                    || sig.getStatut().name().equals(statutChoisi);
 
             boolean matchDate = dateFormatee.isEmpty()
-                    || sig.getDate().equals(dateFormatee);
+                    || sig.getDateSignalement().format(formatDate) .equals(dateFormatee);
 
             return matchTexte && matchType && matchStatut && matchDate;
         });
@@ -149,7 +187,13 @@ public class ListeSignalementsController {
     // Ouvre l'écran (DepotSignalementView.fxml) en cliquant sur "+ Nouveau signalement"
     private void ouvrirFenetreDepot() {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("/views/DepotSignalementView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/DepotSignalementView.fxml"));
+            Parent root = loader.load();
+            SignalementController ctrl = loader.getController();
+            ctrl.setOnSignalementAjoute(() -> {
+                donneesSignalements.setAll(gestionnaire.getSignalements());
+                appliquerFiltres();
+            });
             Stage stage = new Stage();
             stage.setTitle("Gabès Respire - Nouveau signalement");
             stage.setScene(new Scene(root));
@@ -160,8 +204,9 @@ public class ListeSignalementsController {
     }
 
     // Vérifie qu'une ligne est sélectionnée avant d'ouvrir le détail ou le suivi
+    // Ouvre l'écran de détail & suivi en transmettant les droits d'accès (modeAdmin)
     private void afficherSelection(String titreAction) {
-        SignalementRow selection = tableSignalements.getSelectionModel().getSelectedItem();
+        Signalement selection = tableSignalements.getSelectionModel().getSelectedItem();
         if (selection == null) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Aucune sélection");
@@ -171,43 +216,22 @@ public class ListeSignalementsController {
             return;
         }
 
-        // Sera remplacé par l'ouverture des écrans 3 (Détail) et 4 (Suivi) !
-        Alert info = new Alert(Alert.AlertType.INFORMATION);
-        info.setTitle(titreAction);
-        info.setHeaderText(selection.getId() + " - " + selection.getType());
-        info.setContentText("Lieu : " + selection.getLieu() + "\nStatut actuel : " + selection.getStatut() + "\n\n" + selection.getDescription());
-        info.showAndWait();
-    }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/DetailSignalementView.fxml"));
+            Parent root = loader.load();
 
-    // Classe interne légère pour représenter une ligne du tableau JavaFX
-    public static class SignalementRow {
-        private final SimpleStringProperty id;
-        private final SimpleStringProperty type;
-        private final SimpleStringProperty lieu;
-        private final SimpleStringProperty description;
-        private final SimpleStringProperty date;
-        private final SimpleStringProperty statut;
+            DetailSignalementController ctrl = loader.getController();
+            ctrl.setSignalement(selection, modeAdmin, () -> {
+                tableSignalements.refresh();
+                appliquerFiltres();
+            });
 
-        public SignalementRow(String id, String type, String lieu, String description, String date, String statut) {
-            this.id = new SimpleStringProperty(id);
-            this.type = new SimpleStringProperty(type);
-            this.lieu = new SimpleStringProperty(lieu);
-            this.description = new SimpleStringProperty(description);
-            this.date = new SimpleStringProperty(date);
-            this.statut = new SimpleStringProperty(statut);
+            Stage stage = new Stage();
+            stage.setTitle("Gabès Respire - " + titreAction + " (" + selection.getIdSignalement() + ")");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (Exception ex) {
+            ex.printStackTrace();
         }
-
-        public String getId() { return id.get(); }
-        public SimpleStringProperty idProperty() { return id; }
-        public String getType() { return type.get(); }
-        public SimpleStringProperty typeProperty() { return type; }
-        public String getLieu() { return lieu.get(); }
-        public SimpleStringProperty lieuProperty() { return lieu; }
-        public String getDescription() { return description.get(); }
-        public SimpleStringProperty descriptionProperty() { return description; }
-        public String getDate() { return date.get(); }
-        public SimpleStringProperty dateProperty() { return date; }
-        public String getStatut() { return statut.get(); }
-        public SimpleStringProperty statutProperty() { return statut; }
     }
 }

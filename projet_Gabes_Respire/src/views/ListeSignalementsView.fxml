@@ -13,43 +13,47 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="700.0" prefWidth="980.0" style="-fx-background-color: #F8F5EE;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ListeSignalementsController">
+<BorderPane prefHeight="680.0" prefWidth="1020.0" style="-fx-background-color: #F8F5EE;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ListeSignalementsController">
     <padding>
-        <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
+        <Insets bottom="25.0" left="35.0" right="35.0" top="25.0" />
     </padding>
 
-    <!-- En-tête de la page -->
+    <!-- En-tête -->
     <top>
-        <VBox spacing="16.0" BorderPane.alignment="CENTER">
+        <HBox alignment="CENTER_LEFT" spacing="15.0" BorderPane.alignment="CENTER">
             <BorderPane.margin>
-                <Insets bottom="18.0" />
+                <Insets bottom="20.0" />
             </BorderPane.margin>
             <children>
-                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <VBox spacing="4.0">
                     <children>
-                        <VBox spacing="4.0">
-                            <children>
-                                <Label style="-fx-text-fill: #1F7A6E; -fx-font-weight: bold; -fx-font-size: 12px;" text="GABÈS RESPIRE / ESPACE CITOYEN" />
-                                <Label style="-fx-text-fill: #142638; -fx-font-weight: bold; -fx-font-size: 26px;" text="Mes signalements" />
-                                <Label style="-fx-text-fill: #5A6577; -fx-font-size: 13px;" text="Consultez l'historique, filtrez par catégorie, statut ou date, et suivez l'avancement." />
-                            </children>
-                        </VBox>
-                        <Region HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnNouveauSignalement" mnemonicParsing="false" style="-fx-background-color: #F2B430; -fx-background-radius: 8; -fx-text-fill: #142638; -fx-font-weight: bold; -fx-font-size: 13px; -fx-cursor: hand;" text="+ Nouveau signalement">
-                            <padding>
-                                <Insets bottom="10.0" left="18.0" right="18.0" top="10.0" />
-                            </padding>
-                        </Button>
+                        <Label fx:id="lblSousTitre" style="-fx-text-fill: #1F7A6E; -fx-font-weight: bold; -fx-font-size: 12px;" text="GABÈS RESPIRE / ESPACE CITOYEN" />
+                        <Label fx:id="lblTitrePage" style="-fx-text-fill: #142638; -fx-font-weight: bold; -fx-font-size: 26px;" text="Mes signalements" />
+                        <Label style="-fx-text-fill: #5A6577; -fx-font-size: 13px;" text="Consultez l'historique, filtrez par catégorie, statut ou date, et suivez l'avancement." />
                     </children>
-                </HBox>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnNouveauSignalement" mnemonicParsing="false" style="-fx-background-color: #F2B430; -fx-background-radius: 8; -fx-text-fill: #142638; -fx-font-weight: bold; -fx-font-size: 13px; -fx-cursor: hand;" text="+ Nouveau signalement">
+                    <padding>
+                        <Insets bottom="11.0" left="20.0" right="20.0" top="11.0" />
+                    </padding>
+                </Button>
+            </children>
+        </HBox>
+    </top>
 
-                <!-- Barre de recherche et filtres -->
-                <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #E6DFD3; -fx-border-radius: 12; -fx-padding: 14;">
+    <!-- Centre : Barre de filtres + Tableau -->
+    <center>
+        <VBox spacing="16.0" BorderPane.alignment="CENTER">
+            <children>
+
+                <!-- Carte de recherche et filtres -->
+                <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 14; -fx-border-color: #E6DFD3; -fx-border-radius: 14; -fx-padding: 15;">
                     <children>
-                        <TextField fx:id="txtRecherche" prefWidth="220.0" promptText="Rechercher par lieu ou description..." style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8;" HBox.hgrow="ALWAYS" />
-                        <ComboBox fx:id="comboFiltreType" prefWidth="185.0" promptText="Toutes les catégories" style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 3;" />
-                        <ComboBox fx:id="comboFiltreStatut" prefWidth="165.0" promptText="Tous les statuts" style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 3;" />
-                        <DatePicker fx:id="dpFiltreDate" prefWidth="155.0" promptText="Filtrer par date" style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8; -fx-background-radius: 8;" />
+                        <TextField fx:id="txtRecherche" prefWidth="240.0" promptText="Rechercher par lieu ou description..." style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 12 8 12;" />
+                        <ComboBox fx:id="comboFiltreType" prefWidth="190.0" style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 4;" />
+                        <ComboBox fx:id="comboFiltreStatut" prefWidth="165.0" style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 4;" />
+                        <DatePicker fx:id="dpFiltreDate" prefWidth="150.0" promptText="Filtrer par date" style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8;" />
                         <Button fx:id="btnReinitialiserFiltres" mnemonicParsing="false" style="-fx-background-color: #FFFFFF; -fx-border-color: #DCD6CA; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #142638; -fx-font-weight: bold; -fx-cursor: hand;" text="Réinitialiser">
                             <padding>
                                 <Insets bottom="8.0" left="14.0" right="14.0" top="8.0" />
@@ -57,51 +61,45 @@
                         </Button>
                     </children>
                 </HBox>
-            </children>
-        </VBox>
-    </top>
 
-    <!-- Tableau principal dans une carte blanche -->
-    <center>
-        <VBox spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 16; -fx-border-color: #E6DFD3; -fx-border-radius: 16; -fx-padding: 18;" BorderPane.alignment="CENTER">
-            <children>
-                <HBox alignment="CENTER_LEFT">
+                <!-- Carte principale contenant le tableau -->
+                <VBox spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 16; -fx-border-color: #E6DFD3; -fx-border-radius: 16; -fx-padding: 18;" VBox.vgrow="ALWAYS">
                     <children>
-                        <Label fx:id="lblCompteur" style="-fx-text-fill: #142638; -fx-font-weight: bold; -fx-font-size: 14px;" text="3 signalement(s) affiché(s)" />
-                        <Region HBox.hgrow="ALWAYS" />
-                        <Label style="-fx-text-fill: #5A6577; -fx-font-size: 12px;" text="Sélectionnez une ligne pour voir le détail ou le suivi" />
-                    </children>
-                </HBox>
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <Label fx:id="lblCompteur" style="-fx-text-fill: #142638; -fx-font-weight: bold; -fx-font-size: 14px;" text="0 signalement(s) affiché(s)" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label style="-fx-text-fill: #5A6577; -fx-font-size: 12px;" text="Sélectionnez une ligne (ou double-cliquez) pour suivre l'état" />
+                            </children>
+                        </HBox>
 
-                <TableView fx:id="tableSignalements" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="colId" prefWidth="80.0" text="ID" />
-                        <TableColumn fx:id="colType" prefWidth="170.0" text="Catégorie" />
-                        <TableColumn fx:id="colLieu" prefWidth="160.0" text="Localisation" />
-                        <TableColumn fx:id="colDescription" prefWidth="250.0" text="Description" />
-                        <TableColumn fx:id="colDate" prefWidth="120.0" text="Date" />
-                        <TableColumn fx:id="colStatut" prefWidth="130.0" text="Statut" />
-                    </columns>
-                    <columnResizePolicy>
-                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-                    </columnResizePolicy>
-                </TableView>
+                        <TableView fx:id="tableSignalements" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colId" prefWidth="95.0" text="ID" />
+                                <TableColumn fx:id="colType" prefWidth="165.0" text="Catégorie" />
+                                <TableColumn fx:id="colLieu" prefWidth="160.0" text="Localisation" />
+                                <TableColumn fx:id="colDescription" prefWidth="280.0" text="Description" />
+                                <TableColumn fx:id="colDate" prefWidth="105.0" text="Date" />
+                                <TableColumn fx:id="colStatut" prefWidth="105.0" text="Statut" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
 
-                <!-- Barre d'actions en bas -->
-                <HBox alignment="CENTER_RIGHT" spacing="12.0">
-                    <children>
-                        <Button fx:id="btnVoirSuivi" mnemonicParsing="false" style="-fx-background-color: #E6F2EF; -fx-border-color: #BFE0D8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1F7A6E; -fx-font-weight: bold; -fx-cursor: hand;" text="Suivre l'état">
-                            <padding>
-                                <Insets bottom="9.0" left="18.0" right="18.0" top="9.0" />
-                            </padding>
-                        </Button>
-                        <Button fx:id="btnVoirDetail" mnemonicParsing="false" style="-fx-background-color: #1F7A6E; -fx-background-radius: 8; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-cursor: hand;" text="Voir le détail">
-                            <padding>
-                                <Insets bottom="9.0" left="20.0" right="20.0" top="9.0" />
-                            </padding>
-                        </Button>
+                        <!-- Un seul bouton d'action : Suivre l'état -->
+                        <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                            <children>
+                                <Button fx:id="btnVoirSuivi" mnemonicParsing="false" style="-fx-background-color: #1F7A6E; -fx-background-radius: 8; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-cursor: hand;" text="Suivre l'état">
+                                    <padding>
+                                        <Insets bottom="9.0" left="22.0" right="22.0" top="9.0" />
+                                    </padding>
+                                </Button>
+                            </children>
+                        </HBox>
                     </children>
-                </HBox>
+                </VBox>
+
             </children>
         </VBox>
     </center>

@@ -9,6 +9,12 @@ public class SignalementAir extends SignalementEnvironnemental{
         super(idSignalement, description, localisation, dateSignalement, dateObservation);
         this.typeObservation = typeObservation;
     }
+
+    @Override
+    public String getCategorie() {
+        return "Pollution de l'air";
+    }
+
     public SignalementAir() {
         super();
         System.out.println("Type d'observation (fumée, odeur...) :");

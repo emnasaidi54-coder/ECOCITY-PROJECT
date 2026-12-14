@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="920.0" style="-fx-background-color: #F8F5EE;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.DetailSignalementController">
+    <padding>
+        <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
+    </padding>
+
+    <!-- En-tête -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="18.0" />
+            </BorderPane.margin>
+            <children>
+                <VBox spacing="4.0">
+                    <children>
+                        <Label style="-fx-text-fill: #1F7A6E; -fx-font-weight: bold; -fx-font-size: 12px;" text="GABÈS RESPIRE / FICHE SIGNALEMENT &amp; SUIVI" />
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <children>
+                                <Label fx:id="lblTitreId" style="-fx-text-fill: #142638; -fx-font-weight: bold; -fx-font-size: 24px;" text="Signalement SIG-001" />
+                                <Label fx:id="lblBadgeStatut" style="-fx-background-color: #E6F2EF; -fx-text-fill: #1F7A6E; -fx-font-weight: bold; -fx-font-size: 12px; -fx-background-radius: 20; -fx-padding: 4 12 4 12;" text="NOUVEAU" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnFermer" mnemonicParsing="false" style="-fx-background-color: #FFFFFF; -fx-border-color: #DCD6CA; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #142638; -fx-font-weight: bold; -fx-cursor: hand;" text="Fermer">
+                    <padding>
+                        <Insets bottom="8.0" left="18.0" right="18.0" top="8.0" />
+                    </padding>
+                </Button>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- Contenu principal en deux colonnes -->
+    <center>
+        <HBox spacing="20.0" BorderPane.alignment="CENTER">
+            <children>
+
+                <!-- Colonne Gauche : Informations détaillées + Pièces jointes -->
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: #F8F5EE;" HBox.hgrow="ALWAYS">
+                    <content>
+                        <VBox spacing="16.0">
+                            <children>
+
+                                <!-- Carte 1 : Informations du signalement -->
+                                <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 16; -fx-border-color: #E6DFD3; -fx-border-radius: 16; -fx-padding: 20;">
+                                    <children>
+                                        <Label style="-fx-text-fill: #142638; -fx-font-weight: bold; -fx-font-size: 16px;" text="Informations générales" />
+                                        <Separator />
+
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Label prefWidth="150.0" style="-fx-text-fill: #5A6577; -fx-font-weight: bold;" text="Catégorie :" />
+                                                <Label fx:id="lblCategorie" style="-fx-text-fill: #142638; -fx-font-weight: bold;" text="-" />
+                                            </children>
+                                        </HBox>
+
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Label prefWidth="150.0" style="-fx-text-fill: #5A6577; -fx-font-weight: bold;" text="Localisation :" />
+                                                <Label fx:id="lblLocalisation" style="-fx-text-fill: #142638;" text="-" />
+                                            </children>
+                                        </HBox>
+
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Label prefWidth="150.0" style="-fx-text-fill: #5A6577; -fx-font-weight: bold;" text="Date d'observation :" />
+                                                <Label fx:id="lblDateObservation" style="-fx-text-fill: #142638;" text="-" />
+                                            </children>
+                                        </HBox>
+
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Label prefWidth="150.0" style="-fx-text-fill: #5A6577; -fx-font-weight: bold;" text="Date de dépôt :" />
+                                                <Label fx:id="lblDateSignalement" style="-fx-text-fill: #142638;" text="-" />
+                                            </children>
+                                        </HBox>
+
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Label fx:id="lblTitreSpecifique" prefWidth="150.0" style="-fx-text-fill: #5A6577; -fx-font-weight: bold;" text="Détail spécifique :" />
+                                                <Label fx:id="lblValeurSpecifique" style="-fx-text-fill: #1F7A6E; -fx-font-weight: bold;" text="-" />
+                                            </children>
+                                        </HBox>
+
+                                        <VBox spacing="6.0">
+                                            <VBox.margin>
+                                                <Insets top="4.0" />
+                                            </VBox.margin>
+                                            <children>
+                                                <Label style="-fx-text-fill: #5A6577; -fx-font-weight: bold;" text="Description détaillée :" />
+                                                <Label fx:id="lblDescription" maxWidth="1.7976931348623157E308" style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 12; -fx-text-fill: #142638;" text="-" wrapText="true" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Carte 2 : Pièces jointes -->
+                                <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 16; -fx-border-color: #E6DFD3; -fx-border-radius: 16; -fx-padding: 20;">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <children>
+                                                <Label style="-fx-text-fill: #142638; -fx-font-weight: bold; -fx-font-size: 16px;" text="Pièces jointes" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Button fx:id="btnAjouterPiece" mnemonicParsing="false" style="-fx-background-color: #E6F2EF; -fx-text-fill: #1F7A6E; -fx-font-weight: bold; -fx-border-color: #BFE0D8; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;" text="+ Ajouter un fichier">
+                                                    <padding>
+                                                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                                                    </padding>
+                                                </Button>
+                                            </children>
+                                        </HBox>
+                                        <Separator />
+
+                                        <ListView fx:id="listPiecesJointes" prefHeight="120.0" style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8; -fx-background-radius: 8;" />
+
+                                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                            <children>
+                                                <ImageView fx:id="imgApercuPiece" fitHeight="75.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" />
+                                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label fx:id="lblInfoPiece" style="-fx-text-fill: #5A6577; -fx-font-size: 12px;" text="Sélectionnez une pièce jointe pour l'afficher ou l'ouvrir." wrapText="true" />
+                                                        <Button fx:id="btnOuvrirPiece" disable="true" mnemonicParsing="false" style="-fx-background-color: #1F7A6E; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Ouvrir le fichier">
+                                                            <padding>
+                                                                <Insets bottom="6.0" left="14.0" right="14.0" top="6.0" />
+                                                            </padding>
+                                                        </Button>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <!-- Colonne Droite : Suivi & Historique (Timeline) -->
+                <VBox prefWidth="360.0" spacing="16.0">
+                    <children>
+
+                        <!-- Carte 3 : Mise à jour du statut (Visible uniquement pour Admin / Agent) -->
+                        <VBox fx:id="boxMajStatut" spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 16; -fx-border-color: #E6DFD3; -fx-border-radius: 16; -fx-padding: 20;">
+                            <children>
+                                <Label style="-fx-text-fill: #142638; -fx-font-weight: bold; -fx-font-size: 16px;" text="Mettre à jour le statut" />
+                                <Separator />
+                                <ComboBox fx:id="comboNouveauStatut" maxWidth="1.7976931348623157E308" style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 4;" />
+                                <Button fx:id="btnAppliquerStatut" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #F2B430; -fx-background-radius: 8; -fx-text-fill: #142638; -fx-font-weight: bold; -fx-cursor: hand;" text="Enregistrer le nouveau statut">
+                                    <padding>
+                                        <Insets bottom="9.0" left="16.0" right="16.0" top="9.0" />
+                                    </padding>
+                                </Button>
+                            </children>
+                        </VBox>
+
+                        <!-- Carte 4 : Historique des actions (Suivable) -->
+                        <VBox spacing="10.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 16; -fx-border-color: #E6DFD3; -fx-border-radius: 16; -fx-padding: 20;" VBox.vgrow="ALWAYS">
+                            <children>
+                                <Label style="-fx-text-fill: #142638; -fx-font-weight: bold; -fx-font-size: 16px;" text="Historique de suivi" />
+                                <Label style="-fx-text-fill: #5A6577; -fx-font-size: 12px;" text="Traçabilité chronologique des opérations effectuées" />
+                                <Separator />
+                                <ListView fx:id="listHistorique" style="-fx-background-color: #FAF6ED; -fx-border-color: #E2DACB; -fx-border-radius: 8; -fx-background-radius: 8;" VBox.vgrow="ALWAYS" />
+                            </children>
+                        </VBox>
+
+                    </children>
+                </VBox>
+
+            </children>
+        </HBox>
+    </center>
+</BorderPane>

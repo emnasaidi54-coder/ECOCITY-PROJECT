@@ -4,13 +4,19 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import models.*;
+import services.GestionnaireSignalement;
 
 import java.io.File;
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class SignalementController {
 
+    // Composants graphiques reliés au fichier DepotSignalementView.fxml
     @FXML private ComboBox<String> comboType;
     @FXML private TextField txtLieu;
     @FXML private TextArea txtDescription;
@@ -20,14 +26,23 @@ public class SignalementController {
     @FXML private Button btnAnnuler;
     @FXML private Button btnConfirmer;
     @FXML private Button btnFermer;
+    @FXML private VBox boxChampSpecifique;
+    @FXML private Label lblChampSpecifique;
+    @FXML private TextField txtChampSpecifique;
 
     // Variable interne pour mémoriser le fichier choisi par l'utilisateur avant l'envoi
     private File fichierSelectionne;
+    private final GestionnaireSignalement gestionnaire = GestionnaireSignalement.getInstance();
+    private Runnable onSignalementAjoute;
+
+    public void setOnSignalementAjoute(Runnable callback) {
+        this.onSignalementAjoute = callback;
+    }
 
     // Méthode appelée automatiquement par JavaFX juste après le chargement du fichier FXML
     @FXML
     public void initialize() {
-        // 1. Remplir les 3 catégories du diagramme de classes
+        //Remplir les 3 catégories du diagramme de classes
         comboType.getItems().addAll(
                 "Pollution de l'air",
                 "Pollution marine",
@@ -39,13 +54,42 @@ public class SignalementController {
         btnConfirmer.setOnAction(e -> envoyerSignalement());
         btnAnnuler.setOnAction(e -> reinitialiserFormulaire());
         btnFermer.setOnAction(e -> fermerFenetre());
+        // Adapte dynamiquement le champ spécifique selon la catégorie choisie
+        comboType.valueProperty().addListener((obs, ancien, nouveau) -> {
+            if (nouveau == null) {
+                boxChampSpecifique.setVisible(false);
+                boxChampSpecifique.setManaged(false);
+                return;
+            }
+
+            boxChampSpecifique.setVisible(true);
+            boxChampSpecifique.setManaged(true);
+            txtChampSpecifique.clear();
+
+            //suivant la nouvelle catégorie choisie, on adapte le box
+            switch (nouveau) {
+                case "Pollution de l'air" -> {
+                    lblChampSpecifique.setText("Type d'observation *");
+                    txtChampSpecifique.setPromptText("Ex : Fumée dense, odeur soufrée, poussière...");
+                }
+                case "Pollution marine" -> {
+                    lblChampSpecifique.setText("Zone littorale *");
+                    txtChampSpecifique.setPromptText("Ex : Plage Nord, Port de pêche, Oued Gabès...");
+                }
+                case "Sécurité alimentaire" -> {
+                    lblChampSpecifique.setText("Produit concerné *");
+                    txtChampSpecifique.setPromptText("Ex : Poissons frais, fruits de mer, viande...");
+                }
+            }
+        });
     }
 
     private void choisirPieceJointe() {
+        // Crée une nouvelle fenêtre de sélection de fichier
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Choisir une pièce jointe");
         fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Images & Documents", "*.png", "*.jpg", "*.jpeg", "*.pdf","*.mp4")
+                new FileChooser.ExtensionFilter("Images & Documents & Videos", "*.png", "*.jpg", "*.jpeg", "*.pdf","*.mp4")
         );
 
         // Ouvre la fenêtre de choix par-dessus la fenêtre actuelle et récupère le fichier choisi
@@ -71,24 +115,61 @@ public class SignalementController {
         String type = comboType.getValue();
         String lieu = txtLieu.getText();
         String description = txtDescription.getText();
-        // Vérifie si l'un des trois champs obligatoires est vide
-        if (type == null || lieu.isBlank() || description.isBlank()) {
+
+        String specifique = txtChampSpecifique.getText();
+
+// Vérifie que le champ spécifique est bien rempli en plus des autres
+        if (type == null || lieu.isBlank() || description.isBlank() || specifique.isBlank()) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Champs manquants");
             alert.setHeaderText(null);
-            alert.setContentText("Veuillez remplir le type, la localisation et la description.");
+            alert.setContentText("Veuillez remplir tous les champs obligatoires, y compris la précision liée à la catégorie.");
             alert.showAndWait();
             return;
         }
 
-        // TODO: Ici on appellera GestionnaireSignalement pour enregistrer le vrai objet Signalement !
-        // Crée une boîte de dialogue d'information (icône bleue) pour confirmer l'envoi
+
+        // Génère un identifiant unique et vérifie qu'il n'existe pas déjà dans le gestionnaire
+        String idSig;
+        //uuid génère un code unique
+        do {
+            idSig = "SIG-" + UUID.randomUUID().toString().substring(0, 4).toUpperCase();
+        } while (gestionnaire.rechercherSignalement(idSig) != null);
+
+        LocalDateTime maintenant = LocalDateTime.now();
+
+        Signalement nouveauSignalement;
+        if (type.equals("Pollution de l'air")) {
+            nouveauSignalement = new SignalementAir(idSig, description.trim(), lieu.trim(), maintenant, maintenant, specifique.trim());
+        } else if (type.equals("Pollution marine")) {
+            nouveauSignalement = new SignalementMarin(idSig, description.trim(), lieu.trim(), maintenant, maintenant, specifique.trim());
+        } else {
+            nouveauSignalement = new SignalementSecuriteAlimentaire(idSig, description.trim(), lieu.trim(), maintenant, maintenant, specifique.trim());
+        }
+        // Vérifie si une pièce jointe a été sélectionnée avant l'envoi
+        if (fichierSelectionne != null) {
+            String idPiece = "PJ-" + UUID.randomUUID().toString().substring(0, 4).toUpperCase();
+            String min = fichierSelectionne.getName().toLowerCase();
+            String typeFichier = (min.endsWith(".png") || min.endsWith(".jpg") || min.endsWith(".jpeg")) ? "photo"
+                    : (min.endsWith(".mp4") || min.endsWith(".mov") || min.endsWith(".avi")) ? "vidéo" : "document";
+
+            nouveauSignalement.ajouterPieceJointe(
+                    new PieceJointe(idPiece, fichierSelectionne.getName(), typeFichier, fichierSelectionne.getAbsolutePath(), maintenant)
+            );
+        }
+
+        gestionnaire.ajouterSignalement(nouveauSignalement);
+        if (onSignalementAjoute != null) {// Vérifie si un écran parent écoute l'ajout d'un signalement
+            onSignalementAjoute.run();//Déclenche le rafraîchissement automatique du tableau dans l'écran liste
+        }
+
         Alert success = new Alert(Alert.AlertType.INFORMATION);
         success.setTitle("Confirmation");
-        success.setHeaderText("Signalement envoyé !");
-        success.setContentText("Type : " + type + "\nLieu : " + lieu);
+        success.setHeaderText("Signalement " + idSig + " enregistré !");
+        success.setContentText("Type : " + type + "\nLieu : " + lieu + "\nStatut : " + nouveauSignalement.getStatut());
         success.showAndWait();
-        // Vide tous les champs du formulaire après l'envoi
+
+        // Vide les champs du formulaire après confirmation
         reinitialiserFormulaire();
     }
     // Méthode qui vide tous les champs du formulaire

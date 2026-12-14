@@ -11,6 +11,11 @@ public class SignalementSecuriteAlimentaire extends Signalement {
         this.produitConcerne = produitConcerne;
     }
 
+    @Override
+    public String getCategorie() {
+        return "Sécurité alimentaire";
+    }
+
     public SignalementSecuriteAlimentaire() {
         super();
         System.out.println("Produit concerné :");
