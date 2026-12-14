@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="780.0" prefWidth="1240.0" style="-fx-background-color: #F7F3EA; -fx-font-family: 'Segoe UI', Arial, sans-serif;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="controllers.EspaceAdminController">
+<BorderPane fx:id="borderPanePrincipal" prefHeight="780.0" prefWidth="1240.0" style="-fx-background-color: #F7F3EA; -fx-font-family: 'Segoe UI', Arial, sans-serif;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="controllers.EspaceAdminController">
 
     <!-- MENU LATÉRAL GAUCHE -->
     <left>
@@ -29,11 +29,12 @@
                 <padding>
                     <Insets top="14.0" />
                 </padding>
-                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" style="-fx-background-color: #E8A838; -fx-text-fill: #1E2421; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12;" text="•  Gestion des utilisateurs" />
-                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" text="Rôles &amp; permissions" />
-                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" text="Catégories" />
-                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" text="Statistiques" />
-                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" text="Archives" />
+                <Button fx:id="btnGestionUtilisateurs" alignment="BASELINE_LEFT" maxWidth="Infinity" onAction="#ouvrirGestionUtilisateurs" style="-fx-background-color: #E8A838; -fx-text-fill: #1E2421; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12; -fx-cursor: hand;" text="Gestion des utilisateurs" />
+                <Button fx:id="btnRolesPermissions" alignment="BASELINE_LEFT" maxWidth="Infinity" onAction="#ouvrirRolesPermissions" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12; -fx-cursor: hand;" text="Rôles &amp; permissions" />
+                <Button fx:id="btnCategories" alignment="BASELINE_LEFT" maxWidth="Infinity" onAction="#ouvrirCategories" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12; -fx-cursor: hand;" text="Catégories" />
+                <Button fx:id="btnStatistiques" alignment="BASELINE_LEFT" maxWidth="Infinity" onAction="#ouvrirStatistiques" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12; -fx-cursor: hand;" text="Statistiques" />
+                <Button fx:id="btnArchives" alignment="BASELINE_LEFT" maxWidth="Infinity" onAction="#ouvrirArchives" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12; -fx-cursor: hand;" text="Archives" />
+                <Button fx:id="btnNotifications" alignment="BASELINE_LEFT" maxWidth="Infinity" onAction="#ouvrirNotifications" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12; -fx-cursor: hand;" text="Notifications" />
             </VBox>
 
             <Region VBox.vgrow="ALWAYS" />
@@ -48,7 +49,7 @@
         </VBox>
     </left>
 
-    <!-- CONTENU PRINCIPAL -->
+    <!-- CONTENU PRINCIPAL (GESTION DES UTILISATEURS PAR DÉFAUT) -->
     <center>
         <ScrollPane fitToWidth="true" style="-fx-background: #F7F3EA; -fx-background-color: #F7F3EA;">
             <content>
@@ -58,7 +59,7 @@
                     </padding>
 
                     <HBox alignment="CENTER_LEFT">
-                        <Label style="-fx-font-size: 12px; -fx-text-fill: #6B7570;" text="Administration / Gestion des utilisateurs &amp; Statistiques" />
+                        <Label style="-fx-font-size: 12px; -fx-text-fill: #6B7570;" text="Administration / Gestion des utilisateurs" />
                         <Region HBox.hgrow="ALWAYS" />
                         <Label fx:id="lblAdminNom" style="-fx-background-color: #E6F2EE; -fx-text-fill: #0E6B50; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 6 12 6 12; -fx-background-radius: 14;" text="Administrateur habilité" />
                     </HBox>

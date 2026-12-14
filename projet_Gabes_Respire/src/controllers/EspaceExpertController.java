@@ -1,146 +1,258 @@
 package controllers;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-
+import java.io.IOException;
+import java.util.List;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.ListCell;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import models.Expert;
 import models.GestionnaireAcces;
+import models.Incident;
 import models.Utilisateur;
+import services.Gestion_incidents_interventions;
+import services.LaboratoireFichier;
+import services.LaboratoireService;
+import services.TacheDeDouis.AlerteService;
+import services.TacheDeDouis.NotificationService;
+import views.AnalyseView;
+import views.EvaluationView;
+import views.PrelevementView;
 
 public class EspaceExpertController {
 
+    private enum OngletActif {
+        PRELEVEMENTS,
+        ANALYSES,
+        EVALUATION,
+        NOTIFICATIONS
+    }
+
+    private static final String STYLE_ONGLET_ACTIF =
+            "-fx-background-color: #0E6B50; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; "
+                    + "-fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12; -fx-cursor: hand;";
+
+    private static final String STYLE_ONGLET_INACTIF =
+            "-fx-background-color: transparent; -fx-text-fill: #4A5550; "
+                    + "-fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12; -fx-cursor: hand;";
+
+    // Services uniques partagés avec le reste de l'application
+    private static final LaboratoireService laboratoireService = LaboratoireFichier.ouvrir("donnees_labo.dat");
+    private static final NotificationService notificationService = NotificationService.getInstance();
+    private static final AlerteService alerteService = new AlerteService(notificationService);
+
+    public static LaboratoireService getLaboratoireService() {
+        return laboratoireService;
+    }
+
+    public static NotificationService getNotificationService() {
+        return notificationService;
+    }
+
+    public static AlerteService getAlerteService() {
+        return alerteService;
+    }
+
     @FXML private Label lblExpertNom;
     @FXML private Label lblDomaine;
-    @FXML private Label lblNbValidations;
-    @FXML private ListView<String> lvEchantillons;
-    @FXML private DatePicker dpDateAnalyse;
-    @FXML private ComboBox<String> cbHeureAnalyse;
-    @FXML private Label lblDispoExpert;
-    @FXML private Label lblNiveauRisque;
-    @FXML private TextField txtIdIncident;
-    @FXML private TextField txtValeurMesuree;
-    @FXML private TextField txtSeuilCritique;
-    @FXML private TextArea txtConclusion;
-    @FXML private Label lblStatutValidation;
-    @FXML private ListView<String> lvValidations;
+    @FXML private Button btnTabPrelevements;
+    @FXML private Button btnTabAnalyses;
+    @FXML private Button btnTabEvaluation;
+    @FXML private Button btnTabNotifications;
+    @FXML private HBox barreIncident;
+    @FXML private ComboBox<Incident> cbIncident;
+    @FXML private StackPane zoneContenu;
 
     private Expert expertCourant;
+    private Incident incidentCourant;
+    private OngletActif ongletActif = OngletActif.PRELEVEMENTS;
+
+    private PrelevementController prelevementController;
+    private AnalyseController analyseController;
+    private EvaluationRisqueController evaluationController;
 
     @FXML
     public void initialize() {
-        cbHeureAnalyse.setItems(FXCollections.observableArrayList("08:00", "10:00", "14:00", "16:00"));
-        cbHeureAnalyse.getSelectionModel().select("10:00");
-        dpDateAnalyse.setValue(LocalDate.now());
+        // 1. Contrôleurs métier branchés sur les services partagés
+        this.prelevementController = new PrelevementController(laboratoireService);
+        this.analyseController = new AnalyseController(laboratoireService);
+        this.evaluationController = new EvaluationRisqueController(laboratoireService, alerteService);
 
-        lvEchantillons.setItems(FXCollections.observableArrayList(
-                "LAB-0248 · Eau inhabituelle — Oued Gabès (Résultats reçus)",
-                "LAB-0247 · Air ambiant — Chott Essalem (En cours)",
-                "LAB-0246 · Sol & Irrigation — Oasis Chenini (Reçu)"));
-
+        // 2. Identification de l'expert connecté
         Utilisateur u = GestionnaireAcces.getUtilisateurConnecte();
         if (u instanceof Expert) {
             setExpert((Expert) u);
         } else {
             Expert demo = new Expert(
-                    "EXP-01", "Mansour", "Nabil", "nabil.mansour@gabes-respire.tn",
-                    "expert123", "+216 55 333 444", "Chimie environnementale & Hydrologie");
+                    "EXP-01", "Ben Salah", "Sami", "sami.bensalah@gabes-respire.tn",
+                    "expert123", "+216 55 333 444", "Eau & Chimie environnementale");
             setExpert(demo);
         }
+
+        // 3. Chargement des incidents depuis Gestion_incidents_interventions
+        configurerComboIncident();
+        chargerIncidents();
+
+        // 4. Affichage initial sur l'onglet Prélèvements
+        afficherOngletActif();
     }
 
     public void setExpert(Expert expert) {
         this.expertCourant = expert;
-        lblExpertNom.setText("Expert : " + expert.getPrenom() + " " + expert.getNom());
+        lblExpertNom.setText(expert.getPrenom() + " " + expert.getNom());
         lblDomaine.setText("Domaine d'expertise : " + expert.getDomaineExpertise());
-        rafraichirValidations();
+        actualiserBadgeNotifications();
     }
 
-    private void rafraichirValidations() {
-        lvValidations.setItems(FXCollections.observableArrayList(expertCourant.getResultatsValides()));
-        lblNbValidations.setText(String.valueOf(expertCourant.getResultatsValides().size()));
-    }
-
-    private LocalDateTime lireCreneauSelectionne() {
-        LocalDate date = dpDateAnalyse.getValue() != null ? dpDateAnalyse.getValue() : LocalDate.now();
-        String heureStr = cbHeureAnalyse.getValue() != null ? cbHeureAnalyse.getValue() : "10:00";
-        return LocalDateTime.of(date, LocalTime.parse(heureStr));
-    }
-
-    @FXML
-    private void handleVerifierCreneau() {
-        LocalDateTime creneau = lireCreneauSelectionne();
-        boolean libre = expertCourant.estDisponible(creneau);
-        if (libre) {
-            lblDispoExpert.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;");
-            lblDispoExpert.setText("Expert disponible le " + creneau.toLocalDate() + " à " + creneau.toLocalTime() + ".");
-        } else {
-            lblDispoExpert.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #C53030;");
-            lblDispoExpert.setText("Créneau déjà réservé le " + creneau.toLocalDate() + " à " + creneau.toLocalTime() + ".");
-        }
-    }
-
-    @FXML
-    private void handleReserverCreneau() {
-        LocalDateTime creneau = lireCreneauSelectionne();
-        if (expertCourant.estDisponible(creneau)) {
-            expertCourant.reserverCreneau(creneau);
-            lblDispoExpert.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;");
-            lblDispoExpert.setText("Créneau réservé avec succès pour le " + creneau.toLocalDate() + " à " + creneau.toLocalTime() + ".");
-        } else {
-            lblDispoExpert.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #C53030;");
-            lblDispoExpert.setText("Impossible : ce créneau est déjà occupé.");
-        }
-    }
-
-    @FXML
-    private void handleEvaluerRisque() {
-        try {
-            String id = txtIdIncident.getText().trim();
-            double mesure = Double.parseDouble(txtValeurMesuree.getText().trim());
-            double seuil = Double.parseDouble(txtSeuilCritique.getText().trim());
-
-            expertCourant.analyserIncident(id);
-            String niveau = expertCourant.evaluerRisque(id, mesure, seuil);
-            lblNiveauRisque.setText("NIVEAU : " + niveau);
-
-            switch (niveau) {
-                case "ALERTE":
-                    lblNiveauRisque.setStyle("-fx-background-color: #FDE8E8; -fx-text-fill: #C53030; -fx-font-weight: bold; -fx-padding: 5 12 5 12; -fx-background-radius: 8;");
-                    break;
-                case "VIGILANCE":
-                    lblNiveauRisque.setStyle("-fx-background-color: #FEF3C7; -fx-text-fill: #B7791F; -fx-font-weight: bold; -fx-padding: 5 12 5 12; -fx-background-radius: 8;");
-                    break;
-                default:
-                    lblNiveauRisque.setStyle("-fx-background-color: #E6F2EE; -fx-text-fill: #0E6B50; -fx-font-weight: bold; -fx-padding: 5 12 5 12; -fx-background-radius: 8;");
-                    break;
+    private void configurerComboIncident() {
+        cbIncident.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(Incident item, boolean empty) {
+                super.updateItem(item, empty);
+                setText((empty || item == null) ? null : formaterIncident(item));
             }
-        } catch (NumberFormatException e) {
-            lblNiveauRisque.setText("ERREUR DE SAISIE NUMÉRIQUE");
+        });
+        cbIncident.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(Incident item, boolean empty) {
+                super.updateItem(item, empty);
+                setText((empty || item == null) ? null : formaterIncident(item));
+            }
+        });
+    }
+
+    private String formaterIncident(Incident inc) {
+        String loc = (inc.getSignalement() != null && inc.getSignalement().getLocalisation() != null)
+                ? " — " + inc.getSignalement().getLocalisation()
+                : "";
+        return inc.getIdIncident() + loc;
+    }
+
+    private void chargerIncidents() {
+        Gestion_incidents_interventions gestionIncidents = IncidentController.getService();
+        if (gestionIncidents.getIncidents().isEmpty()) {
+            gestionIncidents.initialiserDonneesFictives();
+        }
+        List<Incident> incidents = gestionIncidents.getIncidents();
+        cbIncident.setItems(FXCollections.observableArrayList(incidents));
+        if (!incidents.isEmpty()) {
+            cbIncident.getSelectionModel().selectFirst();
+            this.incidentCourant = cbIncident.getValue();
         }
     }
 
     @FXML
-    private void handleValiderAnalyse() {
-        String idAnalyse = txtIdIncident.getText().trim();
-        String conclusion = txtConclusion.getText().trim();
-        if (idAnalyse.isEmpty() || conclusion.isEmpty()) {
-            lblStatutValidation.setText("Veuillez renseigner la référence et la conclusion.");
+    private void handleChangerIncident() {
+        Incident selection = cbIncident.getValue();
+        if (selection != null && selection != incidentCourant) {
+            this.incidentCourant = selection;
+            afficherOngletActif();
+        }
+    }
+
+    @FXML
+    private void handleAfficherPrelevements() {
+        ongletActif = OngletActif.PRELEVEMENTS;
+        afficherOngletActif();
+    }
+
+    @FXML
+    private void handleAfficherAnalyses() {
+        ongletActif = OngletActif.ANALYSES;
+        afficherOngletActif();
+    }
+
+    @FXML
+    private void handleAfficherEvaluation() {
+        ongletActif = OngletActif.EVALUATION;
+        afficherOngletActif();
+    }
+
+    @FXML
+    private void handleAfficherNotifications() {
+        ongletActif = OngletActif.NOTIFICATIONS;
+        afficherOngletActif();
+    }
+
+    private void afficherOngletActif() {
+        mettreAJourStyleBoutons();
+        actualiserBadgeNotifications();
+
+        boolean estNotifications = (ongletActif == OngletActif.NOTIFICATIONS);
+        if (barreIncident != null) {
+            barreIncident.setVisible(!estNotifications);
+            barreIncident.setManaged(!estNotifications);
+        }
+
+        if (estNotifications) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/notifications.fxml"));
+                Parent vueNotifs = loader.load();
+                NotificationController ctrl = loader.getController();
+                ctrl.setUtilisateur(expertCourant);
+                zoneContenu.getChildren().setAll(vueNotifs);
+            } catch (IOException e) {
+                zoneContenu.getChildren().setAll(new Label("Erreur de chargement des notifications : " + e.getMessage()));
+            }
             return;
         }
-        expertCourant.ajouterResultatAnalyse(idAnalyse, conclusion + " (" + lblNiveauRisque.getText() + ")");
-        expertCourant.validerResultat(idAnalyse);
-        rafraichirValidations();
-        lblStatutValidation.setText("Analyse " + idAnalyse + " certifiée par " + expertCourant.getNom() + ".");
+
+        if (incidentCourant == null) {
+            Label msg = new Label("Aucun incident disponible.");
+            msg.setStyle("-fx-font-size: 14px; -fx-text-fill: #6B7570; -fx-padding: 30;");
+            zoneContenu.getChildren().setAll(msg);
+            return;
+        }
+
+        switch (ongletActif) {
+            case PRELEVEMENTS:
+                PrelevementView vuePrelevement = new PrelevementView(
+                        prelevementController, laboratoireService, incidentCourant);
+                vuePrelevement.getRoot().setPadding(Insets.EMPTY);
+                zoneContenu.getChildren().setAll(vuePrelevement.getRoot());
+                break;
+
+            case ANALYSES:
+                AnalyseView vueAnalyse = new AnalyseView(
+                        analyseController, laboratoireService, incidentCourant, expertCourant);
+                vueAnalyse.getRoot().setPadding(Insets.EMPTY);
+                zoneContenu.getChildren().setAll(vueAnalyse.getRoot());
+                break;
+
+            case EVALUATION:
+                EvaluationView vueEvaluation = new EvaluationView(
+                        evaluationController, laboratoireService, incidentCourant, expertCourant);
+                vueEvaluation.getRoot().setPadding(Insets.EMPTY);
+                zoneContenu.getChildren().setAll(vueEvaluation.getRoot());
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    private void mettreAJourStyleBoutons() {
+        btnTabPrelevements.setStyle(ongletActif == OngletActif.PRELEVEMENTS ? STYLE_ONGLET_ACTIF : STYLE_ONGLET_INACTIF);
+        btnTabAnalyses.setStyle(ongletActif == OngletActif.ANALYSES ? STYLE_ONGLET_ACTIF : STYLE_ONGLET_INACTIF);
+        btnTabEvaluation.setStyle(ongletActif == OngletActif.EVALUATION ? STYLE_ONGLET_ACTIF : STYLE_ONGLET_INACTIF);
+        if (btnTabNotifications != null) {
+            btnTabNotifications.setStyle(ongletActif == OngletActif.NOTIFICATIONS ? STYLE_ONGLET_ACTIF : STYLE_ONGLET_INACTIF);
+        }
+    }
+
+    private void actualiserBadgeNotifications() {
+        if (btnTabNotifications != null && expertCourant != null && expertCourant.getId() != null) {
+            int nonLues = notificationService.compterNonLues(expertCourant.getId());
+            btnTabNotifications.setText(nonLues > 0 ? "Notifications (" + nonLues + ")" : "Notifications");
+        }
     }
 
     @FXML
