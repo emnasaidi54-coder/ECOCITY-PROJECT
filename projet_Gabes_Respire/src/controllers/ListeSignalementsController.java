@@ -44,6 +44,7 @@ public class ListeSignalementsController {
     // Boutons d'action en bas du tableau
     @FXML private Button btnVoirSuivi;
 
+    private static final DateTimeFormatter FORMAT_DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     // Liste principale contenant tous les signalements
     private final ObservableList<Signalement> donneesSignalements = FXCollections.observableArrayList();
     // Liste filtrée dynamiquement selon la recherche et les ComboBox
@@ -58,6 +59,7 @@ public class ListeSignalementsController {
         this.citoyenConnecteId = idCitoyen;
         appliquerDroitsAcces();
         rafraichirDonnees();
+
     }
     private void rafraichirDonnees() {
         if (modeAdmin) {

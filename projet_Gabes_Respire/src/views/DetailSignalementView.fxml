@@ -134,11 +134,20 @@
                                                 <VBox spacing="6.0" HBox.hgrow="ALWAYS">
                                                     <children>
                                                         <Label fx:id="lblInfoPiece" style="-fx-text-fill: #5A6577; -fx-font-size: 12px;" text="Sélectionnez une pièce jointe pour l'afficher ou l'ouvrir." wrapText="true" />
-                                                        <Button fx:id="btnOuvrirPiece" disable="true" mnemonicParsing="false" style="-fx-background-color: #1F7A6E; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Ouvrir le fichier">
-                                                            <padding>
-                                                                <Insets bottom="6.0" left="14.0" right="14.0" top="6.0" />
-                                                            </padding>
-                                                        </Button>
+                                                        <HBox spacing="8.0">
+                                                            <children>
+                                                                <Button fx:id="btnOuvrirPiece" disable="true" mnemonicParsing="false" style="-fx-background-color: #1F7A6E; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Ouvrir le fichier">
+                                                                    <padding>
+                                                                        <Insets bottom="6.0" left="14.0" right="14.0" top="6.0" />
+                                                                    </padding>
+                                                                </Button>
+                                                                <Button fx:id="btnSupprimerPiece" disable="true" mnemonicParsing="false" style="-fx-background-color: #FDECEA; -fx-text-fill: #B42318; -fx-font-weight: bold; -fx-border-color: #E0A8A3; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;" text="Supprimer">
+                                                                    <padding>
+                                                                        <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
+                                                                    </padding>
+                                                                </Button>
+                                                            </children>
+                                                        </HBox>
                                                     </children>
                                                 </VBox>
                                             </children>

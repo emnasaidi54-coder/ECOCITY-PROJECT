@@ -1,6 +1,7 @@
 module projet_Gabes_Respire {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.desktop;
 
     opens controllers to javafx.fxml;
     opens views to javafx.fxml, javafx.graphics;

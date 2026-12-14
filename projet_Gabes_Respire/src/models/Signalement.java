@@ -28,6 +28,7 @@ public abstract class Signalement implements Suivable {
         this.dateSignalement = dateSignalement;
         this.dateObservation = dateObservation;
         this.statut = StatutSignalement.NOUVEAU;
+        ajouterHistorique("Signalement créé");
     }
 
     static final Scanner sc = new Scanner(System.in);
@@ -89,12 +90,27 @@ public abstract class Signalement implements Suivable {
         this.localisation = localisation;
     }
 
+    // Vérifie si le changement de statut est autorisé
+    public boolean peutPasserA(StatutSignalement nouveauStatut) {
+        if (nouveauStatut == null || nouveauStatut == this.statut) {
+            return false;
+        }
+        return switch (this.statut) {
+            case NOUVEAU -> nouveauStatut == StatutSignalement.EN_COURS
+                    || nouveauStatut == StatutSignalement.REJETE;
+            case EN_COURS -> nouveauStatut == StatutSignalement.TRAITE
+                    || nouveauStatut == StatutSignalement.REJETE;
+            case TRAITE, REJETE -> false;
+        };
+    }
+
     //methode changer Statut
     public void setStatut(StatutSignalement statut) {
-        if (statut == null) {
-            return; // un statut vide est ignoré
+        if (!peutPasserA(statut)) {
+            System.out.println("Changement impossible ! ");
+            return ;
         }
-        ajouterHistorique("Statut : " + this.statut + " -> " + statut);
+        ajouterHistorique("Statut : " + this.statut + " -> " +statut);
         this.statut = statut;
     }
     // methode pour  modifie les informations du signalement.
@@ -110,6 +126,14 @@ public abstract class Signalement implements Suivable {
             piecesJointes.add(piece);
             ajouterHistorique("Pièce jointe ajoutée : " + piece.getNomFichier());}
 
+    }
+
+    public boolean supprimerPieceJointe(PieceJointe piece) {
+        if (piece != null && piecesJointes.remove(piece)) {
+            ajouterHistorique("Pièce jointe supprimée : " + piece.getNomFichier());
+            return true;
+        }
+        return false;
     }
 
     @Override

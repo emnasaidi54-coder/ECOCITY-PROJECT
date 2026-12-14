@@ -16,6 +16,7 @@ import models.Signalement;
 import models.SignalementAir;
 import models.SignalementMarin;
 import models.SignalementSecuriteAlimentaire;
+import services.GestionnaireSignalement;
 
 public class EspaceCitoyenController {
 
@@ -63,6 +64,7 @@ public class EspaceCitoyenController {
 
     @FXML
     private void initialize() {
+        menuAccueil.setOnAction(e -> afficher());
         menuProfil.setOnAction(e -> new ProfilController(stage, connexionController, citoyen).afficher());
         menuNotifications.setOnAction(e -> onNotifications());
         menuMesSignalement.setOnAction(e -> {
@@ -84,6 +86,24 @@ public class EspaceCitoyenController {
             }
         });
         boutonDeconnexion.setOnAction(e -> onDeconnexion());
+        if (boutonNouveauSignalement != null) {
+            boutonNouveauSignalement.setOnAction(e -> {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/DepotSignalementView.fxml"));
+                    Parent root = loader.load();
+                    SignalementController ctrl = loader.getController();
+                    ctrl.setCitoyenConnecteId(citoyen.getId());
+                    ctrl.setOnSignalementAjoute(this::remplirVue);
+                    Stage fenetre = new Stage();
+                    fenetre.setTitle("Gabès Respire - Nouveau signalement");
+                    fenetre.setScene(new Scene(root));
+                    fenetre.show();
+                } catch (IOException ex) {
+                    ex.printStackTrace();
+                }
+            });
+        }
+
         remplirVue();
     }
 
@@ -91,7 +111,8 @@ public class EspaceCitoyenController {
     private void remplirVue() {
         labelBienvenue.setText("Bienvenue, " + citoyen.getPrenom());
 
-        List<Signalement> liste = citoyen.consulterSignalements();
+        List<Signalement> liste = GestionnaireSignalement.getInstance()
+                .getSignalementsParCitoyen(citoyen.getId());
         int nouveaux = 0, enCours = 0, traites = 0, rejetes = 0;
         for (Signalement s : liste) {
             switch (s.getStatut()) {

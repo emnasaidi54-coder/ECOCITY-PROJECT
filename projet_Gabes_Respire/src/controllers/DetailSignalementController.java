@@ -9,9 +9,11 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import models.*;
 
+import java.awt.Desktop;
 import java.io.File;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.UUID;
 
 public class DetailSignalementController {
@@ -42,33 +44,35 @@ public class DetailSignalementController {
     @FXML private ComboBox<StatutSignalement> comboNouveauStatut;
     @FXML private Button btnAppliquerStatut;
     @FXML private ListView<String> listHistorique;
+    @FXML private Button btnSupprimerPiece;
+    private boolean peutModifierDossier;
+    private final DateTimeFormatter formatComplet = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private Signalement signalementActuel;
     private Runnable onSignalementModifie;
-    private final DateTimeFormatter formatComplet = DateTimeFormatter.ofPattern("dd/MM/yyyy 'à' HH:mm");
 
     // Configure l'affichage personnalisé de la liste des pièces jointes et les écouteurs d'actions
     @FXML
     public void initialize() {
-        comboNouveauStatut.getItems().setAll(StatutSignalement.values());
         // CellFactory : formate chaque objet PieceJointe sous la forme "[TYPE] nom_fichier"
         listPiecesJointes.setCellFactory(param -> new ListCell<>() {
             @Override
             protected void updateItem(PieceJointe item, boolean empty) {
                 super.updateItem(item, empty);
-                if (empty || item == null) {// Si la ligne est vide
+                if (empty || item == null) {
                     setText(null);
-                } else {// Si la ligne contient une PieceJointe
+                } else {
                     setText("[" + item.getTypeFichier().toUpperCase() + "] " + item.getNomFichier());
                 }
             }
         });
 
         listPiecesJointes.getSelectionModel().selectedItemProperty().addListener((obs, ancien, piece) -> {
-            afficherApercuPiece(piece);// Met à jour la miniature et les informations de la pièce sélectionnée
+            afficherApercuPiece(piece);
         });
 
         btnOuvrirPiece.setOnAction(e -> ouvrirFichierExterne());
+        btnSupprimerPiece.setOnAction(e -> supprimerPieceSelectionnee());
         btnAjouterPiece.setOnAction(e -> ajouterNouvellePiece());
         btnAppliquerStatut.setOnAction(e -> changerStatut());
         btnFermer.setOnAction(e -> ((Stage) btnFermer.getScene().getWindow()).close());
@@ -83,8 +87,12 @@ public class DetailSignalementController {
 
         boolean dossierOuvert = signalement.getStatut() == StatutSignalement.NOUVEAU
                 || signalement.getStatut() == StatutSignalement.EN_COURS;
-        btnAjouterPiece.setVisible(peutModifierStatut || dossierOuvert);
-        btnAjouterPiece.setManaged(peutModifierStatut || dossierOuvert);
+        this.peutModifierDossier = peutModifierStatut || dossierOuvert;
+
+        btnAjouterPiece.setVisible(peutModifierDossier);
+        btnAjouterPiece.setManaged(peutModifierDossier);
+        btnSupprimerPiece.setVisible(peutModifierDossier);
+        btnSupprimerPiece.setManaged(peutModifierDossier);
 
         chargerDonnees();
     }
@@ -110,7 +118,16 @@ public class DetailSignalementController {
             lblValeurSpecifique.setText(alim.getProduitConcerne());
         }
 
-        comboNouveauStatut.setValue(signalementActuel.getStatut());
+        // Ne proposer que les transitions autorisées
+        var statutsAutorises = Arrays.stream(StatutSignalement.values())
+                .filter(signalementActuel::peutPasserA)
+                .toList();
+        comboNouveauStatut.getItems().setAll(statutsAutorises);
+        comboNouveauStatut.setDisable(statutsAutorises.isEmpty());
+        btnAppliquerStatut.setDisable(statutsAutorises.isEmpty());
+        if (!statutsAutorises.isEmpty()) {
+            comboNouveauStatut.getSelectionModel().selectFirst();
+        }
         mettreAJourBadgeStatut(signalementActuel.getStatut());
 
         listPiecesJointes.getItems().setAll(signalementActuel.getPiecesJointes());
@@ -137,10 +154,12 @@ public class DetailSignalementController {
             imgApercuPiece.setImage(null);
             lblInfoPiece.setText("Aucune pièce jointe sélectionnée.");
             btnOuvrirPiece.setDisable(true);
+            btnSupprimerPiece.setDisable(true);
             return;
         }
 
         btnOuvrirPiece.setDisable(false);
+        btnSupprimerPiece.setDisable(!peutModifierDossier);
         lblInfoPiece.setText(piece.getNomFichier() + "\nAjoutée le : " + piece.getDateAjout().format(formatComplet));
 
         File fichier = new File(piece.getCheminFichier());
@@ -148,6 +167,21 @@ public class DetailSignalementController {
             imgApercuPiece.setImage(new Image(fichier.toURI().toString()));
         } else {
             imgApercuPiece.setImage(null);
+        }
+    }
+
+    private void supprimerPieceSelectionnee() {
+        PieceJointe piece = listPiecesJointes.getSelectionModel().getSelectedItem();
+        if (piece == null || signalementActuel == null) return;
+
+        if (signalementActuel.supprimerPieceJointe(piece)) {
+            listPiecesJointes.getItems().setAll(signalementActuel.getPiecesJointes());
+            listHistorique.getItems().setAll(signalementActuel.getHistorique());
+            if (!signalementActuel.getPiecesJointes().isEmpty()) {
+                listPiecesJointes.getSelectionModel().selectFirst();
+            } else {
+                afficherApercuPiece(null);
+            }
         }
     }
     // Ouvre la pièce jointe sélectionnée avec l'application par défaut de Windows
@@ -166,9 +200,29 @@ public class DetailSignalementController {
         }
 
         try {
-            new ProcessBuilder("cmd", "/c", "start", "", fichier.getAbsolutePath()).start();
+            if (Desktop.isDesktopSupported()) {
+                Desktop.getDesktop().open(fichier);
+            }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Erreur d'ouverture");
+            alert.setHeaderText(null);
+            alert.setContentText("Impossible d'ouvrir ce fichier sur ce système.");
+            alert.showAndWait();
+        }
+    }
+    // Applique un nouveau statut choisi par l'Admin/Agent
+    private void changerStatut() {
+        StatutSignalement choisi = comboNouveauStatut.getValue();
+        if (choisi == null || signalementActuel == null || !signalementActuel.peutPasserA(choisi)) {
+            return;
+        }
+
+        signalementActuel.setStatut(choisi);
+        chargerDonnees(); // Met à jour le badge, l'historique et verrouille les statuts suivants
+
+        if (onSignalementModifie != null) {
+            onSignalementModifie.run();
         }
     }
     // Permet d'ajouter une pièce jointe supplémentaire depuis la fiche détail
@@ -194,19 +248,6 @@ public class DetailSignalementController {
             listHistorique.getItems().setAll(signalementActuel.getHistorique());
         }
     }
-    // Applique un nouveau statut choisi par l'Admin/Agent
-    private void changerStatut() {
-        StatutSignalement choisi = comboNouveauStatut.getValue();
-        if (choisi == null || signalementActuel == null || choisi == signalementActuel.getStatut()) {
-            return;
-        }
 
-        signalementActuel.setStatut(choisi);
-        mettreAJourBadgeStatut(choisi);
-        listHistorique.getItems().setAll(signalementActuel.getHistorique());
 
-        if (onSignalementModifie != null) {
-            onSignalementModifie.run();
-        }
-    }
 }
