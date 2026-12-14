@@ -33,6 +33,10 @@ public class EspaceCitoyenController {
     @FXML private Button boutonDeconnexion;
     @FXML private Button menuMesSignalement;
 
+    @FXML private javafx.scene.layout.BorderPane borderPanePrincipal;
+    @FXML private Button menuAccueil;
+
+
     private Stage stage;
     private ConnexionController connexionController;
     private Citoyen citoyen;
@@ -61,7 +65,24 @@ public class EspaceCitoyenController {
     private void initialize() {
         menuProfil.setOnAction(e -> new ProfilController(stage, connexionController, citoyen).afficher());
         menuNotifications.setOnAction(e -> onNotifications());
-        menuMesSignalement.setOnAction(e -> new ListeSignalementsCitoyenController(stage, connexionController, citoyen).afficher());
+        menuMesSignalement.setOnAction(e -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ListeSignalementsView.fxml"));
+                Parent root = loader.load();
+
+                ListeSignalementsController ctrl = loader.getController();
+                ctrl.configurerUtilisateur(false, citoyen.getId());
+
+                borderPanePrincipal.setCenter(root);
+                String styleActif = "-fx-background-color: #F5E9D3; -fx-background-radius: 6; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold; -fx-text-fill: #14283F; -fx-cursor: hand;";
+                String styleInactif = "-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F; -fx-cursor: hand;";
+
+                menuAccueil.setStyle(styleInactif);
+                menuMesSignalement.setStyle(styleActif);
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
+        });
         boutonDeconnexion.setOnAction(e -> onDeconnexion());
         remplirVue();
     }
