@@ -66,6 +66,8 @@ public class InscriptionController {
 					champNom.getText(), champPrenom.getText(), champEmail.getText(),
 					champMotDePasse.getText(), champTelephone.getText(), champAdresse.getText());
 			c.seConnecter(c.getEmail(), motDePasse);
+			models.GestionnaireAcces.ouvrirSession(c);
+
 			new ProfilController(stage, connexionController, c).afficher();
 		} catch (IllegalArgumentException ex) {
 			afficherMessage(ex.getMessage(), false);

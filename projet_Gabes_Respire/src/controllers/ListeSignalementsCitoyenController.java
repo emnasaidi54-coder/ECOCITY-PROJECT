@@ -181,10 +181,10 @@ public class ListeSignalementsCitoyenController {
     // Ajoute 3 signalements réalistes de Gabès pour tester l'interface
     private void chargerDonneesDemo() {
         if (gestionnaire.getSignalements().isEmpty()) {
-            Signalement s1 = new SignalementAir("SIG-001", "Fumée dense et odeur soufrée près de la zone industrielle.", "Chott Essalem", LocalDateTime.of(2026, 12, 10, 9, 30), LocalDateTime.of(2026, 12, 10, 9, 0), "Fumée dense");
+            Signalement s1 = new SignalementAir("SIG-001", "Fumée dense et odeur soufrée près de la zone industrielle.", "Chott Essalem", "Zone industrielle", LocalDateTime.of(2026, 12, 10, 9, 30), LocalDateTime.of(2026, 12, 10, 9, 0), "Fumée dense");
             s1.setStatut(StatutSignalement.EN_COURS);
-            Signalement s2 = new SignalementMarin("SIG-002", "Rejets liquides inhabituels observés sur le littoral.", "Plage de Gabès", LocalDateTime.of(2026, 12, 11, 14, 15), LocalDateTime.of(2026, 12, 11, 14, 0), "Plage Nord");
-            Signalement s3 = new SignalementSecuriteAlimentaire("SIG-003", "Produits de la mer exposés sans chaîne du froid.", "Marché Central", LocalDateTime.of(2026, 12, 12, 11, 0), LocalDateTime.of(2026, 12, 12, 10, 45), "Poissons frais");
+            Signalement s2 = new SignalementMarin("SIG-002", "Rejets liquides inhabituels observés sur le littoral.", "Plage de Gabès","Zone industrielle", LocalDateTime.of(2026, 12, 11, 14, 15), LocalDateTime.of(2026, 12, 11, 14, 0), "Plage Nord");
+            Signalement s3 = new SignalementSecuriteAlimentaire("SIG-003", "Produits de la mer exposés sans chaîne du froid.", "Marché Central","Zone industrielle", LocalDateTime.of(2026, 12, 12, 11, 0), LocalDateTime.of(2026, 12, 12, 10, 45), "Poissons frais");
             s3.setStatut(StatutSignalement.TRAITE);
 
             gestionnaire.ajouterSignalement(s1);
