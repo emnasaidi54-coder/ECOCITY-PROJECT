@@ -1,4 +1,10 @@
 package controllers;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import java.io.IOException;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -17,6 +23,18 @@ import models.AgentIntervenant;
 import models.GestionnaireAcces;
 import models.Intervention;
 import models.Utilisateur;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import java.io.IOException;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import java.io.IOException;
 
 public class EspaceAgentController {
 
@@ -126,4 +144,28 @@ public class EspaceAgentController {
         Stage stage = (Stage) lblAgentNom.getScene().getWindow();
         stage.close();
     }
+    //faire le link avec les vues de interventions-liste et incident-liste
+    @FXML
+    private void ouvrirInterventions(ActionEvent event) {
+        changerVue(event, "/views/interventions-liste.fxml");
+    }
+
+    @FXML
+    private void ouvrirCarteIncidents(ActionEvent event) {
+        changerVue(event, "/views/incident-liste.fxml");
+    }
+
+    private void changerVue(ActionEvent event, String cheminFxml) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource(cheminFxml));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
 }

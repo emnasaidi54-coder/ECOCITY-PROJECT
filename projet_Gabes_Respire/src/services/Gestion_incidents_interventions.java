@@ -62,50 +62,62 @@ public class Gestion_incidents_interventions {
                 "Mauvaise odeur (imprécis, probable doublon de SIG-001).",
                 "Zone industrielle de Ghannouch",
                 maintenant.minusMinutes(30), maintenant.minusHours(1), "Odeur");
-        signalements.addAll(List.of(sig1, sig2, sig3, sig4));
+        Signalement sigNouveau = new SignalementMarin(
+                "SIG-005",
+                "Déversement anormal d'eaux usées colorées",
+                "Littoral de Ghannouch, Gabès",
+                LocalDateTime.now(),
+                LocalDateTime.now(),
+                "Zone Côtière Nord"
+        );
+        signalements.addAll(List.of(sig1, sig2, sig3, sig4,sigNouveau));
         LocalDateTime demain9h = maintenant.plusDays(1).withHour(9);
         LocalDateTime demain14h = maintenant.plusDays(1).withHour(14);
         LocalDateTime dans3Jours = maintenant.plusDays(3).withHour(10);
 
-        // Incident 1 : EN_ATTENTE (vient d'être ouvert, prêt à être confirmé dans l'interface)
+
         Incident incident1 = creerIncidentDepuisSignalement(sig1,
                 "Odeur chimique confirmée par un riverain près de la zone industrielle.");
+        Incident incident4 = creerIncidentDepuisSignalement(sigNouveau,
+                "Déversement anormal d'eaux usées colorées observé près du littoral de Ghannouch.");
 
-        // Incident 2 : EN_COURS (confirmé, en traitement avec 2 interventions sur des créneaux distincts)
+
         Incident incident2 = creerIncidentDepuisSignalement(sig2,
                 "Mortalité de poissons constatée sur la plage de Gabès.");
         incident2.confirmerIncident();
 
-        Intervention int1 = new Intervention("INT-001", incident2, "Prélèvement d'eau et de poissons pour analyse.");
-        int1.planifier(demain9h, "Plage de Gabès");
+        Intervention int1 = new Intervention("INT-001", incident1, "Inspection sur site et relevé des concentrations de gaz (SO2 / NH3) près de la zone industrielle.");
+        int1.planifier(demain9h, "zone industrielle");
         int1.affecterAgent(agent1);
 
         Intervention int2 = new Intervention("INT-002", incident2, "Nettoyage de la plage et contrôle de suivi.");
-        int2.planifier(demain14h, "Plage de Gabès");
-        int2.affecterAgent(agent1);
+        int2.planifier(maintenant.plusMinutes(10), "Plage de Gabès");
+        int2.affecterAgent(agent3);
 
         Intervention int3 = new Intervention("INT-003", incident2,
                 "Inspection complémentaire du littoral.");
         int3.planifier(dans3Jours, "Plage de Gabès");
         int3.affecterAgent(agent2);
-        Intervention int5 = new Intervention("INT-005", incident2,
-                "Contrôle immédiat des rejets sur la plage.");
-        int5.planifier(maintenant.plusMinutes(10), "Plage de Gabès");
-        int5.affecterAgent(agent3);
+
 
         // INT-006 : déjà EN COURS (pour tester « Rédiger un compte rendu » puis « Terminer »)
-        Intervention int6 = new Intervention("INT-006", incident2,
+        Intervention int6 = new Intervention("INT-006", incident4,
                 "Relevé de la qualité de l'eau.");
         int6.planifier(maintenant.plusMinutes(5), "Plage de Gabès");
         int6.affecterAgent(agent2);
         int6.demarrerIntervention();
 
 
-        // Incident 3 : RESOLU (confirmé puis clôturé, aucune intervention nécessaire)
+
         Incident incident3 = creerIncidentDepuisSignalement(sig3,
                 "Résidus suspects sur des tomates du marché central.");
         incident3.confirmerIncident();
-        incident3.cloturerIncident();
+        Intervention int5 = new Intervention("INT-005", incident3,
+                "Prélèvement d'échantillons de tomates au marché central et envoi au laboratoire pour analyse des résidus.");
+        int5.planifier(maintenant.plusMinutes(10), "marché central");
+        int5.affecterAgent(agent3);
+
+
 
 
     }

@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -137,10 +137,10 @@ public class InterventionsListeController {
     @FXML
     private void onRetourClick(ActionEvent event) {
         try {
-            URL fxml = getClass().getResource("/views/incident-liste.fxml");
+            URL fxml = getClass().getResource("/views/EspaceAgentView.fxml");
             if (fxml == null) {
                 afficherMessage(Alert.AlertType.WARNING, "Vue introuvable",
-                        "Le fichier /views/incident-liste.fxml est introuvable.");
+                        "Le fichier /views/EspaceAgentView.fxml est introuvable.");
                 return;
             }
             Parent root = FXMLLoader.load(fxml);

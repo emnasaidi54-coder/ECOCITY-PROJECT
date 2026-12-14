@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -92,9 +92,9 @@ public class IncidentController {
     @FXML
     private void onRetourClick(ActionEvent event) {
         try {
-            URL fxml = getClass().getResource("/views/dashboard-agent.fxml");
+            URL fxml = getClass().getResource("/views/EspaceAgentView.fxml");
             if (fxml == null) {
-                afficherErreur("Vue introuvable : /views/dashboard-agent.fxml");
+                afficherErreur("Vue introuvable :/views/EspaceAgentView.fxml");
                 return;
             }
             Parent root = FXMLLoader.load(fxml);
