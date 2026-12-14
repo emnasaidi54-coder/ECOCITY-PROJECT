@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="700.0" prefWidth="1120.0" style="-fx-background-color: #FFFBF0; -fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.InterventionsListeController">
+<BorderPane prefHeight="700.0" prefWidth="1120.0" style="-fx-background-color: #FFFBF0; -fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 13px;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.InterventionsListeController">
 
     <!-- EN-TÊTE SUPÉRIEUR  -->
     <top>

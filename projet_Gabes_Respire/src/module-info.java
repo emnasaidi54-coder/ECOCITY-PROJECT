@@ -3,8 +3,8 @@ module projet_Gabes_Respire {
     requires javafx.fxml;
 
     opens controllers to javafx.fxml;
-    opens views to javafx.fxml , javafx.graphics;
-    opens models to javafx.base;
+    opens views to javafx.fxml, javafx.graphics;
+    opens models to javafx.base, javafx.fxml, javafx.graphics;
 
     exports projet_Gabes_Respire;
     exports controllers;
