@@ -1,10 +1,21 @@
+
 package projet_Gabes_Respire;
 
-public class Main {
+import controllers.ConnexionController;
+import javafx.application.Application;
+import javafx.stage.Stage;
 
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		 System.out.println("Gabès Respire fonctionne !");
+public class Main extends Application {
+
+	@Override
+	public void start(Stage stage) {
+
+		ConnexionController connexion = new ConnexionController();
+
+		connexion.afficher(stage);
 	}
 
+	public static void main(String[] args) {
+		launch(args);
+	}
 }

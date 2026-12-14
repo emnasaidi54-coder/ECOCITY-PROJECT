@@ -41,8 +41,6 @@
             <Label text="Citoyen / Mon profil"
                    style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="+ Nouveau signalement" disable="true"
-                    style="-fx-background-color: #F7B93E; -fx-text-fill: #14283F; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 16;"/>
         </HBox>
     </top>
 

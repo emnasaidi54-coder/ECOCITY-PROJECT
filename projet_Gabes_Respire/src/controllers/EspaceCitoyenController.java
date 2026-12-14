@@ -61,7 +61,7 @@ public class EspaceCitoyenController {
     private void initialize() {
         menuProfil.setOnAction(e -> new ProfilController(stage, connexionController, citoyen).afficher());
         menuNotifications.setOnAction(e -> onNotifications());
-        menuMesSignalement.setOnAction(e -> new HistoriqueController(stage, connexionController, citoyen).afficher());
+        menuMesSignalement.setOnAction(e -> new ListeSignalementsCitoyenController(stage, connexionController, citoyen).afficher());
         boutonDeconnexion.setOnAction(e -> onDeconnexion());
         remplirVue();
     }
