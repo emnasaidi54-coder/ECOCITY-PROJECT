@@ -21,6 +21,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -52,6 +53,7 @@ public class EspaceAdminController {
 
     @FXML private BorderPane borderPanePrincipal;
     @FXML private Button btnGestionUtilisateurs;
+    @FXML private Button btnSignalements;
     @FXML private Button btnRolesPermissions;
     @FXML private Button btnCategories;
     @FXML private Button btnStatistiques;
@@ -131,7 +133,6 @@ public class EspaceAdminController {
                     "expert123", "+216 55 444 555", "Analyse atmosphérique & Toxicologie"));
             demo.ajouterUtilisateur(demo);
 
-            // Initialisation de missions en cours pour le suivi statistique
             missionsActives.put("AG-01", "Inspection terrain — Zone Ghannouch");
             missionsActives.put("EXP-01", "Évaluation laboratoire — Incident INC-01");
 
@@ -148,7 +149,8 @@ public class EspaceAdminController {
 
     private void activerBoutonMenu(Button boutonActif) {
         Button[] boutons = {
-                btnGestionUtilisateurs, btnRolesPermissions, btnCategories, btnStatistiques, btnArchives, btnNotifications
+                btnGestionUtilisateurs, btnSignalements, btnRolesPermissions,
+                btnCategories, btnStatistiques, btnArchives, btnNotifications
         };
         for (Button b : boutons) {
             if (b != null) {
@@ -201,6 +203,127 @@ public class EspaceAdminController {
     }
 
     @FXML
+    private void ouvrirSignalements() {
+        VBox conteneurGlobal = new VBox(14);
+        conteneurGlobal.setStyle("-fx-background-color: #F7F3EA;");
+        conteneurGlobal.setPadding(new Insets(18, 24, 18, 24));
+
+        // Barre supérieure d'affectation d'un signalement à un agent intervenant
+        VBox carteAssignation = new VBox(10);
+        carteAssignation.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #E5DEC9; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;");
+
+        HBox entete = new HBox(10);
+        entete.setAlignment(Pos.CENTER_LEFT);
+        Label titre = new Label("Supervision des signalements & Affectation à un agent");
+        titre.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E2421;");
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        Label badge = new Label("Transmission Admin → Agent");
+        badge.setStyle("-fx-background-color: #FFF9EB; -fx-text-fill: #B7791F; -fx-font-weight: bold; -fx-font-size: 11px; -fx-padding: 4 10 4 10; -fx-background-radius: 6;");
+        entete.getChildren().addAll(titre, spacer, badge);
+
+        HBox barreAction = new HBox(10);
+        barreAction.setAlignment(Pos.CENTER_LEFT);
+
+        TextField txtIdSignalement = new TextField();
+        txtIdSignalement.setPromptText("ID du signalement (ex: SG-0248)");
+        txtIdSignalement.setPrefWidth(220);
+        txtIdSignalement.setStyle("-fx-background-color: #FAF7F0; -fx-border-color: #D5CEB8; -fx-border-radius: 8; -fx-padding: 8;");
+
+        TextField txtNoteMission = new TextField();
+        txtNoteMission.setPromptText("Consigne ou zone d'intervention (optionnel)");
+        txtNoteMission.setStyle("-fx-background-color: #FAF7F0; -fx-border-color: #D5CEB8; -fx-border-radius: 8; -fx-padding: 8;");
+        HBox.setHgrow(txtNoteMission, Priority.ALWAYS);
+
+        ComboBox<AgentIntervenant> cbAgents = new ComboBox<>();
+        cbAgents.setPromptText("Choisir un agent actif");
+        cbAgents.setPrefWidth(250);
+
+        List<AgentIntervenant> agentsDisponibles = new ArrayList<>();
+        for (Utilisateur u : adminCourant.getUtilisateursGeres()) {
+            if (u instanceof AgentIntervenant) {
+                agentsDisponibles.add((AgentIntervenant) u);
+            }
+        }
+        cbAgents.setItems(FXCollections.observableArrayList(agentsDisponibles));
+        cbAgents.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(AgentIntervenant item, boolean empty) {
+                super.updateItem(item, empty);
+                setText((empty || item == null) ? null : item.getPrenom() + " " + item.getNom() + " (" + item.getId() + ")");
+            }
+        });
+        cbAgents.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(AgentIntervenant item, boolean empty) {
+                super.updateItem(item, empty);
+                setText((empty || item == null) ? null : item.getPrenom() + " " + item.getNom() + " (" + item.getId() + ")");
+            }
+        });
+        if (!agentsDisponibles.isEmpty()) {
+            cbAgents.getSelectionModel().selectFirst();
+        }
+
+        Label lblStatutEnvoi = new Label("");
+        lblStatutEnvoi.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;");
+
+        Button btnEnvoyerAgent = new Button("Envoyer à l'agent");
+        btnEnvoyerAgent.setStyle("-fx-background-color: #0E6B50; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 9 16 9 16; -fx-cursor: hand;");
+        btnEnvoyerAgent.setOnAction(e -> {
+            String idSig = txtIdSignalement.getText() == null ? "" : txtIdSignalement.getText().trim();
+            AgentIntervenant agentChoisi = cbAgents.getValue();
+
+            if (idSig.isEmpty()) {
+                lblStatutEnvoi.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #C53030;");
+                lblStatutEnvoi.setText("Veuillez saisir l'identifiant du signalement à transmettre.");
+                return;
+            }
+            if (agentChoisi == null) {
+                lblStatutEnvoi.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #C53030;");
+                lblStatutEnvoi.setText("Aucun agent actif sélectionné.");
+                return;
+            }
+
+            String consigne = (txtNoteMission.getText() == null || txtNoteMission.getText().isBlank())
+                    ? "Traitement du signalement " + idSig
+                    : "Signalement " + idSig + " — " + txtNoteMission.getText().trim();
+
+            agentChoisi.mettreAJourStatut(idSig, "PLANIFIEE");
+            missionsActives.put(agentChoisi.getId(), consigne);
+
+            txtIdSignalement.clear();
+            txtNoteMission.clear();
+
+            lblStatutEnvoi.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0E6B50;");
+            lblStatutEnvoi.setText("Signalement " + idSig + " transmis à "
+                    + agentChoisi.getPrenom() + " " + agentChoisi.getNom()
+                    + " (" + agentChoisi.getId() + ") · Statut : PLANIFIEE.");
+        });
+
+        barreAction.getChildren().addAll(txtIdSignalement, txtNoteMission, cbAgents, btnEnvoyerAgent);
+        carteAssignation.getChildren().addAll(entete, barreAction, lblStatutEnvoi);
+        conteneurGlobal.getChildren().add(carteAssignation);
+
+        // Chargement de la liste complète des signalements en dessous
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ListeSignalementsView.fxml"));
+            Parent vueListeSignalements = loader.load();
+            ListeSignalementsController ctrl = loader.getController();
+            ctrl.configurerUtilisateur(true, null);
+            VBox.setVgrow(vueListeSignalements, Priority.ALWAYS);
+            conteneurGlobal.getChildren().add(vueListeSignalements);
+        } catch (IOException e) {
+            Label erreur = new Label("Impossible de charger la liste des signalements : " + e.getMessage());
+            erreur.setStyle("-fx-font-size: 13px; -fx-text-fill: #C53030;");
+            conteneurGlobal.getChildren().add(erreur);
+        }
+
+        borderPanePrincipal.setCenter(conteneurGlobal);
+        boutonCentreActif = btnSignalements;
+        activerBoutonMenu(btnSignalements);
+    }
+
+    @FXML
     private void ouvrirRolesPermissions() {
         VBox contenu = creerConteneurPage(
                 "Administration / Rôles & permissions",
@@ -211,7 +334,7 @@ public class EspaceAdminController {
                 {"CITOYEN", "Dépôt de signalements géolocalisés, suivi de ses dossiers et consultation des alertes publiques.", "#E6F2EE", "#0E6B50"},
                 {"AGENT_INTERVENANT", "Vérification de recevabilité des signalements, planification et exécution des interventions terrain.", "#FFF9EB", "#B7791F"},
                 {"EXPERT", "Saisie des prélèvements, analyses en laboratoire et évaluation scientifique du niveau de risque.", "#EBF4FF", "#2B6CB0"},
-                {"ADMINISTRATEUR", "Gestion des comptes (activation/désactivation), supervision des missions, archives et diffusion d'alertes.", "#FDE8E8", "#C53030"}
+                {"ADMINISTRATEUR", "Gestion des comptes (activation/désactivation), transmission des signalements, supervision et archives.", "#FDE8E8", "#C53030"}
         };
 
         for (String[] def : definitionsRoles) {
@@ -335,12 +458,10 @@ public class EspaceAdminController {
                 "Statistiques de la plateforme",
                 "Vue globale des utilisateurs, de la disponibilité des agents et des missions d'expertise.");
 
-        // 1. Calcul des effectifs utilisateurs (Total, Actifs, Inactifs)
         int actifs = adminCourant.getNombreUtilisateursActifs();
         int inactifs = adminCourant.getNombreUtilisateursInactifs();
         int totalUtilisateurs = actifs + inactifs;
 
-        // 2. Extraction des Agents et Experts (actifs + désactivés pour le total, actifs pour les missions)
         List<AgentIntervenant> agentsEnMission = new ArrayList<>();
         List<AgentIntervenant> agentsDisponibles = new ArrayList<>();
         int totalAgents = 0;
@@ -377,7 +498,6 @@ public class EspaceAdminController {
             }
         }
 
-        // Ligne 1 : KPIs Utilisateurs (Total, Actifs, Inactifs)
         HBox kpiUtilisateurs = new HBox(14);
         kpiUtilisateurs.getChildren().addAll(
                 creerCarteKpi(String.valueOf(totalUtilisateurs), "Utilisateurs total", "#FFFFFF", "#E5DEC9", "#1E2421", "#5E6863"),
@@ -386,7 +506,6 @@ public class EspaceAdminController {
         );
         contenu.getChildren().add(kpiUtilisateurs);
 
-        // Ligne 2 : KPIs Agents & Experts (Total, En mission, Non en mission)
         HBox kpiEquipes = new HBox(14);
         kpiEquipes.getChildren().addAll(
                 creerCarteKpi(
@@ -400,7 +519,6 @@ public class EspaceAdminController {
         );
         contenu.getChildren().add(kpiEquipes);
 
-        // Section 3 : Détail des Agents (En mission vs Non en mission)
         VBox blocAgents = new VBox(12);
         blocAgents.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #E5DEC9; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;");
         Label titreAgents = new Label("Agents intervenants (" + totalAgents + " au total · "
@@ -430,7 +548,6 @@ public class EspaceAdminController {
         }
         contenu.getChildren().add(blocAgents);
 
-        // Section 4 : Détail des Experts (Qui est en mission et qui ne l'est pas)
         VBox blocExperts = new VBox(12);
         blocExperts.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #E5DEC9; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;");
         Label titreExperts = new Label("Experts scientifiques (" + totalExperts + " au total · "
