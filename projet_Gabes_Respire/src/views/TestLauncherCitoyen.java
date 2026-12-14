@@ -2,7 +2,6 @@ package views;
 
 import controllers.ConnexionController;
 import controllers.EspaceCitoyenController;
-import controllers.ListeSignalementsCitoyenController;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import models.Citoyen;
@@ -31,7 +30,19 @@ public class TestLauncherCitoyen extends Application {
 		if (DEPART.equals("ACCUEIL")) {
 			new EspaceCitoyenController(stage, connexion, test).afficher();
 		} else {
-			new ListeSignalementsCitoyenController(stage, connexion, test).afficher();
+			try {
+				javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/views/ListeSignalementsView.fxml"));
+				javafx.scene.Parent root = loader.load();
+
+				controllers.ListeSignalementsController ctrl = loader.getController();
+				ctrl.configurerUtilisateur(false, test.getId());
+
+				stage.setTitle("Gabès Respire - Mes signalements");
+				stage.setScene(new javafx.scene.Scene(root));
+				stage.show();
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
 		}
 	}
 

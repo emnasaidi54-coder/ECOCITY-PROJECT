@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefWidth="1000.0" prefHeight="680.0"
+<BorderPane fx:id="borderPanePrincipal" prefWidth="1000.0" prefHeight="680.0"
             style="-fx-background-color: #FDF6E7;"
             xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
 
@@ -24,7 +24,7 @@
                     style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F; -fx-cursor: hand;"/>
             <Button fx:id="menuNotifications" text="Notifications" maxWidth="Infinity"
                     style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F; -fx-cursor: hand;"/>
-            <Button text="Mon profil" maxWidth="Infinity"
+            <Button fx:id="menuProfil" text="Mon profil" maxWidth="Infinity"
                     style="-fx-background-color: #F5E9D3; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Button fx:id="boutonDeconnexion" text="Se déconnecter" maxWidth="Infinity"

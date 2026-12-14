@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefWidth="1000.0" prefHeight="680.0"
+<BorderPane fx:id="borderPanePrincipal" prefWidth="1000.0" prefHeight="680.0"
             style="-fx-background-color: #FDF6E7;"
             xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
 
@@ -16,7 +16,7 @@
                    style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
             <Label text="CITOYEN"
                    style="-fx-background-color: #E1EEE8; -fx-text-fill: #0E6B5C; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 6 10; -fx-background-radius: 6;"/>
-            <Button text="Accueil" maxWidth="Infinity"
+            <Button fx:id="menuAccueil" text="Accueil" maxWidth="Infinity"
                     style="-fx-background-color: #F5E9D3; -fx-alignment: CENTER_LEFT; -fx-font-weight: bold; -fx-text-fill: #14283F;"/>
             <Button fx:id="menuMesSignalement" text="Mes Signalements" maxWidth="Infinity"
                     style="-fx-background-color: transparent; -fx-alignment: CENTER_LEFT; -fx-text-fill: #14283F; -fx-cursor: hand;"/>
