@@ -12,5 +12,6 @@ public interface SignalementService {
     ArrayList<Signalement> filtrerParStatut(StatutSignalement statut);
     void listerSignalement(ArrayList<Signalement> liste);
     ArrayList<Signalement> afficherSignalementParType(String type);
+    ArrayList<Signalement> getSignalementsParCitoyen(String idCitoyen);
 
 }

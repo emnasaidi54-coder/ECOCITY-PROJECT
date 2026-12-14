@@ -6,8 +6,8 @@ import java.time.LocalDateTime;
 public class SignalementSecuriteAlimentaire extends Signalement {
     private String produitConcerne ;
 
-    public SignalementSecuriteAlimentaire(String idSignalement, String description, String localisation, LocalDateTime dateSignalement, LocalDateTime dateObservation, String produitConcerne) {
-        super(idSignalement, description, localisation, dateSignalement, dateObservation);
+    public SignalementSecuriteAlimentaire(String idCitoyen, String idSignalement, String description, String localisation, LocalDateTime dateSignalement, LocalDateTime dateObservation, String produitConcerne) {
+        super(idCitoyen, idSignalement, description, localisation, dateSignalement, dateObservation);
         this.produitConcerne = produitConcerne;
     }
 

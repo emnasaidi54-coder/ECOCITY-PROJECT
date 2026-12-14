@@ -30,6 +30,8 @@ public class SignalementController {
     @FXML private Label lblChampSpecifique;
     @FXML private TextField txtChampSpecifique;
 
+    // Attribut vide par défaut (sera rempli par l'Espace Citoyen ou la Liste)
+    private String citoyenConnecteId;
     // Variable interne pour mémoriser le fichier choisi par l'utilisateur avant l'envoi
     private File fichierSelectionne;
     private final GestionnaireSignalement gestionnaire = GestionnaireSignalement.getInstance();
@@ -37,6 +39,10 @@ public class SignalementController {
 
     public void setOnSignalementAjoute(Runnable callback) {
         this.onSignalementAjoute = callback;
+    }
+
+    public void setCitoyenConnecteId(String citoyenConnecteId) {
+        this.citoyenConnecteId = citoyenConnecteId;
     }
 
     // Méthode appelée automatiquement par JavaFX juste après le chargement du fichier FXML
@@ -140,11 +146,11 @@ public class SignalementController {
 
         Signalement nouveauSignalement;
         if (type.equals("Pollution de l'air")) {
-            nouveauSignalement = new SignalementAir(idSig, description.trim(), lieu.trim(), maintenant, maintenant, specifique.trim());
+            nouveauSignalement = new SignalementAir(citoyenConnecteId, idSig, description.trim(), lieu.trim(), maintenant, maintenant,specifique.trim());
         } else if (type.equals("Pollution marine")) {
-            nouveauSignalement = new SignalementMarin(idSig, description.trim(), lieu.trim(), maintenant, maintenant, specifique.trim());
+            nouveauSignalement = new SignalementMarin(citoyenConnecteId, idSig, description.trim(), lieu.trim(), maintenant, maintenant, specifique.trim());
         } else {
-            nouveauSignalement = new SignalementSecuriteAlimentaire(idSig, description.trim(), lieu.trim(), maintenant, maintenant, specifique.trim());
+            nouveauSignalement = new SignalementSecuriteAlimentaire(citoyenConnecteId, idSig, description.trim(), lieu.trim(), maintenant, maintenant, specifique.trim());
         }
         // Vérifie si une pièce jointe a été sélectionnée avant l'envoi
         if (fichierSelectionne != null) {

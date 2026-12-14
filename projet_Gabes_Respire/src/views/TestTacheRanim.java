@@ -26,7 +26,7 @@ public class TestTacheRanim extends Application {
     public void start(Stage stage)
     {
         // Données fictives qui remplacent, pour l'instant, les modules des collègues
-        Signalement signalement = new SignalementMarin("S1", "Fumée noire près de l'usine",
+        Signalement signalement = new SignalementMarin("ID-001","S1", "Fumée noire près de l'usine",
                 "Zone industrielle de Gabès", LocalDateTime.now(), LocalDateTime.now(), "Zone A");        Incident incident = new Incident(signalement, "Pollution confirmée");
         fixerIdIncident(incident, "INC-TEST-1");   // même incident à chaque lancement (voir la méthode)
         Expert expert = new Expert("E1", "Ben Salah", "Sami", "expert@gabes.tn", "hash", "22334455", "Eau");

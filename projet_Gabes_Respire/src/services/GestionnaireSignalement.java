@@ -96,6 +96,20 @@ public class GestionnaireSignalement implements SignalementService{
         return resultat;
     }
 
+    @Override
+    public ArrayList<Signalement> getSignalementsParCitoyen(String idCitoyen) {
+        ArrayList<Signalement> resultat = new ArrayList<>();
+        if (idCitoyen == null || idCitoyen.isBlank()) {
+            return resultat;
+        }
+        for (Signalement s : signalements) {
+            if (idCitoyen.equals(s.getIdCitoyen())) {
+                resultat.add(s);
+            }
+        }
+        return resultat;
+    }
+
     //Afficher tous les signalement
     public ArrayList<Signalement> getSignalements() {
         return signalements;

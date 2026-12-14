@@ -15,9 +15,7 @@ import models.*;
 import services.GestionnaireSignalement;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Locale;
 
 public class ListeSignalementsController {
 
@@ -53,10 +51,25 @@ public class ListeSignalementsController {
     private final GestionnaireSignalement gestionnaire = GestionnaireSignalement.getInstance();
     // Définit si l'utilisateur connecté a les droits Admin/Agent (false = Citoyen par défaut)
     private boolean modeAdmin = false;
+    private String citoyenConnecteId;
 
-    public void setModeAdmin(boolean modeAdmin) {// Permet aux espaces Citoyen/Admin de configurer le rôle actif
+    public void configurerUtilisateur(boolean modeAdmin, String idCitoyen) {
         this.modeAdmin = modeAdmin;
+        this.citoyenConnecteId = idCitoyen;
         appliquerDroitsAcces();
+        rafraichirDonnees();
+    }
+    private void rafraichirDonnees() {
+        if (modeAdmin) {
+            donneesSignalements.setAll(gestionnaire.getSignalements());
+        } else if (citoyenConnecteId != null && !citoyenConnecteId.isBlank()) {
+            donneesSignalements.setAll(gestionnaire.getSignalementsParCitoyen(citoyenConnecteId));
+        } else {
+            donneesSignalements.clear();
+        }
+        if (listeFiltree != null) {
+            appliquerFiltres();
+        }
     }
 
     private void appliquerDroitsAcces() {// Adapte les composants visibles et les titres selon le profil connecté
@@ -67,7 +80,7 @@ public class ListeSignalementsController {
         }
         //titre d page adapté au mode
         if (lblSousTitre != null) {
-            lblSousTitre.setText(modeAdmin ? "GABÈS RESPIRE / ESPACE ADMINISTRATION" : "GABÈS RESPIRE / ESPACE CITOYEN");
+            lblSousTitre.setText(modeAdmin ? "GABÈS RESPIRE / ESPACE Professionels" : "GABÈS RESPIRE / ESPACE CITOYEN");
         }
         if (lblTitrePage != null) {
             lblTitrePage.setText(modeAdmin ? "Gestion des signalements" : "Mes signalements");
@@ -105,9 +118,6 @@ public class ListeSignalementsController {
         );
         comboFiltreStatut.setValue("Tous les statuts");
 
-        chargerDonneesDemo();
-
-        //
         // Configure le filtrage en temps réel
         listeFiltree = new FilteredList<>(donneesSignalements, p -> true);
         tableSignalements.setItems(listeFiltree);
@@ -123,23 +133,6 @@ public class ListeSignalementsController {
         btnNouveauSignalement.setOnAction(e -> ouvrirFenetreDepot());
         btnVoirSuivi.setOnAction(e -> afficherSelection("Suivi de traitement"));
     }
-
-    // Ajoute 3 signalements réalistes de Gabès pour tester l'interface
-    private void chargerDonneesDemo() {
-        if (gestionnaire.getSignalements().isEmpty()) {
-            Signalement s1 = new SignalementAir("SIG-001", "Fumée dense et odeur soufrée près de la zone industrielle.", "Chott Essalem", LocalDateTime.of(2026, 12, 10, 9, 30), LocalDateTime.of(2026, 12, 10, 9, 0), "Fumée dense");
-            s1.setStatut(StatutSignalement.EN_COURS);
-            Signalement s2 = new SignalementMarin("SIG-002", "Rejets liquides inhabituels observés sur le littoral.", "Plage de Gabès", LocalDateTime.of(2026, 12, 11, 14, 15), LocalDateTime.of(2026, 12, 11, 14, 0), "Plage Nord");
-            Signalement s3 = new SignalementSecuriteAlimentaire("SIG-003", "Produits de la mer exposés sans chaîne du froid.", "Marché Central", LocalDateTime.of(2026, 12, 12, 11, 0), LocalDateTime.of(2026, 12, 12, 10, 45), "Poissons frais");
-            s3.setStatut(StatutSignalement.TRAITE);
-
-            gestionnaire.ajouterSignalement(s1);
-            gestionnaire.ajouterSignalement(s2);
-            gestionnaire.ajouterSignalement(s3);
-        }
-        donneesSignalements.setAll(gestionnaire.getSignalements());
-    }
-
 
 
     // Applique simultanément la recherche texte, le filtre catégorie et le filtre statut
@@ -190,10 +183,8 @@ public class ListeSignalementsController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/DepotSignalementView.fxml"));
             Parent root = loader.load();
             SignalementController ctrl = loader.getController();
-            ctrl.setOnSignalementAjoute(() -> {
-                donneesSignalements.setAll(gestionnaire.getSignalements());
-                appliquerFiltres();
-            });
+            ctrl.setCitoyenConnecteId(this.citoyenConnecteId);
+            ctrl.setOnSignalementAjoute(this::rafraichirDonnees);
             Stage stage = new Stage();
             stage.setTitle("Gabès Respire - Nouveau signalement");
             stage.setScene(new Scene(root));

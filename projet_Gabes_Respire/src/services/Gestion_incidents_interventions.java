@@ -49,24 +49,24 @@ public class Gestion_incidents_interventions {
 
         // Signalement(idSignalement, description, localisation, dateSignalement, dateObservation, attribut propre)
         // dateObservation = quand le citoyen a constaté le problème ; dateSignalement = quand il l'a déclaré (plus tard).
-        Signalement sig1 = new SignalementAir("SIG-001",
+        Signalement sig1 = new SignalementAir("ID-001","SIG-001",
                 "Odeur chimique inhabituelle près de la zone industrielle.",
                 "Zone industrielle de Ghannouch",
                 maintenant.minusHours(4), maintenant.minusHours(5), "Odeur chimique");
-        Signalement sig2 = new SignalementMarin("SIG-002",
+        Signalement sig2 = new SignalementMarin("ID-002","SIG-002",
                 "Mortalité de poissons observée sur la plage de Gabès.",
                 "Plage de Gabès",
                 maintenant.minusHours(2), maintenant.minusHours(3), "Plage de Gabès");
-        Signalement sig3 = new SignalementSecuriteAlimentaire("SIG-003",
+        Signalement sig3 = new SignalementSecuriteAlimentaire("ID-003","SIG-003",
                 "Suspicion de résidus sur des tomates au marché central.",
                 "Marché central de Gabès",
                 maintenant.minusMinutes(90), maintenant.minusHours(2), "Tomates");
-        Signalement sig4 = new SignalementAir("SIG-004",
+        Signalement sig4 = new SignalementAir("ID-004","SIG-004",
                 "Mauvaise odeur (imprécis, probable doublon de SIG-001).",
                 "Zone industrielle de Ghannouch",
                 maintenant.minusMinutes(30), maintenant.minusHours(1), "Odeur");
         Signalement sigNouveau = new SignalementMarin(
-                "SIG-005",
+                "ID-001","SIG-005",
                 "Déversement anormal d'eaux usées colorées",
                 "Littoral de Ghannouch, Gabès",
                 LocalDateTime.now(),
