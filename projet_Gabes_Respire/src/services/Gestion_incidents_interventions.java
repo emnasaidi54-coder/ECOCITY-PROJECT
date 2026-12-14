@@ -43,6 +43,9 @@ public class Gestion_incidents_interventions {
         AgentIntervenant agent3=new AgentIntervenant("AGT-03", "Mansour", "Karim",
                 "karim.mansour@gabesrespire.tn", hashDemo, "20000003", "Sécurité alimentaire");
         agents.add(agent3);
+        AgentIntervenant agent4 = new AgentIntervenant("AGT-04", "Gharbi", "Nadia",
+                "nadia.gharbi@gabesrespire.tn", hashDemo, "20000004", "Contrôle industriel");
+        agents.add(agent4);
 
         // Signalement(idSignalement, description, localisation, dateSignalement, dateObservation, attribut propre)
         // dateObservation = quand le citoyen a constaté le problème ; dateSignalement = quand il l'a déclaré (plus tard).
@@ -92,7 +95,7 @@ public class Gestion_incidents_interventions {
 
         Intervention int2 = new Intervention("INT-002", incident2, "Nettoyage de la plage et contrôle de suivi.");
         int2.planifier(maintenant.plusMinutes(10), "Plage de Gabès");
-        int2.affecterAgent(agent3);
+        int2.affecterAgent(agent4);
 
         Intervention int3 = new Intervention("INT-003", incident2,
                 "Inspection complémentaire du littoral.");

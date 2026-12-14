@@ -5,7 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;//pour générer des idIncidents aléatoirement
-
+import services.TacheDeDouis.ArchiveService;
 public class Incident implements Suivable {
     private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
     private final String idIncident;
@@ -15,7 +15,7 @@ public class Incident implements Suivable {
     private final Signalement signalement;
     private final ArrayList<Intervention> interventions = new ArrayList<>();//Un même incident nécessite souvent plusieurs interventions successives sur le terrain
     private final ArrayList<String> historique = new ArrayList<>();
-
+    ArchiveService service = new ArchiveService();
 
 //ouvre un incident à partir d'un signalement.
     public Incident(Signalement signalement, String descriptionConfirmee) {
@@ -75,6 +75,8 @@ public class Incident implements Suivable {
         signalement.setStatut(StatutSignalement.TRAITE);
         ajouterHistorique("Incident clôturé");
         ajouterHistorique("Dossier transmis à l'archive");
+        service.archiver(idIncident,"incident résolu ");
+
     }
 
     public List<Intervention> getInterventions() {
