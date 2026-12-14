@@ -8,6 +8,7 @@ import java.util.Scanner;
 
 
 public abstract class Signalement implements Suivable {
+    protected String idCitoyen;
     protected String  idSignalement ,description,localisation ;
     protected LocalDateTime dateSignalement ,dateObservation ;
     protected StatutSignalement statut;
@@ -16,17 +17,19 @@ public abstract class Signalement implements Suivable {
     private ArrayList<String> historique = new ArrayList<>();
     protected static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
+
     public abstract String getCategorie();
 
-    public Signalement(String idSignalement, String description, String localisation, LocalDateTime dateSignalement, LocalDateTime dateObservation) {
+    public Signalement(String idCitoyen, String idSignalement, String description, String localisation, LocalDateTime dateSignalement, LocalDateTime dateObservation) {
+        this.idCitoyen = idCitoyen;
         this.idSignalement = idSignalement;
         this.description = description;
         this.localisation = localisation;
         this.dateSignalement = dateSignalement;
         this.dateObservation = dateObservation;
-        this.statut=StatutSignalement.NOUVEAU;
-        ajouterHistorique("Signalement créé");//enregistrement des traces
+        this.statut = StatutSignalement.NOUVEAU;
     }
+
     static final Scanner sc = new Scanner(System.in);
     public Signalement() {
         System.out.println("Identifiant du signalement :");
@@ -40,6 +43,10 @@ public abstract class Signalement implements Suivable {
         this.dateSignalement = LocalDateTime.now();
         this.statut = StatutSignalement.NOUVEAU;  // statut initial toujours NOUVEAU
         ajouterHistorique("Signalement créé");//enregistrement des traces
+    }
+
+    public String getIdCitoyen() {
+        return idCitoyen;
     }
 
     public String getIdSignalement() {

@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="760.0" prefWidth="1220.0" style="-fx-background-color: #F7F3EA; -fx-font-family: 'Segoe UI', Arial, sans-serif;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.EspaceAgentController">
+<BorderPane fx:id="borderPanePrincipal" prefHeight="760.0" prefWidth="1220.0" style="-fx-background-color: #F7F3EA; -fx-font-family: 'Segoe UI', Arial, sans-serif;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.EspaceAgentController">
 
     <!-- MENU LATÉRAL GAUCHE (CHARTE FIGMA) -->
     <left>
@@ -31,8 +31,8 @@
                     <Insets top="14.0" />
                 </padding>
                 <Button alignment="BASELINE_LEFT" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" text="Accueil" />
-                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" style="-fx-background-color: #0E6B50; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12;" text="•  Tableau de bord" />
-                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" text="Signalements" />
+                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" onAction="#ouvrirTableauDeBord" style="-fx-background-color: #0E6B50; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 12 9 12;" text="•  Tableau de bord" />
+                <Button alignment="BASELINE_LEFT" maxWidth="Infinity" onAction="#ouvrirSignalements" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" text="Signalements" />
                 <Button fx:id="interventions" alignment="BASELINE_LEFT" maxWidth="Infinity" onAction="#ouvrirInterventions" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" text="Interventions" />
                 <Button fx:id="listeincident" alignment="BASELINE_LEFT" maxWidth="Infinity" onAction="#ouvrirCarteIncidents" style="-fx-background-color: transparent; -fx-text-fill: #4A5550; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" text="Carte des incidents" />
             </VBox>

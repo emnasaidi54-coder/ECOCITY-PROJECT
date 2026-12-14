@@ -49,11 +49,16 @@ public class EspaceAgentController {
     @FXML private ComboBox<String> cbNouveauStatut;
     @FXML private Label lblResultatDispo;
     @FXML private ListView<String> lvInterventions;
+    @FXML private javafx.scene.layout.BorderPane borderPanePrincipal;
+    private javafx.scene.Node vueTableauDeBord;
 
     private AgentIntervenant agentCourant;
 
     @FXML
     public void initialize() {
+        if (borderPanePrincipal != null) {
+            vueTableauDeBord = borderPanePrincipal.getCenter();
+        }
         cbHeure.setItems(FXCollections.observableArrayList("08:00", "10:00", "14:00", "16:00"));
         cbHeure.getSelectionModel().select("09:00");
         cbNouveauStatut.setItems(FXCollections.observableArrayList("PLANIFIEE", "EN_COURS", "TERMINEE"));
@@ -143,6 +148,27 @@ public class EspaceAgentController {
         GestionnaireAcces.fermerSession();
         Stage stage = (Stage) lblAgentNom.getScene().getWindow();
         stage.close();
+    }
+    @FXML
+    private void ouvrirSignalements() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/ListeSignalementsView.fxml"));
+            Parent root = loader.load();
+
+            ListeSignalementsController ctrl = loader.getController();
+            ctrl.configurerUtilisateur(true, null);
+
+            borderPanePrincipal.setCenter(root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void ouvrirTableauDeBord() {
+        if (borderPanePrincipal != null && vueTableauDeBord != null) {
+            borderPanePrincipal.setCenter(vueTableauDeBord);
+        }
     }
     //faire le link avec les vues de interventions-liste et incident-liste
     @FXML
