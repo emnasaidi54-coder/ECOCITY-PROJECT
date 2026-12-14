@@ -16,6 +16,8 @@ public abstract class Signalement implements Suivable {
     private ArrayList<String> historique = new ArrayList<>();
     protected static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
+    public abstract String getCategorie();
+
     public Signalement(String idSignalement, String description, String localisation, LocalDateTime dateSignalement, LocalDateTime dateObservation) {
         this.idSignalement = idSignalement;
         this.description = description;

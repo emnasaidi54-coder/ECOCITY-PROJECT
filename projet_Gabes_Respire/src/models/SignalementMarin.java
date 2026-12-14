@@ -10,6 +10,11 @@ public class SignalementMarin extends SignalementEnvironnemental{
         this.zoneLittorale = zoneLittorale;
     }
 
+    @Override
+    public String getCategorie() {
+        return "Pollution marine";
+    }
+
     public SignalementMarin() {
         super();
         System.out.println("Zone littorale :");

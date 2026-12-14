@@ -7,6 +7,12 @@ import java.util.ArrayList;
 public class GestionnaireSignalement implements SignalementService{
     // liste de tous les signalements (polymorphiques) : elle contient des objets de types différents
     private ArrayList<Signalement> signalements = new ArrayList<>();
+    // Instance unique partagée entre tous les contrôleurs JavaFX
+    private static final GestionnaireSignalement INSTANCE = new GestionnaireSignalement();
+
+    public static GestionnaireSignalement getInstance() {
+        return INSTANCE;
+    }
     @Override
     public void ajouterSignalement(String type) {
         Signalement s = null;
