@@ -259,6 +259,6 @@ public class EspaceExpertController {
     private void handleChangerEspace() {
         GestionnaireAcces.fermerSession();
         Stage stage = (Stage) lblExpertNom.getScene().getWindow();
-        stage.close();
+        ConnexionController.getInstance().afficher(stage);
     }
 }

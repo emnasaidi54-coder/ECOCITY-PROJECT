@@ -17,23 +17,15 @@ import java.util.List;
 
 public class ConnexionController {
 
-    @FXML
-    private TextField champEmail;
-
-    @FXML
-    private PasswordField champMotDePasse;
-
-    @FXML
-    private Label labelMessage;
-
-    @FXML
-    private javafx.scene.control.Button boutonConnexion;
-
-    @FXML
-    private javafx.scene.control.Hyperlink lienInscription;
+    @FXML private TextField champEmail;
+    @FXML private PasswordField champMotDePasse;
+    @FXML private Label labelMessage;
+    @FXML private javafx.scene.control.Button boutonConnexion;
+    @FXML private javafx.scene.control.Hyperlink lienInscription;
 
     private List<Citoyen> citoyens = new ArrayList<>();
     private List<Utilisateur> comptesProfessionnels = new ArrayList<>();
+    private static ConnexionController instance;
 
     private int compteur = 1;
     private Stage stage;
@@ -92,6 +84,13 @@ public class ConnexionController {
         // L'administrateur gère les comptes agent et expert
         admin.ajouterUtilisateur(agent);
         admin.ajouterUtilisateur(expert);
+    }
+
+    public static ConnexionController getInstance() {
+        if (instance == null) {
+            instance = new ConnexionController();
+        }
+        return instance;
     }
 
     // Afficher la fenêtre de connexion

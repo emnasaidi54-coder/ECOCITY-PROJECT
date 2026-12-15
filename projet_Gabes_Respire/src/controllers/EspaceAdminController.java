@@ -758,13 +758,19 @@ public class EspaceAdminController {
             nouveau = new AgentIntervenant(id, nom, prenom, email, "pass123", tel, "Intervention terrain");
         }
 
+        // refuse un email déjà utilisé et ajoute le compte à la liste de connexion
+        if (!ConnexionController.getInstance().ajouterCompteProfessionnel(nouveau)) {
+            lblMessageAdmin.setText("Cet email est déjà utilisé.");
+            return;
+        }
         adminCourant.ajouterUtilisateur(nouveau);
+
         txtNom.clear();
         txtPrenom.clear();
         txtEmail.clear();
         txtTelephone.clear();
         rafraichirTableauEtStats();
-        lblMessageAdmin.setText("Compte " + id + " (" + role + ") ajouté aux utilisateurs actifs.");
+        lblMessageAdmin.setText("Compte " + id + " (" + role + ") créé · connexion : " + email + " / pass123");
     }
 
     @FXML
@@ -833,7 +839,7 @@ public class EspaceAdminController {
     private void handleChangerEspace() {
         GestionnaireAcces.fermerSession();
         Stage stage = (Stage) lblAdminNom.getScene().getWindow();
-        stage.close();
+        ConnexionController.getInstance().afficher(stage);
     }
 
     public static class UtilisateurRow {

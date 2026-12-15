@@ -167,7 +167,7 @@ public class EspaceAgentController {
     private void handleChangerEspace() {
         GestionnaireAcces.fermerSession();
         Stage stage = (Stage) lblAgentNom.getScene().getWindow();
-        stage.close();
+        ConnexionController.getInstance().afficher(stage);
     }
 
     @FXML
