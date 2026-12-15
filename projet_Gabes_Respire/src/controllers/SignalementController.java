@@ -8,7 +8,9 @@ import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import models.*;
+import models.TacheDeDouis.Notification;
 import services.GestionnaireSignalement;
+import services.TacheDeDouis.NotificationService;
 
 import java.io.File;
 import java.time.LocalDateTime;
@@ -124,7 +126,7 @@ public class SignalementController {
 
         String specifique = txtChampSpecifique.getText();
 
-// Vérifie que le champ spécifique est bien rempli en plus des autres
+        // Vérifie que le champ spécifique est bien rempli en plus des autres
         if (type == null || lieu.isBlank() || description.isBlank() || specifique.isBlank()) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Champs manquants");
@@ -168,6 +170,21 @@ public class SignalementController {
         if (onSignalementAjoute != null) {// Vérifie si un écran parent écoute l'ajout d'un signalement
             onSignalementAjoute.run();//Déclenche le rafraîchissement automatique du tableau dans l'écran liste
         }
+        // Notification au citoyen
+        if (citoyenConnecteId != null && !citoyenConnecteId.isBlank()) {
+            String idNotif = "NOTIF-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase();
+            String titre = "Signalement enregistré (" + nouveauSignalement.getIdSignalement() + ")";
+            String message = "Votre signalement (" + nouveauSignalement.getCategorie()
+                    + ") a bien été déposé et est en attente de traitement.";
+            NotificationService.getInstance().envoyer(new Notification(idNotif, citoyenConnecteId, titre, message));
+        }
+
+        // Notification à l'administrateur ("ADM-01")
+        String idNotifAdmin = "NOTIF-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase();
+        String titreAdmin = "Nouveau signalement (" + nouveauSignalement.getIdSignalement() + ")";
+        String messageAdmin = "Un nouveau signalement (" + nouveauSignalement.getCategorie()
+                + ") a été déposé à " + lieu.trim() + " par le citoyen " + citoyenConnecteId + ".";
+        NotificationService.getInstance().envoyer(new Notification(idNotifAdmin, "ADM-01", titreAdmin, messageAdmin));
 
         Alert success = new Alert(Alert.AlertType.INFORMATION);
         success.setTitle("Confirmation");
@@ -183,6 +200,7 @@ public class SignalementController {
         comboType.setValue(null);
         txtLieu.clear();
         txtDescription.clear();
+        txtChampSpecifique.clear();
         lblPieceJointe.setText("Aucune pièce jointe");
         imgApercu.setImage(null);
         fichierSelectionne = null;

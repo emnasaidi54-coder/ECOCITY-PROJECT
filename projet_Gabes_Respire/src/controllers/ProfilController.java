@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import models.Citoyen;
 import models.Signalement;
+import services.GestionnaireSignalement;
 
 public class ProfilController {
 
@@ -72,6 +73,7 @@ public class ProfilController {
         boutonAnnuler.setOnAction(e -> { remplirVue(); basculerEdition(false); });
         boutonEnregistrer.setOnAction(e -> onEnregistrer());
         boutonDeconnexion.setOnAction(e -> onDeconnexion());
+        menuProfil.setOnAction(e -> afficher());
         menuNotifications.setOnAction(e -> onNotifications());
         menuAccueil.setOnAction(e -> new EspaceCitoyenController(stage, connexionController, citoyen).afficher());
         menuMesSignalement.setOnAction(e -> {
@@ -111,7 +113,7 @@ public class ProfilController {
         champAdresse.setText(citoyen.getAdresse());
 
         listeSignalements.getItems().clear();
-        for (Signalement s : citoyen.consulterSignalements()) {
+        for (Signalement s : GestionnaireSignalement.getInstance().getSignalementsParCitoyen(citoyen.getId())) {
             listeSignalements.getItems().add(
                     s.getIdSignalement() + " - " + s.getStatut() + " - " + s.getDescription());
         }

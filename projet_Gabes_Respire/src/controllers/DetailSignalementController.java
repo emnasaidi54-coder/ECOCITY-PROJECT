@@ -8,6 +8,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import models.*;
+import models.TacheDeDouis.Notification;
+import services.TacheDeDouis.NotificationService;
 
 import java.awt.Desktop;
 import java.io.File;
@@ -219,6 +221,15 @@ public class DetailSignalementController {
         }
 
         signalementActuel.setStatut(choisi);
+        // Envoyer une notification au citoyen auteur du signalement
+        String idCitoyen = signalementActuel.getIdCitoyen();
+        if (idCitoyen != null && !idCitoyen.isBlank()) {
+            String idNotif = "NOTIF-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase();
+            String titre = "Mise à jour du signalement " + signalementActuel.getIdSignalement();
+            String message = "Le statut de votre signalement (" + signalementActuel.getCategorie()
+                    + ") est passé à : " + choisi.name() + ".";
+            NotificationService.getInstance().envoyer(new Notification(idNotif, idCitoyen, titre, message));
+        }
         chargerDonnees(); // Met à jour le badge, l'historique et verrouille les statuts suivants
 
         if (onSignalementModifie != null) {

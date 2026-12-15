@@ -74,9 +74,7 @@ public abstract class Signalement implements Suivable {
         return statut;
     }
 
-    public ArrayList<PieceJointe> getPiecesJointes() {
-        return piecesJointes;
-    }
+    public ArrayList<PieceJointe> getPiecesJointes() {return piecesJointes;}
 
     public ArrayList<String> getHistorique() {
         return historique;
